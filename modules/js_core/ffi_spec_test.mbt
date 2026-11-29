@@ -25,7 +25,7 @@
 /// Simple struct with primitive fields
 pub(all) struct SimpleStruct {
   name : String
-  age : Int
+  age : Int32
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn SimpleStruct::as_any(self : Self) -> @core.Any = "%identity"
 /// Struct with Option fields
 pub(all) struct StructWithOptions {
   required : String
-  optionalInt : Int?
+  optionalInt : Int32?
   optionalString : String?
   optionalJs : @core.Any?
 }
@@ -46,7 +46,7 @@ pub fn StructWithOptions::as_any(self : Self) -> @core.Any = "%identity"
 ///|
 /// Nested struct
 pub(all) struct NestedStruct {
-  id : Int
+  id : Int32
   simple : SimpleStruct
 }
 
@@ -56,7 +56,7 @@ pub fn NestedStruct::as_any(self : Self) -> @core.Any = "%identity"
 ///|
 /// Struct with optional nested struct
 pub(all) struct StructWithOptionalNested {
-  id : Int
+  id : Int32
   nested : SimpleStruct?
 }
 
@@ -241,7 +241,7 @@ test "Optional nested struct with undefined" {
 test "Generic FFITestContainer[Int]" {
   let js_obj = @core.new_object()
   js_obj._set("value", 42 |> @core.any)
-  let container : FFITestContainer[Int] = js_obj |> @core.identity
+  let container : FFITestContainer[Int32] = js_obj |> @core.identity
   inspect(container.value, content="42")
 }
 
@@ -257,13 +257,14 @@ test "Generic FFITestContainer[String]" {
 test "Generic FFITestContainer[Int?] with value" {
   let js_obj = @core.new_object()
   js_obj._set("value", 42 |> @core.any)
-  let container : FFITestContainer[Int?] = js_obj |> @core.identity
+  let container : FFITestContainer[Int32?] = js_obj |> @core.identity
   debug_inspect(container.value, content="Some(42)")
 }
 
 ///|
 test "Generic FFITestContainer[Int?] with null" {
-  let container : FFITestContainer[Int?] = create_null_value() |> @core.identity
+  let container : FFITestContainer[Int32?] = create_null_value()
+    |> @core.identity
   // FFI does not convert null to None - it becomes Some(null)
   match container.value {
     Some(_) => inspect("Some (possibly null)", content="Some (possibly null)")
@@ -285,13 +286,13 @@ test "Generic FFITestContainer[SimpleStruct]" {
 
 ///|
 test "Direct identity to Int? with number" {
-  let value : Int? = get_number() |> @core.identity
+  let value : Int32? = get_number() |> @core.identity
   debug_inspect(value, content="Some(42)")
 }
 
 ///|
 test "Direct identity to Int? with null" {
-  let value : Int? = get_null() |> @core.identity
+  let value : Int32? = get_null() |> @core.identity
   // FFI does not convert null to None - it becomes Some(null)
   match value {
     Some(_) => inspect("Some (possibly null)", content="Some (possibly null)")
@@ -301,25 +302,25 @@ test "Direct identity to Int? with null" {
 
 ///|
 test "Direct identity to Int? with undefined" {
-  let value : Int? = get_undefined() |> @core.identity
+  let value : Int32? = get_undefined() |> @core.identity
   debug_inspect(value, content="None")
 }
 
 ///|
 test "identity_option with null" {
-  let value : Int? = @core.identity_option(get_null())
+  let value : Int32? = @core.identity_option(get_null())
   debug_inspect(value, content="None")
 }
 
 ///|
 test "identity_option with undefined" {
-  let value : Int? = @core.identity_option(get_undefined())
+  let value : Int32? = @core.identity_option(get_undefined())
   debug_inspect(value, content="None")
 }
 
 ///|
 test "identity_option with value" {
-  let value : Int? = @core.identity_option(get_number())
+  let value : Int32? = @core.identity_option(get_number())
   debug_inspect(value, content="Some(42)")
 }
 
@@ -353,7 +354,7 @@ test "Trait-based conversion" {
 
 ///|
 pub(all) struct CustomStruct {
-  id : Int
+  id : Int32
   name : String
 }
 
@@ -368,9 +369,9 @@ pub fn ContainerWithCustom::as_any(self : Self) -> @core.Any = "%identity"
 
 ///|
 test "from_option roundtrip" {
-  let original : Int? = Some(123)
+  let original : Int32? = Some(123)
   let js_val = @core.from_option(original)
-  let restored : Int? = @core.identity_option(js_val)
+  let restored : Int32? = @core.identity_option(js_val)
   debug_inspect(restored, content="Some(123)")
 }
 

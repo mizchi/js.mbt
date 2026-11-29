@@ -9,25 +9,25 @@ pub fn TypedArray::as_any(self : TypedArray) -> @core.Any = "%identity"
 
 ///|
 /// Common methods
-pub fn TypedArray::length(self : TypedArray) -> Int {
+pub fn TypedArray::length(self : TypedArray) -> Int32 {
   self.as_any()._get("length").cast()
 }
 
 ///|
-pub fn TypedArray::byteLength(self : TypedArray) -> Int {
+pub fn TypedArray::byteLength(self : TypedArray) -> Int32 {
   self.as_any()._get("byteLength").cast()
 }
 
 ///|
-pub fn TypedArray::byteOffset(self : TypedArray) -> Int {
+pub fn TypedArray::byteOffset(self : TypedArray) -> Int32 {
   self.as_any()._get("byteOffset").cast()
 }
 
 ///|
 pub fn TypedArray::slice(
   self : TypedArray,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> TypedArray {
   match end {
     Some(e) =>
@@ -39,8 +39,8 @@ pub fn TypedArray::slice(
 ///|
 pub fn TypedArray::subarray(
   self : TypedArray,
-  begin? : Int = 0,
-  end? : Int,
+  begin~ : Int32 = 0,
+  end? : Int32,
 ) -> TypedArray {
   match end {
     Some(e) =>
@@ -52,9 +52,9 @@ pub fn TypedArray::subarray(
 ///|
 pub fn TypedArray::indexOf(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
-) -> Int {
+  search_element : Int32,
+  from_index~ : Int32 = 0,
+) -> Int32 {
   self
   .as_any()
   ._call("indexOf", [@core.any(search_element), @core.any(from_index)])
@@ -64,9 +64,9 @@ pub fn TypedArray::indexOf(
 ///|
 pub fn TypedArray::lastIndexOf(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
-) -> Int {
+  search_element : Int32,
+  from_index~ : Int32 = 0,
+) -> Int32 {
   self
   .as_any()
   ._call("lastIndexOf", [@core.any(search_element), @core.any(from_index)])
@@ -76,9 +76,9 @@ pub fn TypedArray::lastIndexOf(
 ///|
 pub fn TypedArray::copyWithin(
   self : TypedArray,
-  target : Int,
-  start : Int,
-  end? : Int,
+  target : Int32,
+  start : Int32,
+  end? : Int32,
 ) -> TypedArray {
   match end {
     Some(e) =>
@@ -105,7 +105,7 @@ pub fn TypedArray::sort(self : TypedArray) -> TypedArray {
 }
 
 ///|
-pub fn TypedArray::join(self : TypedArray, separator? : String = ",") -> String {
+pub fn TypedArray::join(self : TypedArray, separator~ : String = ",") -> String {
   self.as_any()._call("join", [@core.any(separator)]).cast()
 }
 
@@ -118,21 +118,21 @@ pub fn TypedArray::toString(self : TypedArray) -> String {
 #alias("_[_]=_")
 pub extern "js" fn TypedArray::set_at(
   self : Self,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> Unit =
   #| (arr, i, v) => arr[i] = v
 
 ///|
 #alias("_[_]")
-pub extern "js" fn TypedArray::get_at(self : Self, index : Int) -> Int =
+pub extern "js" fn TypedArray::get_at(self : Self, index : Int32) -> Int32 =
   #| (arr, i) => arr[i]
 
 ///|
 pub fn TypedArray::set(
   self : Self,
-  array : Array[Int],
-  offset? : Int = 0,
+  array : Array[Int32],
+  offset~ : Int32 = 0,
 ) -> Unit {
   let arr : @core.Any = @core.any(array) |> @core.any
   let self_any : @core.Any = self.as_any() |> @core.any
@@ -142,9 +142,9 @@ pub fn TypedArray::set(
 ///|
 pub fn TypedArray::fill(
   self : Self,
-  value : Int,
-  start? : Int = 0,
-  end? : Int,
+  value : Int32,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Self {
   match end {
     Some(e) =>
@@ -160,8 +160,8 @@ pub fn TypedArray::fill(
 ///|
 pub fn TypedArray::includes(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
+  search_element : Int32,
+  from_index~ : Int32 = 0,
 ) -> Bool {
   self
   .as_any()

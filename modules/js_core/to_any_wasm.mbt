@@ -14,12 +14,12 @@ pub trait ToAny {
 // Primitive type implementations using wasm_from_* imports
 
 ///|
-pub impl ToAny for Int with fn to_any(self) -> Any {
+pub impl ToAny for Int32 with fn to_any(self) -> Any {
   wasm_from_int(self)
 }
 
 ///|
-pub impl ToAny for UInt with fn to_any(self) -> Any {
+pub impl ToAny for UInt32 with fn to_any(self) -> Any {
   wasm_from_uint(self)
 }
 

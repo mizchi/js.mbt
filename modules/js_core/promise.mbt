@@ -69,7 +69,7 @@ pub fn[T] Promise::to_any(self : Promise[T]) -> Any = "%identity"
 /// JS: new Promise((resolve, reject) => { ... })
 /// Create a Promise from an async executor function with resolve/reject callbacks.
 /// ```moonbit no-check
-/// let p : Promise[Int] = Promise(async fn(resolve, _reject) {
+/// let p : Promise[Int32] = Promise(async fn(resolve, _reject) {
 ///   let result = some_async_operation()
 ///   resolve(result)
 /// })
@@ -90,7 +90,7 @@ pub fn[A] Promise::Promise(
 ///|
 /// Convert an async function to a Promise.
 /// ```moonbit no-check
-/// let p : Promise[Int] = from_async(async fn() {
+/// let p : Promise[Int32] = from_async(async fn() {
 ///   let result = some_async_operation()
 ///   result
 /// })
@@ -321,11 +321,11 @@ pub fn[A, B, C, R] promisify3(
 
 ///|
 /// Sleep for given milliseconds
-extern "js" fn ffi_sleep(ms : Int) -> Promise[Unit] =
+extern "js" fn ffi_sleep(ms : Int32) -> Promise[Unit] =
   #| (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 ///|
-pub async fn sleep(ms : Int) -> Unit noraise {
+pub async fn sleep(ms : Int32) -> Unit noraise {
   ffi_sleep(ms).wait() catch {
     _ => panic()
   }

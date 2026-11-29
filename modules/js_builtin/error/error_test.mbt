@@ -1,8 +1,8 @@
 ///|
 test "JsError creation and properties" {
-  let error = JsError("Test error")
+  let error = @error.JsError("Test error")
   assert_eq(error.message, "Test error")
-  assert_true(JsError::isError(error.as_any()))
+  assert_true(@error.JsError::isError(error.as_any()))
   let error_val : @core.Any = @core.identity(error)
   assert_true(@core.is_object(error_val))
   assert_eq(@core.identity(error_val._get("message")), "Test error")
@@ -10,8 +10,8 @@ test "JsError creation and properties" {
 
 ///|
 test "JsError with cause" {
-  let cause_error = JsError("Cause error")
-  let error_with_cause = JsError("Main error", cause=cause_error)
+  let cause_error = @error.JsError("Cause error")
+  let error_with_cause = @error.JsError("Main error", cause=cause_error)
   let error_with_cause_val : @core.Any = @core.identity(error_with_cause)
   assert_eq(@core.identity(error_with_cause_val._get("message")), "Main error")
 }
@@ -69,51 +69,51 @@ test "JsError with cause" {
 
 ///|
 test "TypeError instanceof check" {
-  let type_error = TypeError("Type error")
-  assert_true(TypeError::instanceof(type_error.as_any()))
+  let type_error = @error.TypeError("Type error")
+  assert_true(@error.TypeError::instanceof(type_error.as_any()))
   assert_eq(type_error.message, "Type error")
 }
 
 ///|
 test "RangeError instanceof check" {
-  let range_error = RangeError("Range error")
-  assert_true(RangeError::instanceof(range_error.as_any()))
+  let range_error = @error.RangeError("Range error")
+  assert_true(@error.RangeError::instanceof(range_error.as_any()))
   assert_eq(range_error.message, "Range error")
 }
 
 ///|
 test "ReferenceError instanceof check" {
-  let ref_error = ReferenceError("Reference error")
-  assert_true(ReferenceError::instanceof(ref_error.as_any()))
+  let ref_error = @error.ReferenceError("Reference error")
+  assert_true(@error.ReferenceError::instanceof(ref_error.as_any()))
   assert_eq(ref_error.message, "Reference error")
 }
 
 ///|
 test "SyntaxError instanceof check" {
-  let syntax_error = SyntaxError("Syntax error")
-  assert_true(SyntaxError::instanceof(syntax_error.as_any()))
+  let syntax_error = @error.SyntaxError("Syntax error")
+  assert_true(@error.SyntaxError::instanceof(syntax_error.as_any()))
   assert_eq(syntax_error.message, "Syntax error")
 }
 
 ///|
 test "URIError instanceof check" {
-  let uri_error = URIError("URI error")
-  assert_true(URIError::instanceof(uri_error.as_any()))
+  let uri_error = @error.URIError("URI error")
+  assert_true(@error.URIError::instanceof(uri_error.as_any()))
   assert_eq(uri_error.message, "URI error")
 }
 
 ///|
 test "EvalError instanceof check" {
-  let eval_error = EvalError("Eval error")
-  assert_true(EvalError::instanceof(eval_error.as_any()))
+  let eval_error = @error.EvalError("Eval error")
+  assert_true(@error.EvalError::instanceof(eval_error.as_any()))
   assert_eq(eval_error.message, "Eval error")
 }
 
 ///|
 test "AggregateError instanceof check" {
   let errors = @core.new_array()
-  let agg_error = AggregateError(errors, "Aggregate error")
-  assert_true(AggregateError::instanceof(agg_error.as_any()))
+  let agg_error = @error.AggregateError(errors, "Aggregate error")
+  assert_true(@error.AggregateError::instanceof(agg_error.as_any()))
   assert_eq(agg_error.message, "Aggregate error")
 }
 

@@ -194,7 +194,7 @@ pub fn MockFunctionContext::calls(
 
 ///|
 /// Get the call count
-pub fn MockFunctionContext::callCount(self : MockFunctionContext) -> Int {
+pub fn MockFunctionContext::callCount(self : MockFunctionContext) -> Int32 {
   self.as_any()._call("callCount", []).cast()
 }
 
@@ -213,7 +213,7 @@ pub fn MockFunctionContext::mockImplementation(
 pub fn MockFunctionContext::mockImplementationOnce(
   self : MockFunctionContext,
   implementation : @core.Any,
-  onCall? : Int,
+  onCall? : Int32,
 ) -> Unit {
   match onCall {
     Some(call) =>

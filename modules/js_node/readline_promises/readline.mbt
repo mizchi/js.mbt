@@ -19,9 +19,9 @@ pub fn createInterface(
   history? : Array[String],
   removeHistoryDuplicates? : Bool,
   prompt? : String,
-  crlfDelay? : Int,
-  escapeCodeTimeout? : Int,
-  tabSize? : Int,
+  crlfDelay? : Int32,
+  escapeCodeTimeout? : Int32,
+  tabSize? : Int32,
   signal? : @js_async.AbortSignal,
 ) -> Interface {
   let entries : Array[(String, @core.Any)] = []
@@ -82,7 +82,7 @@ pub fn Interface::rollback(self : Self) -> Self {
 
 ///|
 #alias(cursor_to)
-pub async fn Interface::cursorTo(self : Self, x : Int, y? : Int) -> Unit {
+pub async fn Interface::cursorTo(self : Self, x : Int32, y? : Int32) -> Unit {
   let promise : @core.Promise[Unit] = self
     .as_any()
     ._call("cursorTo", [@core.any(x), @core.any(y)])
@@ -92,7 +92,11 @@ pub async fn Interface::cursorTo(self : Self, x : Int, y? : Int) -> Unit {
 
 ///|
 #alias(move_cursor)
-pub async fn Interface::moveCursor(self : Self, dx : Int, dy? : Int) -> Unit {
+pub async fn Interface::moveCursor(
+  self : Self,
+  dx : Int32,
+  dy? : Int32,
+) -> Unit {
   let promise : @core.Promise[Unit] = self
     .as_any()
     ._call("moveCursor", [@core.any(dx), @core.any(dy)])
@@ -102,13 +106,13 @@ pub async fn Interface::moveCursor(self : Self, dx : Int, dy? : Int) -> Unit {
 
 ///|
 #alias(clear_line)
-pub fn Interface::clearLine(self : Self, dir : Int) -> Self {
+pub fn Interface::clearLine(self : Self, dir : Int32) -> Self {
   self.as_any()._call("clearLine", [@core.any(dir)]).cast()
 }
 
 ///|
 #alias(clear_screen_down)
-pub fn Interface::clearScreenDown(self : Self, dir : Int) -> Self {
+pub fn Interface::clearScreenDown(self : Self, dir : Int32) -> Self {
   self.as_any()._call("clearScreenDown", [@core.any(dir)]).cast()
 }
 

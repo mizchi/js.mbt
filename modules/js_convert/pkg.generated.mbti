@@ -3,6 +3,7 @@ package "mizchi/js_convert"
 
 import {
   "mizchi/js_core",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -10,7 +11,7 @@ pub fn[T] deserialize_option(@js_core.Any) -> T?
 
 pub fn[T, E] deserialize_result(@js_core.Any) -> Result[T, E]
 
-pub fn from_json(Json) -> @js_core.Any
+pub fn from_json(@json.Json) -> @js_core.Any
 
 pub fn from_map(Map[String, @js_core.Any]) -> @js_core.Any
 
@@ -20,7 +21,7 @@ pub fn from_option_map(Map[String, @js_core.Any?]) -> @js_core.Any
 
 pub fn from_option_map_or_undefined(Map[String, @js_core.Any?]) -> @js_core.Any
 
-pub fn get_enum_tag(@js_core.Any) -> Int
+pub fn get_enum_tag(@js_core.Any) -> Int32
 
 pub fn get_enum_variant_name(@js_core.Any) -> String
 
@@ -34,7 +35,7 @@ pub fn[T] serialize_option(T?) -> @js_core.Any
 
 pub fn[T, E] serialize_result(Result[T, E]) -> @js_core.Any
 
-pub fn to_json(@js_core.Any) -> Json
+pub fn to_json(@js_core.Any) -> @json.Json
 
 pub fn[A] to_option(@js_core.Any) -> A?
 

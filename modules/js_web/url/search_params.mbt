@@ -1,6 +1,6 @@
 ///|
 pub(all) struct URLSearchParams {
-  size : Int
+  size : Int32
 }
 
 ///|

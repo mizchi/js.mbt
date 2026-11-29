@@ -13,7 +13,7 @@ import {
 #external
 pub type JSON
 pub fn[T] JSON::parse(String, reviver? : @js_core.Any?) -> T
-pub fn JSON::stringify(@js_core.Any, replacer? : @js_core.Any, space? : Int) -> String
+pub fn JSON::stringify(@js_core.Any, replacer? : @js_core.Any, space? : Int32) -> String
 
 // Type aliases
 

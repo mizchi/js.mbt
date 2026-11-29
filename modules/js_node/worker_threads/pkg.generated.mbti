@@ -11,7 +11,7 @@ pub fn isMainThread() -> Bool
 
 pub fn parentPort() -> MessagePort?
 
-pub fn threadId() -> Int
+pub fn threadId() -> Int32
 
 pub fn workerData() -> @js_core.Any?
 
@@ -37,7 +37,7 @@ pub fn Worker::stderr(Self) -> @streams.ReadableStream?
 pub fn Worker::stdin(Self) -> @streams.WritableStream?
 pub fn Worker::stdout(Self) -> @streams.ReadableStream?
 pub fn Worker::terminate(Self) -> Unit
-pub fn Worker::threadId(Self) -> Int
+pub fn Worker::threadId(Self) -> Int32
 pub fn Worker::unref(Self) -> Unit
 
 // Type aliases

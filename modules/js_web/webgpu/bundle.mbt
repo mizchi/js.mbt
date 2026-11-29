@@ -45,7 +45,7 @@ pub fn GPUDevice::createRenderBundleEncoder(
   self : GPUDevice,
   color_formats : Array[String],
   depth_stencil_format? : String,
-  sample_count? : Int,
+  sample_count? : Int32,
   depth_read_only? : Bool,
   stencil_read_only? : Bool,
   label? : String,
@@ -105,9 +105,9 @@ pub fn GPURenderBundleEncoder::setPipeline(
 /// offset buffer bindings.
 pub fn GPURenderBundleEncoder::setBindGroup(
   self : GPURenderBundleEncoder,
-  index : Int,
+  index : Int32,
   bind_group : GPUBindGroup,
-  dynamic_offsets? : Array[Int],
+  dynamic_offsets? : Array[Int32],
 ) -> Unit {
   match dynamic_offsets {
     Some(offsets) =>
@@ -130,10 +130,10 @@ pub fn GPURenderBundleEncoder::setBindGroup(
 ///|
 pub fn GPURenderBundleEncoder::setVertexBuffer(
   self : GPURenderBundleEncoder,
-  slot : Int,
+  slot : Int32,
   buffer : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   let args = [@core.any(slot), buffer.as_any()]
   match offset {
@@ -158,8 +158,8 @@ pub fn GPURenderBundleEncoder::setIndexBuffer(
   self : GPURenderBundleEncoder,
   buffer : GPUBuffer,
   index_format : String,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   let args = [buffer.as_any(), @core.any(index_format)]
   match offset {
@@ -181,10 +181,10 @@ pub fn GPURenderBundleEncoder::setIndexBuffer(
 ///|
 pub fn GPURenderBundleEncoder::draw(
   self : GPURenderBundleEncoder,
-  vertex_count : Int,
-  instance_count? : Int,
-  first_vertex? : Int,
-  first_instance? : Int,
+  vertex_count : Int32,
+  instance_count? : Int32,
+  first_vertex? : Int32,
+  first_instance? : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -200,11 +200,11 @@ pub fn GPURenderBundleEncoder::draw(
 ///|
 pub fn GPURenderBundleEncoder::drawIndexed(
   self : GPURenderBundleEncoder,
-  index_count : Int,
-  instance_count? : Int,
-  first_index? : Int,
-  base_vertex? : Int,
-  first_instance? : Int,
+  index_count : Int32,
+  instance_count? : Int32,
+  first_index? : Int32,
+  base_vertex? : Int32,
+  first_instance? : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -223,7 +223,7 @@ pub fn GPURenderBundleEncoder::drawIndexed(
 pub fn GPURenderBundleEncoder::drawIndirect(
   self : GPURenderBundleEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -236,7 +236,7 @@ pub fn GPURenderBundleEncoder::drawIndirect(
 pub fn GPURenderBundleEncoder::drawIndexedIndirect(
   self : GPURenderBundleEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()

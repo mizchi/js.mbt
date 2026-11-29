@@ -14,14 +14,14 @@ pub fn sessionStorage() -> Storage
 
 // Types and methods
 pub(all) struct Storage {
-  length : Int
+  length : Int32
 }
 pub fn Storage::as_any(Self) -> @js_core.Any
 pub fn Storage::clear(Self) -> Unit
 pub fn Storage::entries(Self) -> Array[(String, String)]
 pub fn Storage::getItem(Self, String) -> String?
 pub fn Storage::hasItem(Self, String) -> Bool
-pub fn Storage::key(Self, Int) -> String?
+pub fn Storage::key(Self, Int32) -> String?
 pub fn Storage::keys(Self) -> Array[String]
 pub fn Storage::removeItem(Self, String) -> Unit
 pub fn Storage::setItem(Self, String, String) -> Unit

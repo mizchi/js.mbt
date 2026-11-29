@@ -4,12 +4,12 @@ package "mizchi/js_node/readline_promises"
 import {
   "mizchi/js_core",
   "mizchi/js_node/stream",
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 // Values
 #alias(create_interface)
-pub fn createInterface(input~ : @stream.Stream, output? : @stream.Stream, completer? : (String) -> Array[String], terminator? : String, history? : Array[String], removeHistoryDuplicates? : Bool, prompt? : String, crlfDelay? : Int, escapeCodeTimeout? : Int, tabSize? : Int, signal? : @js_async.AbortSignal) -> Interface
+pub fn createInterface(input~ : @stream.Stream, output? : @stream.Stream, completer? : (String) -> Array[String], terminator? : String, history? : Array[String], removeHistoryDuplicates? : Bool, prompt? : String, crlfDelay? : Int32, escapeCodeTimeout? : Int32, tabSize? : Int32, signal? : @js_async.AbortSignal) -> Interface
 
 // Errors
 
@@ -18,14 +18,14 @@ pub fn createInterface(input~ : @stream.Stream, output? : @stream.Stream, comple
 pub type Interface
 pub fn Interface::as_any(Self) -> @js_core.Any
 #alias(clear_line)
-pub fn Interface::clearLine(Self, Int) -> Self
+pub fn Interface::clearLine(Self, Int32) -> Self
 #alias(clear_screen_down)
-pub fn Interface::clearScreenDown(Self, Int) -> Self
+pub fn Interface::clearScreenDown(Self, Int32) -> Self
 pub async fn Interface::commit(Self) -> Unit
 #alias(cursor_to)
-pub async fn Interface::cursorTo(Self, Int, y? : Int) -> Unit
+pub async fn Interface::cursorTo(Self, Int32, y? : Int32) -> Unit
 #alias(move_cursor)
-pub async fn Interface::moveCursor(Self, Int, dy? : Int) -> Unit
+pub async fn Interface::moveCursor(Self, Int32, dy? : Int32) -> Unit
 pub async fn Interface::question(Self, String) -> String
 pub fn Interface::rollback(Self) -> Self
 

@@ -19,14 +19,14 @@ extern "js" fn ffi_json_parse(json : String, reviver? : @core.Any) -> @core.Any 
 /// JS: JSON.stringify(v, replacer, space)
 pub fn JSON::stringify(
   v : @core.Any,
-  replacer? : @core.Any = @core.undefined(),
-  space? : Int = 2,
+  replacer~ : @core.Any = @core.undefined(),
+  space~ : Int32 = 2,
 ) -> String {
   ffi_json_stringify(v |> @core.identity, replacer, space |> @core.any)
 }
 
 ///|
 /// JS: JSON.parse(s, reviver)
-pub fn[T] JSON::parse(s : String, reviver? : @core.Any? = None) -> T {
+pub fn[T] JSON::parse(s : String, reviver~ : @core.Any? = None) -> T {
   ffi_json_parse(s, reviver?) |> @core.identity
 }

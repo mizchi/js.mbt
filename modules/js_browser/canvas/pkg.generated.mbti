@@ -14,7 +14,7 @@ import {
 pub fn createImageBitmap(@js_core.Any) -> ImageBitmap
 
 #alias(create_image_bitmap_rect)
-pub async fn createImageBitmapRect(@js_core.Any, Int, Int, Int, Int) -> ImageBitmap
+pub async fn createImageBitmapRect(@js_core.Any, Int32, Int32, Int32, Int32) -> ImageBitmap
 
 // Errors
 
@@ -40,7 +40,7 @@ pub fn CanvasRenderingContext2D::clearRect(Self, Double, Double, Double, Double)
 pub fn CanvasRenderingContext2D::clip(Self) -> Unit
 #alias(close_path)
 pub fn CanvasRenderingContext2D::closePath(Self) -> Unit
-pub fn CanvasRenderingContext2D::createImageData(Self, Int, Int) -> ImageData
+pub fn CanvasRenderingContext2D::createImageData(Self, Int32, Int32) -> ImageData
 pub fn CanvasRenderingContext2D::drawImage(Self, @js_core.Any, Double, Double) -> Unit
 pub fn CanvasRenderingContext2D::drawImageScaled(Self, @js_core.Any, Double, Double, Double, Double) -> Unit
 pub fn CanvasRenderingContext2D::drawImageSub(Self, @js_core.Any, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
@@ -71,36 +71,36 @@ pub fn CanvasRenderingContext2D::transform(Self, Double, Double, Double, Double,
 pub fn CanvasRenderingContext2D::translate(Self, Double, Double) -> Unit
 
 pub(all) struct ImageBitmap {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
 }
 pub fn ImageBitmap::as_any(Self) -> @js_core.Any
 pub fn ImageBitmap::close(Self) -> Unit
 pub impl @worker.Transferable for ImageBitmap
 
 pub(all) struct ImageData {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
   data : @arraybuffer.Uint8Array
 }
-pub fn ImageData::ImageData(Int, Int) -> Self
-pub fn ImageData::from_data(@arraybuffer.Uint8Array, Int, Int) -> Self
+pub fn ImageData::ImageData(Int32, Int32) -> Self
+pub fn ImageData::from_data(@arraybuffer.Uint8Array, Int32, Int32) -> Self
 #deprecated
-pub fn ImageData::new(Int, Int) -> Self
+pub fn ImageData::new(Int32, Int32) -> Self
 
 #external
 pub type OffscreenCanvas
-pub fn OffscreenCanvas::OffscreenCanvas(Int, Int) -> Self
+pub fn OffscreenCanvas::OffscreenCanvas(Int32, Int32) -> Self
 pub fn OffscreenCanvas::as_any(Self) -> @js_core.Any
 pub async fn OffscreenCanvas::convertToBlob(Self, options? : String) -> @blob.Blob
 pub fn OffscreenCanvas::getContext(Self, String) -> CanvasRenderingContext2D
-pub fn OffscreenCanvas::height(Self) -> Int
+pub fn OffscreenCanvas::height(Self) -> Int32
 #deprecated
-pub fn OffscreenCanvas::new(Int, Int) -> Self
-pub fn OffscreenCanvas::setHeight(Self, Int) -> Unit
-pub fn OffscreenCanvas::setWidth(Self, Int) -> Unit
+pub fn OffscreenCanvas::new(Int32, Int32) -> Self
+pub fn OffscreenCanvas::setHeight(Self, Int32) -> Unit
+pub fn OffscreenCanvas::setWidth(Self, Int32) -> Unit
 pub fn OffscreenCanvas::transferToImageBitmap(Self) -> ImageBitmap
-pub fn OffscreenCanvas::width(Self) -> Int
+pub fn OffscreenCanvas::width(Self) -> Int32
 pub impl @worker.Transferable for OffscreenCanvas
 
 pub(all) struct TextMetrics {

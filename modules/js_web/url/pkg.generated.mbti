@@ -10,6 +10,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq)
 pub(all) struct URL {
   mut href : String
   mut origin : String
@@ -23,7 +24,7 @@ pub(all) struct URL {
   mut search : String
   mut hash : String
   mut searchParams : URLSearchParams
-} derive(Eq)
+}
 pub fn URL::URL(String, base? : String) -> Self raise @js_core.JsError
 pub fn URL::as_any(Self) -> @js_core.Any
 #deprecated
@@ -80,7 +81,7 @@ pub(all) struct URLPatternResult {
 pub fn URLPatternResult::as_any(Self) -> @js_core.Any
 
 pub(all) struct URLSearchParams {
-  size : Int
+  size : Int32
 }
 pub fn URLSearchParams::append(Self, String, String) -> Unit
 pub fn URLSearchParams::as_any(Self) -> @js_core.Any

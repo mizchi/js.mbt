@@ -12,7 +12,7 @@ extern "js" fn internal_chdir(path : String) -> Unit = "chdir"
 
 ///|
 #module("node:process")
-extern "js" fn internal_exit(code : Int) -> Unit = "exit"
+extern "js" fn internal_exit(code : Int32) -> Unit = "exit"
 
 ///|
 #module("node:process")
@@ -86,13 +86,13 @@ pub fn chdir(path : String) -> Unit {
 
 ///|
 /// JS: process.exit(code)
-pub fn exit(code : Int) -> Unit {
+pub fn exit(code : Int32) -> Unit {
   internal_exit(code)
 }
 
 ///|
 /// JS: process.exitCode
-pub fn exitCode() -> Int {
+pub fn exitCode() -> Int32 {
   process_any()["exitCode"].cast()
 }
 

@@ -288,7 +288,7 @@ pub fn Element::children(self : Element) -> Array[Element] {
 
 ///|
 /// Returns the number of child elements.
-pub fn Element::childElementCount(self : Element) -> Int {
+pub fn Element::childElementCount(self : Element) -> Int32 {
   self.as_any()._get("childElementCount").cast()
 }
 
@@ -335,48 +335,48 @@ pub fn Element::scrollIntoView(self : Element) -> Unit {
 
 ///|
 /// Returns the width of the element including padding but not border.
-pub fn Element::clientWidth(self : Element) -> Int {
+pub fn Element::clientWidth(self : Element) -> Int32 {
   self.as_any()._get("clientWidth").cast()
 }
 
 ///|
 /// Returns the height of the element including padding but not border.
-pub fn Element::clientHeight(self : Element) -> Int {
+pub fn Element::clientHeight(self : Element) -> Int32 {
   self.as_any()._get("clientHeight").cast()
 }
 
 ///|
 /// Returns the width of the element including padding and border.
-pub fn Element::scrollWidth(self : Element) -> Int {
+pub fn Element::scrollWidth(self : Element) -> Int32 {
   self.as_any()._get("scrollWidth").cast()
 }
 
 ///|
 /// Returns the height of the element including padding and border.
-pub fn Element::scrollHeight(self : Element) -> Int {
+pub fn Element::scrollHeight(self : Element) -> Int32 {
   self.as_any()._get("scrollHeight").cast()
 }
 
 ///|
 /// Returns the number of pixels scrolled horizontally.
-pub fn Element::scrollLeft(self : Element) -> Int {
+pub fn Element::scrollLeft(self : Element) -> Int32 {
   self.as_any()._get("scrollLeft").cast()
 }
 
 ///|
 /// Sets the number of pixels scrolled horizontally.
-pub fn Element::setScrollLeft(self : Element, value : Int) -> Unit {
+pub fn Element::setScrollLeft(self : Element, value : Int32) -> Unit {
   self.as_any()._set("scrollLeft", @core.any(value)) |> ignore
 }
 
 ///|
 /// Returns the number of pixels scrolled vertically.
-pub fn Element::scrollTop(self : Element) -> Int {
+pub fn Element::scrollTop(self : Element) -> Int32 {
   self.as_any()._get("scrollTop").cast()
 }
 
 ///|
 /// Sets the number of pixels scrolled vertically.
-pub fn Element::setScrollTop(self : Element, value : Int) -> Unit {
+pub fn Element::setScrollTop(self : Element, value : Int32) -> Unit {
   self.as_any()._set("scrollTop", @core.any(value)) |> ignore
 }

@@ -1,5 +1,5 @@
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "mizchi/js_core" @core,
 } for "test"
 

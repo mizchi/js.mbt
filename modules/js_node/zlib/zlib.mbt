@@ -13,11 +13,11 @@ extern "js" fn ffi_gzip(
 pub fn gzip(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -53,11 +53,11 @@ extern "js" fn ffi_gunzip(
 pub fn gunzip(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -93,11 +93,11 @@ extern "js" fn ffi_deflate(
 pub fn deflate(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -133,11 +133,11 @@ extern "js" fn ffi_inflate(
 pub fn inflate(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -173,11 +173,11 @@ extern "js" fn ffi_brotli_compress(
 pub fn brotli_compress(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -213,11 +213,11 @@ extern "js" fn ffi_brotli_decompress(
 pub fn brotli_decompress(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -253,11 +253,11 @@ extern "js" fn ffi_unzip(
 pub fn unzip(
   buffer : @core.Any,
   callback : (@core.Any?, @core.Any) -> Unit,
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -295,11 +295,11 @@ extern "js" fn ffi_create_gzip(options : @core.Any) -> Gzip = "createGzip"
 ///|
 /// Create a Gzip compression stream
 pub fn create_gzip(
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Gzip {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -336,11 +336,11 @@ extern "js" fn ffi_create_gunzip(options : @core.Any) -> Gunzip = "createGunzip"
 ///|
 /// Create a Gunzip decompression stream
 pub fn create_gunzip(
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Gunzip {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -377,11 +377,11 @@ extern "js" fn ffi_create_deflate(options : @core.Any) -> Deflate = "createDefla
 ///|
 /// Create a Deflate compression stream
 pub fn create_deflate(
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Deflate {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -418,11 +418,11 @@ extern "js" fn ffi_create_inflate(options : @core.Any) -> Inflate = "createInfla
 ///|
 /// Create an Inflate decompression stream
 pub fn create_inflate(
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> Inflate {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -461,11 +461,11 @@ extern "js" fn ffi_create_brotli_compress(
 ///|
 /// Create a Brotli compression stream
 pub fn create_brotli_compress(
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> BrotliCompress {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {
@@ -504,11 +504,11 @@ extern "js" fn ffi_create_brotli_decompress(
 ///|
 /// Create a Brotli decompression stream
 pub fn create_brotli_decompress(
-  level? : Int,
-  chunkSize? : Int,
-  memLevel? : Int,
-  strategy? : Int,
-  windowBits? : Int,
+  level? : Int32,
+  chunkSize? : Int32,
+  memLevel? : Int32,
+  strategy? : Int32,
+  windowBits? : Int32,
 ) -> BrotliDecompress {
   let entries : Array[(String, @core.Any)] = []
   if level is Some(v) {

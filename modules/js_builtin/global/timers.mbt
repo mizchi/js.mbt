@@ -14,11 +14,11 @@ pub fn Timer::as_any(self : Timer) -> @core.Any = "%identity"
 ///
 /// Schedules a function to be called after a specified delay (in milliseconds).
 /// Returns a Timer that can be used to cancel the scheduled execution.
-pub extern "js" fn setTimeout(f : () -> Unit, duration : Int) -> Timer =
+pub extern "js" fn setTimeout(f : () -> Unit, duration : Int32) -> Timer =
   #| (f, duration) => setTimeout(f, duration)
 
 ///|
-pub fn set_timeout(f : () -> Unit, duration : Int) -> Timer {
+pub fn set_timeout(f : () -> Unit, duration : Int32) -> Timer {
   setTimeout(f, duration)
 }
 
@@ -39,11 +39,11 @@ pub fn clear_timeout(timer : Timer) -> Unit {
 ///
 /// Repeatedly calls a function with a fixed time delay between each call.
 /// Returns a Timer that can be used to cancel the interval.
-pub extern "js" fn setInterval(f : () -> Unit, duration : Int) -> Timer =
+pub extern "js" fn setInterval(f : () -> Unit, duration : Int32) -> Timer =
   #| (f, duration) => setInterval(f, duration)
 
 ///|
-pub fn set_interval(f : () -> Unit, duration : Int) -> Timer {
+pub fn set_interval(f : () -> Unit, duration : Int32) -> Timer {
   setInterval(f, duration)
 }
 

@@ -44,14 +44,14 @@ pub fn WebAssemblyMemory::buffer(self : Self) -> @arraybuffer.ArrayBuffer {
 
 ///|
 /// Grow the memory by delta pages
-pub extern "js" fn WebAssemblyMemory::grow(self : Self, delta : Int) -> Int =
+pub extern "js" fn WebAssemblyMemory::grow(self : Self, delta : Int32) -> Int32 =
   #| (self, delta) => self.grow(delta)
 
 ///|
 /// Memory descriptor for creating WebAssembly memory
 pub(all) struct MemoryDescriptor {
-  initial : Int
-  maximum : Int?
+  initial : Int32
+  maximum : Int32?
   shared : Bool
 }
 
@@ -83,7 +83,7 @@ pub fn WebAssemblyTable::as_any(self : WebAssemblyTable) -> @core.Any = "%identi
 
 ///|
 /// Get the length of the table
-pub fn WebAssemblyTable::length(self : Self) -> Int {
+pub fn WebAssemblyTable::length(self : Self) -> Int32 {
   self.as_any()["length"].cast()
 }
 
@@ -91,7 +91,7 @@ pub fn WebAssemblyTable::length(self : Self) -> Int {
 /// Set a value in the table at the given index
 pub fn WebAssemblyTable::set(
   self : Self,
-  index : Int,
+  index : Int32,
   value : @core.Any,
 ) -> Unit {
   ignore(self.as_any()._call("set", [@core.any(index), @core.any(value)]))
@@ -101,9 +101,9 @@ pub fn WebAssemblyTable::set(
 /// Grow the table by delta elements
 pub fn WebAssemblyTable::grow(
   self : Self,
-  delta : Int,
+  delta : Int32,
   value : @core.Any,
-) -> Int {
+) -> Int32 {
   self.as_any()._call("grow", [@core.any(delta), @core.any(value)]).cast()
 }
 
@@ -111,8 +111,8 @@ pub fn WebAssemblyTable::grow(
 /// Table descriptor for creating WebAssembly table
 pub(all) struct TableDescriptor {
   element : String
-  initial : Int
-  maximum : Int?
+  initial : Int32
+  maximum : Int32?
 }
 
 ///|

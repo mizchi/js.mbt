@@ -185,37 +185,37 @@ pub fn to_json(v : @core.Any) -> Json {
   match ffi_typeof(v) {
     "boolean" => {
       let b : Bool = @core.identity(v)
-      return b.to_json()
+      return Json::boolean(b)
     }
     "number" => {
       let n : Double = @core.identity(v)
-      return n.to_json()
+      return Json::number(n)
     }
     "string" => {
       let s : String = @core.identity(v)
-      return s.to_json()
+      return Json::string(s)
     }
     _ => ()
   }
   if ffi_is_array(v) {
-    let len : Int = ffi_get_length(v)
+    let len : Int32 = ffi_get_length(v)
     let arr : Array[Json] = []
     for i = 0; i < len; i = i + 1 {
       let item = ffi_get_index(v, i)
       arr.push(to_json(item))
     }
-    return arr.to_json()
+    return Json::array(arr)
   }
   if ffi_typeof(v) == "object" {
     let out : Map[String, Json] = Map([])
     let keys = ffi_object_keys(v)
-    let keys_len : Int = ffi_get_length(keys)
+    let keys_len : Int32 = ffi_get_length(keys)
     for i = 0; i < keys_len; i = i + 1 {
       let k : String = @core.identity(ffi_get_index(keys, i))
       let val = ffi_get_property(v, k)
       out[k] = to_json(val)
     }
-    return out.to_json()
+    return Json::object(out)
   }
   return Json::object({})
 }
@@ -229,11 +229,11 @@ extern "js" fn ffi_is_array(v : @core.Any) -> Bool =
   #| (v) => Array.isArray(v)
 
 ///|
-extern "js" fn ffi_get_length(v : @core.Any) -> Int =
+extern "js" fn ffi_get_length(v : @core.Any) -> Int32 =
   #| (v) => v.length
 
 ///|
-extern "js" fn ffi_get_index(v : @core.Any, i : Int) -> @core.Any =
+extern "js" fn ffi_get_index(v : @core.Any, i : Int32) -> @core.Any =
   #| (v, i) => v[i]
 
 ///|
@@ -289,7 +289,7 @@ extern "js" fn ffi_get_constructor_name(v : @core.Any) -> String =
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let ok_result : Result[Int, String] = Ok(42)
+/// let ok_result : Result[Int32, String] = Ok(42)
 ///
 /// let is_ok = @convert.is_result_ok(@core.any(ok_result)) // true
 /// ```
@@ -303,7 +303,7 @@ pub fn is_result_ok(v : @core.Any) -> Bool {
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let err_result : Result[Int, String] = Err("error")
+/// let err_result : Result[Int32, String] = Err("error")
 ///
 /// let is_err = @convert.is_result_err(@core.any(err_result)) // true
 /// ```
@@ -318,9 +318,9 @@ pub fn is_result_err(v : @core.Any) -> Bool {
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let ok_result : Result[Int, String] = Ok(42)
+/// let ok_result : Result[Int32, String] = Ok(42)
 ///
-/// let value : Int = @convert.unwrap_ok(@core.any(ok_result)) // 42
+/// let value : Int32 = @convert.unwrap_ok(@core.any(ok_result)) // 42
 /// ```
 pub fn[T] unwrap_ok(v : @core.Any) -> T {
   @core.identity(v["_0"])
@@ -333,7 +333,7 @@ pub fn[T] unwrap_ok(v : @core.Any) -> T {
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let err_result : Result[Int, String] = Err("error")
+/// let err_result : Result[Int32, String] = Err("error")
 ///
 /// let error : String = @convert.unwrap_err(@core.any(err_result)) // "error"
 /// ```
@@ -347,11 +347,11 @@ pub fn[E] unwrap_err(v : @core.Any) -> E {
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let ok_result : Result[Int, String] = Ok(42)
+/// let ok_result : Result[Int32, String] = Ok(42)
 ///
 /// let js_val = @core.any(ok_result)
 ///
-/// let back : Result[Int, String] = @convert.to_result(js_val)
+/// let back : Result[Int32, String] = @convert.to_result(js_val)
 /// ```
 pub fn[T, E] to_result(v : @core.Any) -> Result[T, E] {
   if is_result_ok(v) {
@@ -404,7 +404,7 @@ extern "js" fn ffi_split(s : String, sep : String) -> FixedArray[String] =
 /// Get the $tag index from an enum variant.
 /// All enum variants (both unit and tuple) have a $tag property.
 /// Returns -1 if not an enum.
-pub fn get_enum_tag(v : @core.Any) -> Int {
+pub fn get_enum_tag(v : @core.Any) -> Int32 {
   let tag = v["$tag"]
   if ffi_is_nullish(tag) {
     -1
@@ -426,7 +426,7 @@ pub fn get_enum_tag(v : @core.Any) -> Int {
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let result : Result[Int, String] = Ok(42)
+/// let result : Result[Int32, String] = Ok(42)
 ///
 /// let serialized = @convert.serialize_result(result)
 /// // JavaScript: { "_tag": "Ok", "_0": 42 }
@@ -454,7 +454,7 @@ pub fn[T, E] serialize_result(result : Result[T, E]) -> @core.Any {
 /// ```moonbit nocheck
 /// let serialized = json_parse("{\"_tag\":\"Ok\",\"_0\":42}")
 ///
-/// let result : Result[Int, String] = @convert.deserialize_result(serialized)
+/// let result : Result[Int32, String] = @convert.deserialize_result(serialized)
 /// ```
 pub fn[T, E] deserialize_result(v : @core.Any) -> Result[T, E] {
   let tag : String = @core.identity(v["_tag"])
@@ -472,7 +472,7 @@ pub fn[T, E] deserialize_result(v : @core.Any) -> Result[T, E] {
 /// # Example
 ///
 /// ```moonbit nocheck
-/// let some_val : Int? = Some(42)
+/// let some_val : Int32? = Some(42)
 ///
 /// let serialized = @convert.serialize_option(some_val)
 /// // JavaScript: { "_some": true, "_0": 42 }
@@ -497,7 +497,7 @@ pub fn[T] serialize_option(opt : T?) -> @core.Any {
 /// ```moonbit nocheck
 /// let serialized = json_parse("{\"_some\":true,\"_0\":42}")
 ///
-/// let opt : Int? = @convert.deserialize_option(serialized)
+/// let opt : Int32? = @convert.deserialize_option(serialized)
 /// ```
 pub fn[T] deserialize_option(v : @core.Any) -> T? {
   let is_some : Bool = @core.identity(v["_some"])

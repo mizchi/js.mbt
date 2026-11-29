@@ -2,7 +2,7 @@
 /// Web Blob API
 /// https://developer.mozilla.org/ja/docs/Web/API/Blob
 pub(all) struct Blob {
-  size : Int
+  size : Int32
 }
 
 ///|
@@ -53,8 +53,8 @@ pub async fn Blob::text(self : Self) -> String {
 /// Create a new Blob containing a slice of this Blob
 pub fn Blob::slice(
   self : Self,
-  start? : Int,
-  end? : Int,
+  start? : Int32,
+  end? : Int32,
   content_type? : String,
 ) -> Blob {
   let js = self.as_any()

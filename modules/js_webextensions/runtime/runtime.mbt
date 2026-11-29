@@ -30,7 +30,7 @@ pub fn id() -> String {
 /// MessageSender - info about message sender
 pub struct MessageSender {
   tab : @core.Any
-  frame_id : Int?
+  frame_id : Int32?
   id : String?
   url : String?
 }

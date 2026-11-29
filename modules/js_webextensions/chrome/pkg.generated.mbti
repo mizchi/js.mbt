@@ -46,18 +46,18 @@ pub(all) struct Tabs {
   // private fields
 }
 pub async fn Tabs::create(Self, options? : @tabs.CreateOptions) -> @tabs.Tab
-pub async fn Tabs::duplicate(Self, Int) -> @tabs.Tab
+pub async fn Tabs::duplicate(Self, Int32) -> @tabs.Tab
 pub async fn Tabs::get_current(Self) -> @tabs.Tab?
 pub fn Tabs::on_activated(Self, (@js_core.Any) -> Unit) -> Unit
 pub fn Tabs::on_created(Self, (@tabs.Tab) -> Unit) -> Unit
-pub fn Tabs::on_removed(Self, (Int, @js_core.Any) -> Unit) -> Unit
-pub fn Tabs::on_updated(Self, (Int, @js_core.Any, @tabs.Tab) -> Unit) -> Unit
+pub fn Tabs::on_removed(Self, (Int32, @js_core.Any) -> Unit) -> Unit
+pub fn Tabs::on_updated(Self, (Int32, @js_core.Any, @tabs.Tab) -> Unit) -> Unit
 pub async fn Tabs::query(Self, options? : @tabs.QueryOptions) -> Array[@tabs.Tab]
-pub async fn Tabs::reload(Self, Int, bypass_cache? : Bool) -> Unit
-pub async fn Tabs::remove(Self, Array[Int]) -> Unit
-pub async fn Tabs::remove_tab(Self, Int) -> Unit
-pub async fn Tabs::send_message(Self, Int, @js_core.Any) -> @js_core.Any
-pub async fn Tabs::update(Self, Int, @tabs.UpdateOptions) -> @tabs.Tab
+pub async fn Tabs::reload(Self, Int32, bypass_cache? : Bool) -> Unit
+pub async fn Tabs::remove(Self, Array[Int32]) -> Unit
+pub async fn Tabs::remove_tab(Self, Int32) -> Unit
+pub async fn Tabs::send_message(Self, Int32, @js_core.Any) -> @js_core.Any
+pub async fn Tabs::update(Self, Int32, @tabs.UpdateOptions) -> @tabs.Tab
 
 // Type aliases
 

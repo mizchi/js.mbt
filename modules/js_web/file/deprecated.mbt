@@ -9,7 +9,7 @@ pub fn File::new(
   data : Array[String],
   filename : String,
   content_type? : String,
-  last_modified? : Int,
+  last_modified? : Int32,
 ) -> File {
   File(data, filename, content_type?, last_modified?)
 }

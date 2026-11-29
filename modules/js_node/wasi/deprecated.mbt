@@ -11,9 +11,9 @@ pub fn WASI::new(
   env? : Map[String, String],
   preopens? : Map[String, String],
   returnOnExit? : Bool,
-  stdin? : Int,
-  stdout? : Int,
-  stderr? : Int,
+  stdin? : Int32,
+  stdout? : Int32,
+  stderr? : Int32,
 ) -> WASI {
   WASI(version, args?, env?, preopens?, returnOnExit?, stdin?, stdout?, stderr?)
 }

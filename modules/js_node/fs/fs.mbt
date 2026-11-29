@@ -42,7 +42,7 @@ extern "js" fn internal_realpath_sync(path : String) -> String = "realpathSync"
 ///|
 /// Internal: closeSync via #module
 #module("node:fs")
-extern "js" fn internal_close_sync(fd : Int) -> Unit = "closeSync"
+extern "js" fn internal_close_sync(fd : Int32) -> Unit = "closeSync"
 
 ///|
 /// Internal: createReadStream via #module
@@ -130,7 +130,7 @@ pub fn read_file_sync_string(
 /// JS: fs.readFileSync(path, encoding)
 pub fn read_file_as_string(
   path : String,
-  encoding? : String = "utf8",
+  encoding~ : String = "utf8",
 ) -> String raise @core.ThrowError {
   @core.throwable(fn() { internal_read_file_sync_string(path, encoding) })
 }
@@ -282,27 +282,31 @@ pub fn createWriteStream(path : String) -> @stream.Writable {
 ///|
 /// Internal: chmodSync via #module
 #module("node:fs")
-extern "js" fn internal_chmod_sync(path : String, mode : Int) -> Unit = "chmodSync"
+extern "js" fn internal_chmod_sync(path : String, mode : Int32) -> Unit = "chmodSync"
 
 ///|
 /// Change file permissions synchronously
 #alias(chmod_sync)
-pub fn chmodSync(path : String, mode : Int) -> Unit raise @core.ThrowError {
+pub fn chmodSync(path : String, mode : Int32) -> Unit raise @core.ThrowError {
   @core.throwable(fn() { internal_chmod_sync(path, mode) })
 }
 
 ///|
 /// Internal: chownSync via #module
 #module("node:fs")
-extern "js" fn internal_chown_sync(path : String, uid : Int, gid : Int) -> Unit = "chownSync"
+extern "js" fn internal_chown_sync(
+  path : String,
+  uid : Int32,
+  gid : Int32,
+) -> Unit = "chownSync"
 
 ///|
 /// Change file owner synchronously
 #alias(chown_sync)
 pub fn chownSync(
   path : String,
-  uid : Int,
-  gid : Int,
+  uid : Int32,
+  gid : Int32,
 ) -> Unit raise @core.ThrowError {
   @core.throwable(fn() { internal_chown_sync(path, uid, gid) })
 }
@@ -359,12 +363,12 @@ extern "js" fn internal_truncate_sync(path : String) -> Unit = "truncateSync"
 ///|
 /// Internal: truncateSync with length via #module
 #module("node:fs")
-extern "js" fn internal_truncate_sync_len(path : String, len : Int) -> Unit = "truncateSync"
+extern "js" fn internal_truncate_sync_len(path : String, len : Int32) -> Unit = "truncateSync"
 
 ///|
 /// Truncate file synchronously
 #alias(truncate_sync)
-pub fn truncateSync(path : String, len? : Int) -> Unit raise @core.ThrowError {
+pub fn truncateSync(path : String, len? : Int32) -> Unit raise @core.ThrowError {
   @core.throwable(fn() {
     match len {
       Some(l) => internal_truncate_sync_len(path, l)
@@ -405,12 +409,12 @@ extern "js" fn internal_access_sync(path : String) -> Unit = "accessSync"
 ///|
 /// Internal: accessSync with mode via #module
 #module("node:fs")
-extern "js" fn internal_access_sync_mode(path : String, mode : Int) -> Unit = "accessSync"
+extern "js" fn internal_access_sync_mode(path : String, mode : Int32) -> Unit = "accessSync"
 
 ///|
 /// Check file access synchronously
 #alias(access_sync)
-pub fn accessSync(path : String, mode? : Int) -> Unit raise @core.ThrowError {
+pub fn accessSync(path : String, mode? : Int32) -> Unit raise @core.ThrowError {
   @core.throwable(fn() {
     match mode {
       Some(m) => internal_access_sync_mode(path, m)
@@ -455,7 +459,7 @@ pub fn cpSync(
 ///|
 /// Internal: openSync via #module
 #module("node:fs")
-extern "js" fn internal_open_sync(path : String, flags : String) -> Int = "openSync"
+extern "js" fn internal_open_sync(path : String, flags : String) -> Int32 = "openSync"
 
 ///|
 /// Internal: openSync with mode via #module
@@ -463,8 +467,8 @@ extern "js" fn internal_open_sync(path : String, flags : String) -> Int = "openS
 extern "js" fn internal_open_sync_mode(
   path : String,
   flags : String,
-  mode : Int,
-) -> Int = "openSync"
+  mode : Int32,
+) -> Int32 = "openSync"
 
 ///|
 /// Open file descriptor synchronously
@@ -472,8 +476,8 @@ extern "js" fn internal_open_sync_mode(
 pub fn openSync(
   path : String,
   flags : String,
-  mode? : Int,
-) -> Int raise @core.ThrowError {
+  mode? : Int32,
+) -> Int32 raise @core.ThrowError {
   @core.throwable(fn() {
     match mode {
       Some(m) => internal_open_sync_mode(path, flags, m)
@@ -485,7 +489,7 @@ pub fn openSync(
 ///|
 /// Close file descriptor synchronously
 #alias(close_sync)
-pub fn closeSync(fd : Int) -> Unit raise @core.ThrowError {
+pub fn closeSync(fd : Int32) -> Unit raise @core.ThrowError {
   @core.throwable(fn() { internal_close_sync(fd) })
 }
 
@@ -493,33 +497,33 @@ pub fn closeSync(fd : Int) -> Unit raise @core.ThrowError {
 /// Internal: readSync via #module
 #module("node:fs")
 extern "js" fn internal_read_sync(
-  fd : Int,
+  fd : Int32,
   buffer : @buffer.Buffer,
-  offset : Int,
-  length : Int,
-) -> Int = "readSync"
+  offset : Int32,
+  length : Int32,
+) -> Int32 = "readSync"
 
 ///|
 /// Internal: readSync with position via #module
 #module("node:fs")
 extern "js" fn internal_read_sync_pos(
-  fd : Int,
+  fd : Int32,
   buffer : @buffer.Buffer,
-  offset : Int,
-  length : Int,
-  position : Int,
-) -> Int = "readSync"
+  offset : Int32,
+  length : Int32,
+  position : Int32,
+) -> Int32 = "readSync"
 
 ///|
 /// Read from file descriptor synchronously
 #alias(read_sync)
 pub fn readSync(
-  fd : Int,
+  fd : Int32,
   buffer : @buffer.Buffer,
-  offset : Int,
-  length : Int,
-  position : Int?,
-) -> Int raise @core.ThrowError {
+  offset : Int32,
+  length : Int32,
+  position : Int32?,
+) -> Int32 raise @core.ThrowError {
   @core.throwable(fn() {
     match position {
       Some(pos) => internal_read_sync_pos(fd, buffer, offset, length, pos)
@@ -532,33 +536,33 @@ pub fn readSync(
 /// Internal: writeSync via #module
 #module("node:fs")
 extern "js" fn internal_write_sync(
-  fd : Int,
+  fd : Int32,
   buffer : @buffer.Buffer,
-  offset : Int,
-  length : Int,
-) -> Int = "writeSync"
+  offset : Int32,
+  length : Int32,
+) -> Int32 = "writeSync"
 
 ///|
 /// Internal: writeSync with position via #module
 #module("node:fs")
 extern "js" fn internal_write_sync_pos(
-  fd : Int,
+  fd : Int32,
   buffer : @buffer.Buffer,
-  offset : Int,
-  length : Int,
-  position : Int,
-) -> Int = "writeSync"
+  offset : Int32,
+  length : Int32,
+  position : Int32,
+) -> Int32 = "writeSync"
 
 ///|
 /// Write to file descriptor synchronously
 #alias(write_sync)
 pub fn writeSync(
-  fd : Int,
+  fd : Int32,
   buffer : @buffer.Buffer,
-  offset : Int,
-  length : Int,
-  position : Int?,
-) -> Int raise @core.ThrowError {
+  offset : Int32,
+  length : Int32,
+  position : Int32?,
+) -> Int32 raise @core.ThrowError {
   @core.throwable(fn() {
     match position {
       Some(pos) => internal_write_sync_pos(fd, buffer, offset, length, pos)
@@ -571,21 +575,21 @@ pub fn writeSync(
 
 ///|
 /// File access constants
-pub fn fs_F_OK() -> Int {
+pub fn fs_F_OK() -> Int32 {
   0
 }
 
 ///|
-pub fn fs_R_OK() -> Int {
+pub fn fs_R_OK() -> Int32 {
   4
 }
 
 ///|
-pub fn fs_W_OK() -> Int {
+pub fn fs_W_OK() -> Int32 {
   2
 }
 
 ///|
-pub fn fs_X_OK() -> Int {
+pub fn fs_X_OK() -> Int32 {
   1
 }

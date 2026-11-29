@@ -1,7 +1,7 @@
 ///|
 test "Response body returns ReadableStream" {
   // Create a simple Response with text content
-  let response = Response(body="Hello, World!")
+  let response = @http.Response(body="Hello, World!")
 
   // Get the body as ReadableStream
   let body = response.body()
@@ -15,7 +15,7 @@ test "Response body returns ReadableStream" {
 
 ///|
 test "Response body can be read with reader" {
-  let response = Response(body="test data")
+  let response = @http.Response(body="test data")
   match response.body() {
     Some(stream) => {
       let reader = stream.get_reader()
@@ -29,7 +29,7 @@ test "Response body can be read with reader" {
 
 ///|
 test "Response error has no body" {
-  let response = Response::error()
+  let response = @http.Response::error()
   let body = response.body()
   // Error responses may not have a body
   match body {
@@ -40,7 +40,7 @@ test "Response error has no body" {
 
 ///|
 test "Response clone has independent body stream" {
-  let response = Response(body="original")
+  let response = @http.Response(body="original")
   let cloned = response.clone()
 
   // Both should have bodies
@@ -63,7 +63,7 @@ test "Response clone has independent body stream" {
 
 ///|
 test "Response body can be teed" {
-  let response = Response(body="tee test")
+  let response = @http.Response(body="tee test")
   match response.body() {
     Some(stream) => {
       let (branch1, branch2) = stream.tee()

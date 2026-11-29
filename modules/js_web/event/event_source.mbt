@@ -6,7 +6,7 @@
 ///|
 pub(all) struct EventSource {
   url : String
-  readyState : Int
+  readyState : Int32
   withCredentials : Bool
 }
 
@@ -19,19 +19,19 @@ pub fn EventSource::as_event_target(self : EventSource) -> EventTarget = "%ident
 
 ///|
 /// EventSource ready state: CONNECTING
-pub fn event_source_connecting() -> Int {
+pub fn event_source_connecting() -> Int32 {
   0
 }
 
 ///|
 /// EventSource ready state: OPEN
-pub fn event_source_open() -> Int {
+pub fn event_source_open() -> Int32 {
   1
 }
 
 ///|
 /// EventSource ready state: CLOSED
-pub fn event_source_closed() -> Int {
+pub fn event_source_closed() -> Int32 {
   2
 }
 

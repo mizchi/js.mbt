@@ -17,7 +17,7 @@
 /// In real applications, ReadableStreams come from fetch().body, file reads, etc.
 extern "js" fn test_ffi_readable_from_chunks(
   chunks : FixedArray[String],
-) -> ReadableStream =
+) -> @streams.ReadableStream =
   #| (chunks) => {
   #|   return new ReadableStream({
   #|     start(controller) {
@@ -118,7 +118,7 @@ async test "ReadableStream: read chunks sequentially" {
 ///|
 async test "WritableStream: write chunks sequentially" {
   let writable_js = test_ffi_writable_collector()
-  let writable : WritableStream = @core.identity(writable_js)
+  let writable : @streams.WritableStream = @core.identity(writable_js)
   let writer = writable.get_writer()
   defer writer.release_lock()
 
@@ -150,7 +150,7 @@ async test "WritableStream: write chunks sequentially" {
 async test "ReadableStream: pipe to WritableStream" {
   let readable = test_ffi_readable_from_chunks(["data1", "data2", "data3"])
   let writable_js = test_ffi_writable_collector()
-  let writable : WritableStream = @core.identity(writable_js)
+  let writable : @streams.WritableStream = @core.identity(writable_js)
 
   // Pipe readable to writable
   let pipe_result : @core.Any = readable
@@ -172,11 +172,11 @@ async test "ReadableStream: pipe to WritableStream" {
 async test "TransformStream: transform data through pipeline" {
   let readable = test_ffi_readable_from_chunks(["hello", "world"])
   let writable_js = test_ffi_writable_collector()
-  let writable : WritableStream = @core.identity(writable_js)
+  let writable : @streams.WritableStream = @core.identity(writable_js)
 
   // Create uppercase transformer using FFI
   let transformer = test_ffi_uppercase_transformer()
-  let transform = TransformStream(@core.any(transformer))
+  let transform = @streams.TransformStream(@core.any(transformer))
 
   // Pipe through transform
   let pipe1 : @core.Any = readable
@@ -253,7 +253,7 @@ async test "ReadableStream: cancel stops reading" {
 ///|
 async test "WritableStream: abort stops writing" {
   let writable_js = test_ffi_writable_collector()
-  let writable : WritableStream = @core.identity(writable_js)
+  let writable : @streams.WritableStream = @core.identity(writable_js)
   let writer = writable.get_writer()
   defer writer.release_lock()
 

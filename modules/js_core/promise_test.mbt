@@ -4,7 +4,7 @@
 
 ///|
 async test "Promise: @core.Promise::then" {
-  let resolver : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolver : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   let _ = @core.from_async(async fn() {
     @core.sleep(16)
     resolver.resolve(10)
@@ -20,14 +20,14 @@ async test "Promise: @core.Promise::catch_" {
   let p = @core.Promise::reject(err_val)
   let recovered = p.catch_(_ => @core.Promise::resolve(42 |> @core.any))
   let result : @core.Any = recovered.wait()
-  let v : Int = @core.identity(result)
+  let v : Int32 = @core.identity(result)
   assert_eq(v, 42)
 }
 
 ///|
 async test "Promise: @core.Promise::finally_" {
   let mut finalized = false
-  let resolver : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolver : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   let _ = @core.from_async(async fn() {
     @core.sleep(16)
     resolver.resolve(100)
@@ -67,7 +67,7 @@ async test "Promise: @core.Promise::race" {
 
 ///|
 async test "Promise: @core.Promise::new" {
-  let p : @core.Promise[Int] = @core.Promise(async fn(resolve, _reject) {
+  let p : @core.Promise[Int32] = @core.Promise(async fn(resolve, _reject) {
     @core.sleep(16)
     resolve(42)
   })
@@ -77,7 +77,7 @@ async test "Promise: @core.Promise::new" {
 
 ///|
 async test "Promise: @core.Promise::new with reject" {
-  let p : @core.Promise[Int] = @core.Promise(async fn(_resolve, reject) {
+  let p : @core.Promise[Int32] = @core.Promise(async fn(_resolve, reject) {
     @core.sleep(16)
     reject(Failure::Failure("test error"))
   })
@@ -100,7 +100,7 @@ async test "Promise: @core.Promise::resolve with different types" {
 
 ///|
 async test "Promise: @core.Promise::all with empty array" {
-  let all : @core.Promise[Array[Int]] = @core.Promise::all([])
+  let all : @core.Promise[Array[Int32]] = @core.Promise::all([])
   let results = all.wait()
   assert_eq(results.length(), 0)
 }
@@ -167,7 +167,7 @@ async test "Promise: @core.promisify0 converts async function to Promise functio
 
 ///|
 async test "Promise: @core.promisify1 converts async function to Promise function" {
-  let async_fn = async fn(x : Int) { x * 2 }
+  let async_fn = async fn(x : Int32) { x * 2 }
   let promise_fn = @core.promisify1(async_fn)
   let result = promise_fn(21).wait()
   inspect(result, content="42")
@@ -211,7 +211,7 @@ async test "Promise: Promise.all with async unwrap" {
 
 ///|
 async test "Promise: async function with error converts to rejected Promise" {
-  let async_fn = async fn() -> Int { fail("test error") }
+  let async_fn = async fn() -> Int32 { fail("test error") }
   let promise = @core.from_async(async_fn)
   let result = promise.wait() catch { _e => -1 }
   inspect(result, content="-1")
@@ -219,7 +219,10 @@ async test "Promise: async function with error converts to rejected Promise" {
 
 ///|
 async test "Promise: Promise.new to async unwrap" {
-  let promise : @core.Promise[Int] = @core.Promise(async fn(resolve, _reject) {
+  let promise : @core.Promise[Int32] = @core.Promise(async fn(
+    resolve,
+    _reject,
+  ) {
     resolve(999)
   })
   let result = promise.wait()
@@ -229,8 +232,8 @@ async test "Promise: Promise.new to async unwrap" {
 ///|
 async test "Promise: chaining async and Promise operations" {
   let step1 = async fn() { 5 }
-  let step2 = async fn(x : Int) { @core.Promise::resolve(x * 2).wait() }
-  let step3 = async fn(x : Int) { x + 10 }
+  let step2 = async fn(x : Int32) { @core.Promise::resolve(x * 2).wait() }
+  let step3 = async fn(x : Int32) { x + 10 }
   let result = (async fn() {
     let v1 = step1()
     let v2 = step2(v1)
@@ -299,7 +302,7 @@ async test "Promise: Promise.finally_ always executes (3)" {
   inspect(str_result, content="test")
 
   // async function that returns Bool
-  let bool_fn = async fn(x : Int) { x > 10 }
+  let bool_fn = async fn(x : Int32) { x > 10 }
   let promise_bool_fn = @core.promisify1(bool_fn)
   let bool_result = promise_bool_fn(20).wait()
   inspect(bool_result, content="true")
@@ -316,7 +319,7 @@ async test "Promise: @core.promisify0" {
 
 ///|
 async test "Promise: @core.promisify1" {
-  let async_fn = async fn(x : Int) { x * 2 }
+  let async_fn = async fn(x : Int32) { x * 2 }
   let promise_fn = @core.promisify1(async_fn)
   let p = promise_fn(21)
   let result = p.wait()
@@ -325,7 +328,7 @@ async test "Promise: @core.promisify1" {
 
 ///|
 async test "Promise: @core.promisify2" {
-  let async_fn = async fn(x : Int, y : Int) { x + y }
+  let async_fn = async fn(x : Int32, y : Int32) { x + y }
   let promise_fn = @core.promisify2(async_fn)
   let p = promise_fn(20, 22)
   let result = p.wait()
@@ -334,7 +337,7 @@ async test "Promise: @core.promisify2" {
 
 ///|
 async test "Promise: @core.promisify3" {
-  let async_fn = async fn(x : Int, y : Int, z : Int) { x + y + z }
+  let async_fn = async fn(x : Int32, y : Int32, z : Int32) { x + y + z }
   let promise_fn = @core.promisify3(async_fn)
   let p = promise_fn(10, 20, 12)
   let result = p.wait()
@@ -370,7 +373,7 @@ async test "Promise: suspend with reject" {
 
 ///|
 async test "Promise: Promise chain" {
-  let resolver : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolver : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   let _ = @core.from_async(async fn() {
     @core.sleep(16)
     resolver.resolve(1)
@@ -395,7 +398,7 @@ async test "Promise: @core.Promise::resolve with different types (2)" {
 
 ///|
 async test "Promise: @core.Promise::all with empty array (2)" {
-  let all : @core.Promise[Array[Int]] = @core.Promise::all([])
+  let all : @core.Promise[Array[Int32]] = @core.Promise::all([])
   let results = all.wait()
   assert_eq(results.length(), 0)
 }
@@ -410,13 +413,13 @@ async test "Promise: @core.Promise::race with single promise (2)" {
 
 ///|
 async test "Promise: nested promises" {
-  let resolver : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolver : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   let _ = @core.from_async(async fn() {
     @core.sleep(16)
     resolver.resolve(10)
   })
   let p1 = resolver.promise.then(v => {
-    let inner_resolver : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+    let inner_resolver : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
     let _ = @core.from_async(async fn() {
       @core.sleep(16)
       inner_resolver.resolve(v * 2)
@@ -450,7 +453,7 @@ async test "Promise: @core.Promise::all with mixed resolution times" {
 
 ///|
 async test "Promise: @core.Promise::withPromiseResolvers multiple resolve calls" {
-  let resolver : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolver : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   resolver.resolve(1)
   resolver.resolve(2) // second call should be ignored
   let result = resolver.promise.wait()
@@ -463,7 +466,7 @@ async test "Promise: Promise chain with error recovery" {
   let p = @core.Promise::reject(err_val)
     .catch_(_ => @core.Promise::resolve(10 |> @core.any))
     .then(v => {
-      let i : Int = @core.identity(v)
+      let i : Int32 = @core.identity(v)
       @core.Promise::resolve(i * 2)
     })
   let result = p.wait()
@@ -474,7 +477,7 @@ async test "Promise: Promise chain with error recovery" {
 /// @core.Promise::then with error handling path
 async test "Promise: @core.Promise::then with raise and catch" {
   let p = @core.Promise::resolve(10)
-  let transformed = p.then(fn(_x) -> @core.Promise[Int] raise {
+  let transformed = p.then(fn(_x) -> @core.Promise[Int32] raise {
     raise Failure::Failure("intentional error")
   })
   let result = transformed.wait() catch { _e => -1 }
@@ -527,7 +530,7 @@ async test "Promise: rejection propagates through then chain" {
       @core.Promise::resolve(100 |> @core.any)
     })
   let result : @core.Any = p.wait() catch { _e => @core.any(-1) }
-  let num : Int = @core.identity(result)
+  let num : Int32 = @core.identity(result)
   inspect(num, content="-1")
 }
 
@@ -547,7 +550,7 @@ async test "Promise: multiple catch handlers in chain" {
       @core.Promise::resolve(99 |> @core.any)
     })
   let result : @core.Any = p.wait()
-  let num : Int = @core.identity(result)
+  let num : Int32 = @core.identity(result)
   inspect(num, content="42")
   inspect(first_catch_called, content="true")
   inspect(second_catch_called, content="false")
@@ -562,7 +565,7 @@ async test "Promise: catch then finally chain" {
     .catch_(_ => @core.Promise::resolve(42 |> @core.any))
     .finally_(fn() { finally_called = true })
   let result : @core.Any = p.wait()
-  let num : Int = @core.identity(result)
+  let num : Int32 = @core.identity(result)
   inspect(num, content="42")
   inspect(finally_called, content="true")
 }
@@ -571,7 +574,7 @@ async test "Promise: catch then finally chain" {
 /// Rejection in then followed by catch
 async test "Promise: rejection in then followed by catch" {
   let p = @core.Promise::resolve(10)
-    .then(fn(_x) -> @core.Promise[Int] raise {
+    .then(fn(_x) -> @core.Promise[Int32] raise {
       raise Failure::Failure("error in then")
     })
     .catch_(_ => @core.Promise::resolve(-1))
@@ -587,7 +590,7 @@ async test "Promise: nested catch handlers" {
     .catch_(_ => @core.Promise::reject(@core.identity(@core.new_object())))
     .catch_(_ => @core.Promise::resolve(100 |> @core.any))
   let result : @core.Any = p.wait()
-  let num : Int = @core.identity(result)
+  let num : Int32 = @core.identity(result)
   inspect(num, content="100")
 }
 
@@ -595,14 +598,14 @@ async test "Promise: nested catch handlers" {
 
 ///|
 async test "Promise: @core.from_async basic" {
-  let p : @core.Promise[Int] = @core.from_async(async fn() { 42 })
+  let p : @core.Promise[Int32] = @core.from_async(async fn() { 42 })
   let result = p.wait()
   assert_eq(result, 42)
 }
 
 ///|
 async test "Promise: @core.from_async with async operation" {
-  let p : @core.Promise[Int] = @core.from_async(async fn() {
+  let p : @core.Promise[Int32] = @core.from_async(async fn() {
     @core.sleep(16)
     100
   })
@@ -612,7 +615,7 @@ async test "Promise: @core.from_async with async operation" {
 
 ///|
 async test "Promise: @core.from_async with await inside" {
-  let p : @core.Promise[Int] = @core.from_async(async fn() {
+  let p : @core.Promise[Int32] = @core.from_async(async fn() {
     let inner = @core.Promise::resolve(10)
     let v = inner.wait()
     v * 2
@@ -623,7 +626,7 @@ async test "Promise: @core.from_async with await inside" {
 
 ///|
 async test "Promise: @core.from_async auto-rejects on error" {
-  let p : @core.Promise[Int] = @core.from_async(async fn() {
+  let p : @core.Promise[Int32] = @core.from_async(async fn() {
     fail("auto reject error")
   })
   try p.wait() catch {
@@ -637,7 +640,7 @@ async test "Promise: @core.from_async auto-rejects on error" {
 
 ///|
 async test "Promise: PromiseResolvers::reject" {
-  let resolvers : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolvers : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   resolvers.reject(Failure::Failure("rejected"))
   try resolvers.promise.wait() catch {
     _ => ()
@@ -671,7 +674,7 @@ async test "JS Async: sleep multiple times" {
 
 ///|
 async test "promisify0: handles error by rejecting promise" {
-  let failing_fn = async fn() -> Int { fail("test error") }
+  let failing_fn = async fn() -> Int32 { fail("test error") }
   let promise_fn = @core.promisify0(failing_fn)
   let promise = promise_fn()
 
@@ -688,7 +691,7 @@ async test "promisify0: handles error by rejecting promise" {
 
 ///|
 async test "promisify1: handles error by rejecting promise" {
-  let failing_fn = async fn(x : Int) -> Int {
+  let failing_fn = async fn(x : Int32) -> Int32 {
     if x < 0 {
       fail("negative value")
     } else {
@@ -711,7 +714,7 @@ async test "promisify1: handles error by rejecting promise" {
 
 ///|
 async test "promisify2: handles error by rejecting promise" {
-  let failing_fn = async fn(x : Int, y : Int) -> Int {
+  let failing_fn = async fn(x : Int32, y : Int32) -> Int32 {
     if x + y < 0 {
       fail("sum is negative")
     } else {
@@ -734,7 +737,7 @@ async test "promisify2: handles error by rejecting promise" {
 
 ///|
 async test "promisify3: handles error by rejecting promise" {
-  let failing_fn = async fn(x : Int, y : Int, z : Int) -> Int {
+  let failing_fn = async fn(x : Int32, y : Int32, z : Int32) -> Int32 {
     if x + y + z < 0 {
       fail("sum is negative")
     } else {
@@ -791,7 +794,7 @@ async test "JS Async: run_async with multiple sleep calls" {
 ///|
 /// Test that @core.promisify0 creates a Promise
 test "promisify0 creates a Promise" {
-  async fn test_fn0() -> Int {
+  async fn test_fn0() -> Int32 {
     42
   }
 
@@ -805,7 +808,7 @@ test "promisify0 creates a Promise" {
 ///|
 /// Test that @core.promisify1 creates a Promise
 test "promisify1 creates a Promise" {
-  async fn test_fn1(x : Int) -> Int {
+  async fn test_fn1(x : Int32) -> Int32 {
     x * 2
   }
 
@@ -818,7 +821,7 @@ test "promisify1 creates a Promise" {
 ///|
 /// Test that @core.promisify2 creates a Promise
 test "promisify2 creates a Promise" {
-  async fn test_fn2(x : Int, y : Int) -> Int {
+  async fn test_fn2(x : Int32, y : Int32) -> Int32 {
     x + y
   }
 
@@ -831,7 +834,7 @@ test "promisify2 creates a Promise" {
 ///|
 /// Test that @core.promisify3 creates a Promise
 test "promisify3 creates a Promise" {
-  async fn test_fn3(x : Int, y : Int, z : Int) -> Int {
+  async fn test_fn3(x : Int32, y : Int32, z : Int32) -> Int32 {
     x + y + z
   }
 
@@ -845,7 +848,7 @@ test "promisify3 creates a Promise" {
 
 ///|
 async test "Promise::new with exception in callback" {
-  let p : @core.Promise[Int] = @core.Promise(async fn(_resolve, _reject) {
+  let p : @core.Promise[Int32] = @core.Promise(async fn(_resolve, _reject) {
     fail("error in promise callback")
   })
   try p.wait() catch {
@@ -857,7 +860,7 @@ async test "Promise::new with exception in callback" {
 
 ///|
 async test "PromiseResolvers::resolve direct call" {
-  let resolvers : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolvers : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   resolvers.resolve(999)
   let result = resolvers.promise.wait()
   inspect(result, content="999")
@@ -865,7 +868,7 @@ async test "PromiseResolvers::resolve direct call" {
 
 ///|
 async test "PromiseResolvers::reject direct call" {
-  let resolvers : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolvers : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   resolvers.reject(Failure::Failure("direct reject"))
   try resolvers.promise.wait() catch {
     _ => ()

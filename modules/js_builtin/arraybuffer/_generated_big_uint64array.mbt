@@ -9,19 +9,19 @@ pub fn BigUint64Array::cast_from_typed_array(
 
 ///|
 /// Inherited from TypedArray
-pub fn BigUint64Array::length(self : Self) -> Int {
+pub fn BigUint64Array::length(self : Self) -> Int32 {
   self.as_typed_array().length()
 }
 
 ///|
 /// Inherited from TypedArray
-pub fn BigUint64Array::byteLength(self : Self) -> Int {
+pub fn BigUint64Array::byteLength(self : Self) -> Int32 {
   self.as_typed_array().byteLength()
 }
 
 ///|
 /// Inherited from TypedArray
-pub fn BigUint64Array::byteOffset(self : Self) -> Int {
+pub fn BigUint64Array::byteOffset(self : Self) -> Int32 {
   self.as_typed_array().byteOffset()
 }
 
@@ -29,9 +29,9 @@ pub fn BigUint64Array::byteOffset(self : Self) -> Int {
 /// Inherited from TypedArray
 pub fn BigUint64Array::indexOf(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
-) -> Int {
+  search_element : Int32,
+  from_index~ : Int32 = 0,
+) -> Int32 {
   self.as_typed_array().indexOf(search_element, from_index~)
 }
 
@@ -39,9 +39,9 @@ pub fn BigUint64Array::indexOf(
 /// Inherited from TypedArray
 pub fn BigUint64Array::lastIndexOf(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
-) -> Int {
+  search_element : Int32,
+  from_index~ : Int32 = 0,
+) -> Int32 {
   self.as_typed_array().lastIndexOf(search_element, from_index~)
 }
 
@@ -59,7 +59,7 @@ pub fn BigUint64Array::sort(self : Self) -> TypedArray {
 
 ///|
 /// Inherited from TypedArray
-pub fn BigUint64Array::join(self : Self, separator? : String = ", ") -> String {
+pub fn BigUint64Array::join(self : Self, separator~ : String = ", ") -> String {
   self.as_typed_array().join(separator~)
 }
 
@@ -71,13 +71,17 @@ pub fn BigUint64Array::toString(self : Self) -> String {
 
 ///|
 /// Inherited from TypedArray
-pub fn BigUint64Array::set_at(self : Self, index : Int, value : Int) -> Unit {
+pub fn BigUint64Array::set_at(
+  self : Self,
+  index : Int32,
+  value : Int32,
+) -> Unit {
   self.as_typed_array().set_at(index, value)
 }
 
 ///|
 /// Inherited from TypedArray
-pub fn BigUint64Array::get_at(self : Self, index : Int) -> Int {
+pub fn BigUint64Array::get_at(self : Self, index : Int32) -> Int32 {
   self.as_typed_array().get_at(index)
 }
 
@@ -85,8 +89,8 @@ pub fn BigUint64Array::get_at(self : Self, index : Int) -> Int {
 /// Inherited from TypedArray
 pub fn BigUint64Array::set(
   self : Self,
-  array : Array[Int],
-  offset? : Int = 0,
+  array : Array[Int32],
+  offset~ : Int32 = 0,
 ) -> Unit {
   self.as_typed_array().set(array, offset~)
 }
@@ -95,8 +99,8 @@ pub fn BigUint64Array::set(
 /// Inherited from TypedArray
 pub fn BigUint64Array::includes(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
+  search_element : Int32,
+  from_index~ : Int32 = 0,
 ) -> Bool {
   self.as_typed_array().includes(search_element, from_index~)
 }

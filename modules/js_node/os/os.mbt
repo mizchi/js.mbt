@@ -73,7 +73,7 @@ extern "js" fn internal_version() -> String = "version"
 
 ///|
 #module("node:os")
-extern "js" fn internal_available_parallelism() -> Int = "availableParallelism"
+extern "js" fn internal_available_parallelism() -> Int32 = "availableParallelism"
 
 ///|
 #module("node:os")
@@ -95,37 +95,37 @@ pub fn CpuInfo::model(self : CpuInfo) -> String {
 
 ///|
 /// Get the CPU speed in MHz
-pub fn CpuInfo::speed(self : CpuInfo) -> Int {
+pub fn CpuInfo::speed(self : CpuInfo) -> Int32 {
   self.to_any()["speed"].cast()
 }
 
 ///|
 /// Get user CPU time in milliseconds
-pub fn CpuInfo::times_user(self : CpuInfo) -> Int {
+pub fn CpuInfo::times_user(self : CpuInfo) -> Int32 {
   self.to_any()["times"]["user"].cast()
 }
 
 ///|
 /// Get nice CPU time in milliseconds
-pub fn CpuInfo::times_nice(self : CpuInfo) -> Int {
+pub fn CpuInfo::times_nice(self : CpuInfo) -> Int32 {
   self.to_any()["times"]["nice"].cast()
 }
 
 ///|
 /// Get system CPU time in milliseconds
-pub fn CpuInfo::times_sys(self : CpuInfo) -> Int {
+pub fn CpuInfo::times_sys(self : CpuInfo) -> Int32 {
   self.to_any()["times"]["sys"].cast()
 }
 
 ///|
 /// Get idle CPU time in milliseconds
-pub fn CpuInfo::times_idle(self : CpuInfo) -> Int {
+pub fn CpuInfo::times_idle(self : CpuInfo) -> Int32 {
   self.to_any()["times"]["idle"].cast()
 }
 
 ///|
 /// Get IRQ CPU time in milliseconds
-pub fn CpuInfo::times_irq(self : CpuInfo) -> Int {
+pub fn CpuInfo::times_irq(self : CpuInfo) -> Int32 {
   self.to_any()["times"]["irq"].cast()
 }
 
@@ -145,13 +145,13 @@ pub fn UserInfo::username(self : UserInfo) -> String {
 
 ///|
 /// Get the user ID (uid)
-pub fn UserInfo::uid(self : UserInfo) -> Int {
+pub fn UserInfo::uid(self : UserInfo) -> Int32 {
   self.to_any()["uid"].cast()
 }
 
 ///|
 /// Get the group ID (gid)
-pub fn UserInfo::gid(self : UserInfo) -> Int {
+pub fn UserInfo::gid(self : UserInfo) -> Int32 {
   self.to_any()["gid"].cast()
 }
 
@@ -337,7 +337,7 @@ pub fn eol() -> String {
 ///|
 /// Returns the priority of the process specified by pid
 #alias(get_priority)
-pub fn getPriority(pid~ : Int?) -> Int {
+pub fn getPriority(pid~ : Int32?) -> Int32 {
   let os : @core.Any = os_module() |> @core.any
   match pid {
     Some(p) => os._call("getPriority", [@core.any(p)]).cast()
@@ -348,7 +348,7 @@ pub fn getPriority(pid~ : Int?) -> Int {
 ///|
 /// Sets the scheduling priority for the process
 #alias(set_priority)
-pub fn setPriority(priority : Int, pid~ : Int?) -> Unit {
+pub fn setPriority(priority : Int32, pid~ : Int32?) -> Unit {
   let os : @core.Any = os_module() |> @core.any
   match pid {
     Some(p) =>
@@ -360,7 +360,7 @@ pub fn setPriority(priority : Int, pid~ : Int?) -> Unit {
 ///|
 /// Returns the number of logical CPU cores available
 #alias(available_parallelism)
-pub fn availableParallelism() -> Int {
+pub fn availableParallelism() -> Int32 {
   internal_available_parallelism()
 }
 

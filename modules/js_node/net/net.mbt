@@ -13,7 +13,7 @@ extern "js" fn internal_is_ipv6(input : String) -> Bool = "isIPv6"
 
 ///|
 #module("node:net")
-extern "js" fn internal_is_ip(input : String) -> Int = "isIP"
+extern "js" fn internal_is_ip(input : String) -> Int32 = "isIP"
 
 ///|
 /// AddressInfo - Result of server.address() when listening on TCP
@@ -25,7 +25,7 @@ pub fn AddressInfo::as_any(self : AddressInfo) -> @core.Any = "%identity"
 
 ///|
 /// Get the port number
-pub fn AddressInfo::port(self : AddressInfo) -> Int {
+pub fn AddressInfo::port(self : AddressInfo) -> Int32 {
   self.as_any()["port"].cast()
 }
 
@@ -61,7 +61,7 @@ pub fn Socket::as_duplex(self : Socket) -> @stream.Duplex {
 
 ///|
 /// Connect the socket to a port and host
-pub fn Socket::connect(self : Socket, port : Int, host? : String) -> Socket {
+pub fn Socket::connect(self : Socket, port : Int32, host? : String) -> Socket {
   match host {
     Some(h) =>
       self.as_any()._call("connect", [@core.any(port), @core.any(h)]).cast()
@@ -119,7 +119,7 @@ pub fn Socket::setNoDelay(self : Socket, noDelay : Bool) -> Socket {
 
 ///|
 /// Set timeout
-pub fn Socket::setTimeout(self : Socket, timeout : Int) -> Socket {
+pub fn Socket::setTimeout(self : Socket, timeout : Int32) -> Socket {
   self.as_any()._call("setTimeout", [@core.any(timeout)]).cast()
 }
 
@@ -131,7 +131,7 @@ pub fn Socket::remoteAddress(self : Socket) -> String? {
 
 ///|
 /// Get the remote port
-pub fn Socket::remotePort(self : Socket) -> Int? {
+pub fn Socket::remotePort(self : Socket) -> Int32? {
   self.as_any()["remotePort"] |> @core.identity_option
 }
 
@@ -143,7 +143,7 @@ pub fn Socket::localAddress(self : Socket) -> String? {
 
 ///|
 /// Get the local port
-pub fn Socket::localPort(self : Socket) -> Int? {
+pub fn Socket::localPort(self : Socket) -> Int32? {
   self.as_any()["localPort"] |> @core.identity_option
 }
 
@@ -155,13 +155,13 @@ pub fn Socket::destroyed(self : Socket) -> Bool {
 
 ///|
 /// Get bytes read
-pub fn Socket::bytesRead(self : Socket) -> Int {
+pub fn Socket::bytesRead(self : Socket) -> Int32 {
   self.as_any()["bytesRead"].cast()
 }
 
 ///|
 /// Get bytes written
-pub fn Socket::bytesWritten(self : Socket) -> Int {
+pub fn Socket::bytesWritten(self : Socket) -> Int32 {
   self.as_any()["bytesWritten"].cast()
 }
 
@@ -181,9 +181,9 @@ pub fn Server::as_any(self : Server) -> @core.Any = "%identity"
 /// Listen on a port and host
 pub fn Server::listen(
   self : Server,
-  port : Int,
+  port : Int32,
   host? : String,
-  backlog? : Int,
+  backlog? : Int32,
   callback? : () -> Unit,
 ) -> Server {
   // Register callback as 'listening' event listener if provided
@@ -240,13 +240,13 @@ pub fn Server::listening(self : Server) -> Bool {
 
 ///|
 /// Get max connections
-pub fn Server::maxConnections(self : Server) -> Int? {
+pub fn Server::maxConnections(self : Server) -> Int32? {
   self.as_any()._get("maxConnections") |> @core.identity_option
 }
 
 ///|
 /// Set max connections
-pub fn Server::set_maxConnections(self : Server, max : Int) -> Unit {
+pub fn Server::set_maxConnections(self : Server, max : Int32) -> Unit {
   self.as_any()._set("maxConnections", @core.any(max))
 }
 
@@ -254,7 +254,7 @@ pub fn Server::set_maxConnections(self : Server, max : Int) -> Unit {
 
 ///|
 /// Create a new Socket and connect
-pub fn createConnection(port : Int, host? : String) -> Socket {
+pub fn createConnection(port : Int32, host? : String) -> Socket {
   match host {
     Some(h) =>
       net_module()
@@ -266,7 +266,7 @@ pub fn createConnection(port : Int, host? : String) -> Socket {
 
 ///|
 /// Alias for createConnection
-pub fn connect(port : Int, host? : String) -> Socket {
+pub fn connect(port : Int32, host? : String) -> Socket {
   createConnection(port, host?)
 }
 
@@ -277,7 +277,7 @@ pub fn createServer(
   pauseOnConnect? : Bool,
   noDelay? : Bool,
   keepAlive? : Bool,
-  keepAliveInitialDelay? : Int,
+  keepAliveInitialDelay? : Int32,
 ) -> Server {
   let has_options = allowHalfOpen is Some(_) ||
     pauseOnConnect is Some(_) ||
@@ -322,6 +322,6 @@ pub fn isIPv6(input : String) -> Bool {
 
 ///|
 /// Check IP version (returns 4, 6, or 0 for invalid)
-pub fn isIP(input : String) -> Int {
+pub fn isIP(input : String) -> Int32 {
   internal_is_ip(input)
 }

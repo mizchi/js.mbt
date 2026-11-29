@@ -6,9 +6,9 @@
 /// Deprecated alias for the `TrustedTypePolicyOptions(..)` constructor.
 #deprecated("use `TrustedTypePolicyOptions(..)` instead")
 pub fn TrustedTypePolicyOptions::new(
-  create_html? : ((String) -> String)? = None,
-  create_script? : ((String) -> String)? = None,
-  create_script_url? : ((String) -> String)? = None,
+  create_html~ : ((String) -> String)? = None,
+  create_script~ : ((String) -> String)? = None,
+  create_script_url~ : ((String) -> String)? = None,
 ) -> TrustedTypePolicyOptions {
   TrustedTypePolicyOptions(create_html~, create_script~, create_script_url~)
 }

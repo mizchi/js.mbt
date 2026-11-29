@@ -47,7 +47,7 @@ test "ToAny - generic function usage" {
   set_prop(obj, "age", 30)
   set_prop(obj, "active", true)
   let name : String = obj["name"] |> Any::cast()
-  let age : Int = obj["age"] |> Any::cast()
+  let age : Int32 = obj["age"] |> Any::cast()
   let active : Bool = obj["active"] |> Any::cast()
   inspect(name, content="Alice")
   inspect(age, content="30")

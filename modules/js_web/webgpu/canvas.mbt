@@ -48,7 +48,7 @@ pub fn GPUCanvasContext::configure(
   self : GPUCanvasContext,
   device : GPUDevice,
   format : String,
-  usage? : Int,
+  usage? : Int32,
   view_formats? : Array[String],
   color_space? : String,
   alpha_mode? : String,

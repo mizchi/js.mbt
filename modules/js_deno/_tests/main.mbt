@@ -501,7 +501,7 @@ fn main {
 
     // Set up message handler and wait for response
     let result = worker_round_trip(worker, @core.any(21))
-    let value : Int = @core.identity(result)
+    let value : Int32 = @core.identity(result)
     assert_eq(value, 42)
     worker.terminate()
   })
@@ -518,8 +518,8 @@ fn main {
     msg._set("a", 3 |> @core.any)
     msg._set("b", 4 |> @core.any)
     let result = worker_round_trip(worker, @core.any(msg))
-    let sum : Int = @core.identity(result._get("sum"))
-    let product : Int = @core.identity(result._get("product"))
+    let sum : Int32 = @core.identity(result._get("sum"))
+    let product : Int32 = @core.identity(result._get("product"))
     assert_eq(sum, 7)
     assert_eq(product, 12)
     worker.terminate()

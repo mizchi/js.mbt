@@ -36,14 +36,14 @@ test "URL parse" {
 ///|
 test "fileURLToPath" {
   let file_url = "file:///home/user/file.txt"
-  let path = fileURLToPath(file_url)
+  let path = @url.fileURLToPath(file_url)
   assert_eq(path, "/home/user/file.txt")
 }
 
 ///|
 test "pathToFileURL" {
   let path = "/home/user/file.txt"
-  let url = pathToFileURL(path)
+  let url = @url.pathToFileURL(path)
   assert_eq(url.protocol, "file:")
   assert_eq(url.pathname, "/home/user/file.txt")
 }
@@ -51,21 +51,21 @@ test "pathToFileURL" {
 ///|
 test "fileURLToPath and pathToFileURL roundtrip" {
   let original_path = "/tmp/test.txt"
-  let url = pathToFileURL(original_path)
-  let path = fileURLToPathFromURL(url)
+  let url = @url.pathToFileURL(original_path)
+  let path = @url.fileURLToPathFromURL(url)
   assert_eq(path, original_path)
 }
 
 ///|
 test "urlToHttpOptions" {
   let url = @weburl.URL("https://example.com:8080/path?query=value")
-  let options = urlToHttpOptions(url)
+  let options = @url.urlToHttpOptions(url)
   let protocol : String = @core.identity(options._get("protocol"))
   assert_eq(protocol, "https:")
   let hostname : String = @core.identity(options._get("hostname"))
   assert_eq(hostname, "example.com")
   // port is returned as a number in the options object
-  let port : Int = @core.identity(options._get("port"))
+  let port : Int32 = @core.identity(options._get("port"))
   assert_eq(port, 8080)
   let pathname : String = @core.identity(options._get("pathname"))
   assert_eq(pathname, "/path")

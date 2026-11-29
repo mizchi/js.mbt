@@ -15,7 +15,7 @@ extern "js" fn ffi_fetch_request(request : Request) -> @core.Promise[Response] =
 pub async fn fetch(
   url : String,
   method_~ : String,
-  headers? : Map[String, String] = {},
+  headers~ : Map[String, String] = {},
   cache? : String,
   mode? : String,
   body? : @core.Any, // String, ArrayBuffer, FormData, etc.

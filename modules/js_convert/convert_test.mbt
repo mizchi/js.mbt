@@ -4,9 +4,9 @@ test "from_map converts Map to JS object" {
     "name": @core.any("Alice"),
     "age": @core.any(30),
   }
-  let obj = from_map(map)
+  let obj = @convert.from_map(map)
   let name : String = obj["name"].cast()
-  let age : Int = obj["age"].cast()
+  let age : Int32 = obj["age"].cast()
   inspect(name, content="Alice")
   inspect(age, content="30")
 }
@@ -18,9 +18,9 @@ test "from_option_map skips None values" {
     "email": None,
     "age": Some(@core.any(25)),
   }
-  let obj = from_option_map(map)
+  let obj = @convert.from_option_map(map)
   let name : String = obj["name"].cast()
-  let age : Int = obj["age"].cast()
+  let age : Int32 = obj["age"].cast()
   let email : @core.Any = obj["email"].cast()
   inspect(name, content="Bob")
   inspect(age, content="25")
@@ -30,7 +30,7 @@ test "from_option_map skips None values" {
 ///|
 test "from_option_map_or_undefined returns undefined when all None" {
   let map : Map[String, @core.Any?] = { "a": None, "b": None }
-  let result : @core.Any = from_option_map_or_undefined(map).cast()
+  let result : @core.Any = @convert.from_option_map_or_undefined(map).cast()
   inspect(@core.is_undefined(result), content="true")
 }
 
@@ -40,8 +40,8 @@ test "from_option_map_or_undefined returns object when has values" {
     "timeout": Some(@core.any(5000)),
     "retries": None,
   }
-  let result = from_option_map_or_undefined(map)
-  let timeout : Int = result["timeout"].cast()
+  let result = @convert.from_option_map_or_undefined(map)
+  let timeout : Int32 = result["timeout"].cast()
   inspect(timeout, content="5000")
 }
 
@@ -53,7 +53,7 @@ test "from_json converts Json to JS value" {
     "active": true,
     "tags": ["a", "b"],
   }
-  let obj = from_json(json)
+  let obj = @convert.from_json(json)
   let name : String = obj["name"].cast()
   let age : Double = obj["age"].cast()
   let active : Bool = obj["active"].cast()
@@ -69,7 +69,7 @@ test "to_json converts JS value to Json" {
   let obj = @core.new_object()
   obj["name"] = @core.any("Bob")
   obj["age"] = @core.any(25)
-  let json = to_json(obj)
+  let json = @convert.to_json(obj)
   debug_inspect(
     json,
     content=(
@@ -80,8 +80,8 @@ test "to_json converts JS value to Json" {
 
 ///|
 test "to_json handles arrays" {
-  let arr : Array[@core.Any] = [@core.any(1), @core.any(2), @core.any(3)]
-  let json = to_json(@core.any(arr))
+  let arr : FixedArray[@core.Any] = [@core.any(1), @core.any(2), @core.any(3)]
+  let json = @convert.to_json(@core.any(arr))
   debug_inspect(json, content="Array([Number(1), Number(2), Number(3)])")
 }
 
@@ -89,17 +89,17 @@ test "to_json handles arrays" {
 test "to_json handles null and undefined" {
   let null_val = @core.null()
   let undef_val = @core.undefined()
-  debug_inspect(to_json(@core.any(null_val)), content="Null")
-  debug_inspect(to_json(@core.any(undef_val)), content="Null")
+  debug_inspect(@convert.to_json(@core.any(null_val)), content="Null")
+  debug_inspect(@convert.to_json(@core.any(undef_val)), content="Null")
 }
 
 ///|
 test "from_option converts Option to Any" {
   let some_val : @core.Any? = Some(@core.any(42))
   let none_val : @core.Any? = None
-  let some_result = from_option(some_val)
-  let none_result : @core.Any = from_option(none_val).cast()
-  let n : Int = some_result.cast()
+  let some_result = @convert.from_option(some_val)
+  let none_result : @core.Any = @convert.from_option(none_val).cast()
+  let n : Int32 = some_result.cast()
   inspect(n, content="42")
   inspect(@core.is_null(none_result), content="true")
 }
@@ -108,8 +108,8 @@ test "from_option converts Option to Any" {
 test "to_option converts Any to Option" {
   let val = @core.any(123)
   let null_val = @core.null()
-  let opt1 : Int? = to_option(val)
-  let opt2 : Int? = to_option(@core.any(null_val))
+  let opt1 : Int32? = @convert.to_option(val)
+  let opt2 : Int32? = @convert.to_option(@core.any(null_val))
   debug_inspect(opt1, content="Some(123)")
   debug_inspect(opt2, content="None")
 }
@@ -124,8 +124,8 @@ test "roundtrip from_json and to_json" {
     "array": [1, 2, 3],
     "nested": { "x": 1 },
   }
-  let js_val = from_json(original)
-  let back = to_json(js_val)
+  let js_val = @convert.from_json(original)
+  let back = @convert.to_json(js_val)
   debug_inspect(
     back,
     content=(
@@ -155,19 +155,19 @@ test "JsImpl::as_any converts builtin Json to Js" {
 
 ///|
 priv struct Point {
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
 }
 
 ///|
-fn Point::x2(self : Self) -> Int {
+fn Point::x2(self : Self) -> Int32 {
   self.x * 2
 }
 
 ///|
 /// [Test Helper] Creates a plain JS object with x and y properties.
 /// Used to test @core.identity casting JS objects to MoonBit structs.
-extern "js" fn test_ffi_point_new(x : Int, y : Int) -> @core.Any =
+extern "js" fn test_ffi_point_new(x : Int32, y : Int32) -> @core.Any =
   #|(x, y) => ({ x: x, y: y })
 
 ///|
@@ -202,7 +202,7 @@ test "from_fn0 converts 0-arg function to Js" {
 
 ///|
 test "from_fn1 converts 1-arg function to Js" {
-  let double = fn(x : Int) -> Int { x * 2 }
+  let double = fn(x : Int32) -> Int32 { x * 2 }
   let js_double : @core.Any = @core.from_fn1(double)
   assert_eq(@core.typeof_(js_double), "function")
   let result = js_double._invoke([@core.any(5)])
@@ -211,7 +211,7 @@ test "from_fn1 converts 1-arg function to Js" {
 
 ///|
 test "from_fn2 converts 2-arg function to Js" {
-  let add = fn(a : Int, b : Int) -> Int { a + b }
+  let add = fn(a : Int32, b : Int32) -> Int32 { a + b }
   let js_add : @core.Any = @core.from_fn2(add)
   assert_eq(@core.typeof_(js_add), "function")
   let result = js_add._invoke([@core.any(5), @core.any(3)])
@@ -220,7 +220,7 @@ test "from_fn2 converts 2-arg function to Js" {
 
 ///|
 test "from_fn3 converts 3-arg function to Js" {
-  let add3 = fn(a : Int, b : Int, c : Int) -> Int { a + b + c }
+  let add3 = fn(a : Int32, b : Int32, c : Int32) -> Int32 { a + b + c }
   let js_add3 : @core.Any = @core.from_fn3(add3)
   assert_eq(@core.typeof_(js_add3), "function")
   let result = js_add3._invoke([@core.any(1), @core.any(2), @core.any(3)])
@@ -231,8 +231,8 @@ test "from_fn3 converts 3-arg function to Js" {
 
 ///|
 test "JsImpl for Option types" {
-  let some_val : Int? = Some(42)
-  let none_val : Int? = None
+  let some_val : Int32? = Some(42)
+  let none_val : Int32? = None
   let js_some : @core.Any = @core.any(some_val)
   let js_none : @core.Any = @core.any(none_val)
   assert_eq(@core.identity(js_some), 42)

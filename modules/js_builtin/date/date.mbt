@@ -16,7 +16,7 @@ pub fn Date::as_any(self : Date) -> @core.Any = "%identity"
 ///
 /// JavaScript API: `Date.now()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now
-pub extern "js" fn Date::now() -> Int =
+pub extern "js" fn Date::now() -> Int32 =
   #| () => Date.now()
 
 ///|
@@ -32,7 +32,7 @@ pub extern "js" fn Date::Date() -> Date =
 ///
 /// JavaScript API: `new Date(value)`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date
-pub extern "js" fn Date::from_millis(value : Int) -> Date =
+pub extern "js" fn Date::from_millis(value : Int32) -> Date =
   #| (value) => new Date(value)
 
 ///|
@@ -48,7 +48,11 @@ pub extern "js" fn Date::from_string(date_string : String) -> Date =
 ///
 /// JavaScript API: `new Date(year, monthIndex, day)`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date
-pub extern "js" fn Date::from_ymd(year : Int, month : Int, day : Int) -> Date =
+pub extern "js" fn Date::from_ymd(
+  year : Int32,
+  month : Int32,
+  day : Int32,
+) -> Date =
   #| (year, month, day) => new Date(year, month, day)
 
 ///|
@@ -57,12 +61,12 @@ pub extern "js" fn Date::from_ymd(year : Int, month : Int, day : Int) -> Date =
 /// JavaScript API: `new Date(year, monthIndex, day, hours, minutes, seconds, milliseconds)`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date
 pub extern "js" fn Date::from_ymdhms(
-  year : Int,
-  month : Int,
-  day : Int,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
+  year : Int32,
+  month : Int32,
+  day : Int32,
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
 ) -> Date =
   #| (year, month, day, hours, minutes, seconds) => new Date(year, month, day, hours, minutes, seconds)
 
@@ -72,13 +76,13 @@ pub extern "js" fn Date::from_ymdhms(
 /// JavaScript API: `new Date(year, monthIndex, day, hours, minutes, seconds, milliseconds)`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date
 pub extern "js" fn Date::from_full(
-  year : Int,
-  month : Int,
-  day : Int,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
-  milliseconds : Int,
+  year : Int32,
+  month : Int32,
+  day : Int32,
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
+  milliseconds : Int32,
 ) -> Date =
   #| (year, month, day, hours, minutes, seconds, milliseconds) => new Date(year, month, day, hours, minutes, seconds, milliseconds)
 
@@ -87,7 +91,7 @@ pub extern "js" fn Date::from_full(
 ///
 /// JavaScript API: `Date.parse()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
-pub extern "js" fn Date::parse(date_string : String) -> Int =
+pub extern "js" fn Date::parse(date_string : String) -> Int32 =
   #| (dateString) => Date.parse(dateString)
 
 ///|
@@ -96,14 +100,14 @@ pub extern "js" fn Date::parse(date_string : String) -> Int =
 /// JavaScript API: `Date.UTC()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC
 pub extern "js" fn Date::utc(
-  year : Int,
-  month : Int,
-  day : Int,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  year : Int32,
+  month : Int32,
+  day : Int32,
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (year, month, day, hours, minutes, seconds, milliseconds) => Date.UTC(year, month, day, hours, minutes, seconds, milliseconds)
 
 ///|
@@ -111,7 +115,7 @@ pub extern "js" fn Date::utc(
 ///
 /// JavaScript API: `Date.prototype.getDate()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDate
-pub extern "js" fn Date::get_date(self : Date) -> Int =
+pub extern "js" fn Date::get_date(self : Date) -> Int32 =
   #| (date) => date.getDate()
 
 ///|
@@ -119,7 +123,7 @@ pub extern "js" fn Date::get_date(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getDay()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay
-pub extern "js" fn Date::get_day(self : Date) -> Int =
+pub extern "js" fn Date::get_day(self : Date) -> Int32 =
   #| (date) => date.getDay()
 
 ///|
@@ -127,7 +131,7 @@ pub extern "js" fn Date::get_day(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getFullYear()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear
-pub extern "js" fn Date::get_full_year(self : Date) -> Int =
+pub extern "js" fn Date::get_full_year(self : Date) -> Int32 =
   #| (date) => date.getFullYear()
 
 ///|
@@ -135,7 +139,7 @@ pub extern "js" fn Date::get_full_year(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getHours()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours
-pub extern "js" fn Date::get_hours(self : Date) -> Int =
+pub extern "js" fn Date::get_hours(self : Date) -> Int32 =
   #| (date) => date.getHours()
 
 ///|
@@ -143,7 +147,7 @@ pub extern "js" fn Date::get_hours(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getMilliseconds()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMilliseconds
-pub extern "js" fn Date::get_milliseconds(self : Date) -> Int =
+pub extern "js" fn Date::get_milliseconds(self : Date) -> Int32 =
   #| (date) => date.getMilliseconds()
 
 ///|
@@ -151,7 +155,7 @@ pub extern "js" fn Date::get_milliseconds(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getMinutes()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMinutes
-pub extern "js" fn Date::get_minutes(self : Date) -> Int =
+pub extern "js" fn Date::get_minutes(self : Date) -> Int32 =
   #| (date) => date.getMinutes()
 
 ///|
@@ -159,7 +163,7 @@ pub extern "js" fn Date::get_minutes(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getMonth()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMonth
-pub extern "js" fn Date::get_month(self : Date) -> Int =
+pub extern "js" fn Date::get_month(self : Date) -> Int32 =
   #| (date) => date.getMonth()
 
 ///|
@@ -167,7 +171,7 @@ pub extern "js" fn Date::get_month(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getSeconds()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getSeconds
-pub extern "js" fn Date::get_seconds(self : Date) -> Int =
+pub extern "js" fn Date::get_seconds(self : Date) -> Int32 =
   #| (date) => date.getSeconds()
 
 ///|
@@ -175,7 +179,7 @@ pub extern "js" fn Date::get_seconds(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getTime()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime
-pub extern "js" fn Date::get_time(self : Date) -> Int =
+pub extern "js" fn Date::get_time(self : Date) -> Int32 =
   #| (date) => date.getTime()
 
 ///|
@@ -183,7 +187,7 @@ pub extern "js" fn Date::get_time(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getTimezoneOffset()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTimezoneOffset
-pub extern "js" fn Date::get_timezone_offset(self : Date) -> Int =
+pub extern "js" fn Date::get_timezone_offset(self : Date) -> Int32 =
   #| (date) => date.getTimezoneOffset()
 
 ///|
@@ -191,7 +195,7 @@ pub extern "js" fn Date::get_timezone_offset(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCDate()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCDate
-pub extern "js" fn Date::get_utc_date(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_date(self : Date) -> Int32 =
   #| (date) => date.getUTCDate()
 
 ///|
@@ -199,7 +203,7 @@ pub extern "js" fn Date::get_utc_date(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCDay()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCDay
-pub extern "js" fn Date::get_utc_day(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_day(self : Date) -> Int32 =
   #| (date) => date.getUTCDay()
 
 ///|
@@ -207,7 +211,7 @@ pub extern "js" fn Date::get_utc_day(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCFullYear()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCFullYear
-pub extern "js" fn Date::get_utc_full_year(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_full_year(self : Date) -> Int32 =
   #| (date) => date.getUTCFullYear()
 
 ///|
@@ -215,7 +219,7 @@ pub extern "js" fn Date::get_utc_full_year(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCHours()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCHours
-pub extern "js" fn Date::get_utc_hours(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_hours(self : Date) -> Int32 =
   #| (date) => date.getUTCHours()
 
 ///|
@@ -223,7 +227,7 @@ pub extern "js" fn Date::get_utc_hours(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCMilliseconds()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCMilliseconds
-pub extern "js" fn Date::get_utc_milliseconds(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_milliseconds(self : Date) -> Int32 =
   #| (date) => date.getUTCMilliseconds()
 
 ///|
@@ -231,7 +235,7 @@ pub extern "js" fn Date::get_utc_milliseconds(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCMinutes()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCMinutes
-pub extern "js" fn Date::get_utc_minutes(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_minutes(self : Date) -> Int32 =
   #| (date) => date.getUTCMinutes()
 
 ///|
@@ -239,7 +243,7 @@ pub extern "js" fn Date::get_utc_minutes(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCMonth()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCMonth
-pub extern "js" fn Date::get_utc_month(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_month(self : Date) -> Int32 =
   #| (date) => date.getUTCMonth()
 
 ///|
@@ -247,7 +251,7 @@ pub extern "js" fn Date::get_utc_month(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.getUTCSeconds()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCSeconds
-pub extern "js" fn Date::get_utc_seconds(self : Date) -> Int =
+pub extern "js" fn Date::get_utc_seconds(self : Date) -> Int32 =
   #| (date) => date.getUTCSeconds()
 
 ///|
@@ -255,7 +259,7 @@ pub extern "js" fn Date::get_utc_seconds(self : Date) -> Int =
 ///
 /// JavaScript API: `Date.prototype.setDate()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate
-pub extern "js" fn Date::set_date(self : Date, day : Int) -> Int =
+pub extern "js" fn Date::set_date(self : Date, day : Int32) -> Int32 =
   #| (date, day) => date.setDate(day)
 
 ///|
@@ -265,10 +269,10 @@ pub extern "js" fn Date::set_date(self : Date, day : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setFullYear
 pub extern "js" fn Date::set_full_year(
   self : Date,
-  year : Int,
-  month : Int,
-  day : Int,
-) -> Int =
+  year : Int32,
+  month : Int32,
+  day : Int32,
+) -> Int32 =
   #| (date, year, month, day) => date.setFullYear(year, month, day)
 
 ///|
@@ -278,9 +282,9 @@ pub extern "js" fn Date::set_full_year(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setFullYear
 pub extern "js" fn Date::set_full_year_ym(
   self : Date,
-  year : Int,
-  month : Int,
-) -> Int =
+  year : Int32,
+  month : Int32,
+) -> Int32 =
   #| (date, year, month) => date.setFullYear(year, month)
 
 ///|
@@ -288,7 +292,7 @@ pub extern "js" fn Date::set_full_year_ym(
 ///
 /// JavaScript API: `Date.prototype.setFullYear()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setFullYear
-pub extern "js" fn Date::set_full_year_y(self : Date, year : Int) -> Int =
+pub extern "js" fn Date::set_full_year_y(self : Date, year : Int32) -> Int32 =
   #| (date, year) => date.setFullYear(year)
 
 ///|
@@ -298,11 +302,11 @@ pub extern "js" fn Date::set_full_year_y(self : Date, year : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours
 pub extern "js" fn Date::set_hours(
   self : Date,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, hours, minutes, seconds, milliseconds) => date.setHours(hours, minutes, seconds, milliseconds)
 
 ///|
@@ -312,10 +316,10 @@ pub extern "js" fn Date::set_hours(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours
 pub extern "js" fn Date::set_hours_hms(
   self : Date,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
-) -> Int =
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
+) -> Int32 =
   #| (date, hours, minutes, seconds) => date.setHours(hours, minutes, seconds)
 
 ///|
@@ -325,9 +329,9 @@ pub extern "js" fn Date::set_hours_hms(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours
 pub extern "js" fn Date::set_hours_hm(
   self : Date,
-  hours : Int,
-  minutes : Int,
-) -> Int =
+  hours : Int32,
+  minutes : Int32,
+) -> Int32 =
   #| (date, hours, minutes) => date.setHours(hours, minutes)
 
 ///|
@@ -335,7 +339,7 @@ pub extern "js" fn Date::set_hours_hm(
 ///
 /// JavaScript API: `Date.prototype.setHours()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours
-pub extern "js" fn Date::set_hours_h(self : Date, hours : Int) -> Int =
+pub extern "js" fn Date::set_hours_h(self : Date, hours : Int32) -> Int32 =
   #| (date, hours) => date.setHours(hours)
 
 ///|
@@ -345,8 +349,8 @@ pub extern "js" fn Date::set_hours_h(self : Date, hours : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setMilliseconds
 pub extern "js" fn Date::set_milliseconds(
   self : Date,
-  milliseconds : Int,
-) -> Int =
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, milliseconds) => date.setMilliseconds(milliseconds)
 
 ///|
@@ -356,10 +360,10 @@ pub extern "js" fn Date::set_milliseconds(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setMinutes
 pub extern "js" fn Date::set_minutes(
   self : Date,
-  minutes : Int,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  minutes : Int32,
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, minutes, seconds, milliseconds) => date.setMinutes(minutes, seconds, milliseconds)
 
 ///|
@@ -369,9 +373,9 @@ pub extern "js" fn Date::set_minutes(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setMinutes
 pub extern "js" fn Date::set_minutes_ms(
   self : Date,
-  minutes : Int,
-  seconds : Int,
-) -> Int =
+  minutes : Int32,
+  seconds : Int32,
+) -> Int32 =
   #| (date, minutes, seconds) => date.setMinutes(minutes, seconds)
 
 ///|
@@ -379,7 +383,7 @@ pub extern "js" fn Date::set_minutes_ms(
 ///
 /// JavaScript API: `Date.prototype.setMinutes()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setMinutes
-pub extern "js" fn Date::set_minutes_m(self : Date, minutes : Int) -> Int =
+pub extern "js" fn Date::set_minutes_m(self : Date, minutes : Int32) -> Int32 =
   #| (date, minutes) => date.setMinutes(minutes)
 
 ///|
@@ -387,7 +391,11 @@ pub extern "js" fn Date::set_minutes_m(self : Date, minutes : Int) -> Int =
 ///
 /// JavaScript API: `Date.prototype.setMonth()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setMonth
-pub extern "js" fn Date::set_month(self : Date, month : Int, day : Int) -> Int =
+pub extern "js" fn Date::set_month(
+  self : Date,
+  month : Int32,
+  day : Int32,
+) -> Int32 =
   #| (date, month, day) => date.setMonth(month, day)
 
 ///|
@@ -395,7 +403,7 @@ pub extern "js" fn Date::set_month(self : Date, month : Int, day : Int) -> Int =
 ///
 /// JavaScript API: `Date.prototype.setMonth()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setMonth
-pub extern "js" fn Date::set_month_m(self : Date, month : Int) -> Int =
+pub extern "js" fn Date::set_month_m(self : Date, month : Int32) -> Int32 =
   #| (date, month) => date.setMonth(month)
 
 ///|
@@ -405,9 +413,9 @@ pub extern "js" fn Date::set_month_m(self : Date, month : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setSeconds
 pub extern "js" fn Date::set_seconds(
   self : Date,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, seconds, milliseconds) => date.setSeconds(seconds, milliseconds)
 
 ///|
@@ -415,7 +423,7 @@ pub extern "js" fn Date::set_seconds(
 ///
 /// JavaScript API: `Date.prototype.setSeconds()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setSeconds
-pub extern "js" fn Date::set_seconds_s(self : Date, seconds : Int) -> Int =
+pub extern "js" fn Date::set_seconds_s(self : Date, seconds : Int32) -> Int32 =
   #| (date, seconds) => date.setSeconds(seconds)
 
 ///|
@@ -423,7 +431,7 @@ pub extern "js" fn Date::set_seconds_s(self : Date, seconds : Int) -> Int =
 ///
 /// JavaScript API: `Date.prototype.setTime()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setTime
-pub extern "js" fn Date::set_time(self : Date, time : Int) -> Int =
+pub extern "js" fn Date::set_time(self : Date, time : Int32) -> Int32 =
   #| (date, time) => date.setTime(time)
 
 ///|
@@ -431,7 +439,7 @@ pub extern "js" fn Date::set_time(self : Date, time : Int) -> Int =
 ///
 /// JavaScript API: `Date.prototype.setUTCDate()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCDate
-pub extern "js" fn Date::set_utc_date(self : Date, day : Int) -> Int =
+pub extern "js" fn Date::set_utc_date(self : Date, day : Int32) -> Int32 =
   #| (date, day) => date.setUTCDate(day)
 
 ///|
@@ -441,10 +449,10 @@ pub extern "js" fn Date::set_utc_date(self : Date, day : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCFullYear
 pub extern "js" fn Date::set_utc_full_year(
   self : Date,
-  year : Int,
-  month : Int,
-  day : Int,
-) -> Int =
+  year : Int32,
+  month : Int32,
+  day : Int32,
+) -> Int32 =
   #| (date, year, month, day) => date.setUTCFullYear(year, month, day)
 
 ///|
@@ -454,9 +462,9 @@ pub extern "js" fn Date::set_utc_full_year(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCFullYear
 pub extern "js" fn Date::set_utc_full_year_ym(
   self : Date,
-  year : Int,
-  month : Int,
-) -> Int =
+  year : Int32,
+  month : Int32,
+) -> Int32 =
   #| (date, year, month) => date.setUTCFullYear(year, month)
 
 ///|
@@ -464,7 +472,10 @@ pub extern "js" fn Date::set_utc_full_year_ym(
 ///
 /// JavaScript API: `Date.prototype.setUTCFullYear()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCFullYear
-pub extern "js" fn Date::set_utc_full_year_y(self : Date, year : Int) -> Int =
+pub extern "js" fn Date::set_utc_full_year_y(
+  self : Date,
+  year : Int32,
+) -> Int32 =
   #| (date, year) => date.setUTCFullYear(year)
 
 ///|
@@ -474,11 +485,11 @@ pub extern "js" fn Date::set_utc_full_year_y(self : Date, year : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCHours
 pub extern "js" fn Date::set_utc_hours(
   self : Date,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, hours, minutes, seconds, milliseconds) => date.setUTCHours(hours, minutes, seconds, milliseconds)
 
 ///|
@@ -488,10 +499,10 @@ pub extern "js" fn Date::set_utc_hours(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCHours
 pub extern "js" fn Date::set_utc_hours_hms(
   self : Date,
-  hours : Int,
-  minutes : Int,
-  seconds : Int,
-) -> Int =
+  hours : Int32,
+  minutes : Int32,
+  seconds : Int32,
+) -> Int32 =
   #| (date, hours, minutes, seconds) => date.setUTCHours(hours, minutes, seconds)
 
 ///|
@@ -501,9 +512,9 @@ pub extern "js" fn Date::set_utc_hours_hms(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCHours
 pub extern "js" fn Date::set_utc_hours_hm(
   self : Date,
-  hours : Int,
-  minutes : Int,
-) -> Int =
+  hours : Int32,
+  minutes : Int32,
+) -> Int32 =
   #| (date, hours, minutes) => date.setUTCHours(hours, minutes)
 
 ///|
@@ -511,7 +522,7 @@ pub extern "js" fn Date::set_utc_hours_hm(
 ///
 /// JavaScript API: `Date.prototype.setUTCHours()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCHours
-pub extern "js" fn Date::set_utc_hours_h(self : Date, hours : Int) -> Int =
+pub extern "js" fn Date::set_utc_hours_h(self : Date, hours : Int32) -> Int32 =
   #| (date, hours) => date.setUTCHours(hours)
 
 ///|
@@ -521,8 +532,8 @@ pub extern "js" fn Date::set_utc_hours_h(self : Date, hours : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCMilliseconds
 pub extern "js" fn Date::set_utc_milliseconds(
   self : Date,
-  milliseconds : Int,
-) -> Int =
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, milliseconds) => date.setUTCMilliseconds(milliseconds)
 
 ///|
@@ -532,10 +543,10 @@ pub extern "js" fn Date::set_utc_milliseconds(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCMinutes
 pub extern "js" fn Date::set_utc_minutes(
   self : Date,
-  minutes : Int,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  minutes : Int32,
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, minutes, seconds, milliseconds) => date.setUTCMinutes(minutes, seconds, milliseconds)
 
 ///|
@@ -545,9 +556,9 @@ pub extern "js" fn Date::set_utc_minutes(
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCMinutes
 pub extern "js" fn Date::set_utc_minutes_ms(
   self : Date,
-  minutes : Int,
-  seconds : Int,
-) -> Int =
+  minutes : Int32,
+  seconds : Int32,
+) -> Int32 =
   #| (date, minutes, seconds) => date.setUTCMinutes(minutes, seconds)
 
 ///|
@@ -555,7 +566,10 @@ pub extern "js" fn Date::set_utc_minutes_ms(
 ///
 /// JavaScript API: `Date.prototype.setUTCMinutes()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCMinutes
-pub extern "js" fn Date::set_utc_minutes_m(self : Date, minutes : Int) -> Int =
+pub extern "js" fn Date::set_utc_minutes_m(
+  self : Date,
+  minutes : Int32,
+) -> Int32 =
   #| (date, minutes) => date.setUTCMinutes(minutes)
 
 ///|
@@ -565,9 +579,9 @@ pub extern "js" fn Date::set_utc_minutes_m(self : Date, minutes : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCMonth
 pub extern "js" fn Date::set_utc_month(
   self : Date,
-  month : Int,
-  day : Int,
-) -> Int =
+  month : Int32,
+  day : Int32,
+) -> Int32 =
   #| (date, month, day) => date.setUTCMonth(month, day)
 
 ///|
@@ -575,7 +589,7 @@ pub extern "js" fn Date::set_utc_month(
 ///
 /// JavaScript API: `Date.prototype.setUTCMonth()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCMonth
-pub extern "js" fn Date::set_utc_month_m(self : Date, month : Int) -> Int =
+pub extern "js" fn Date::set_utc_month_m(self : Date, month : Int32) -> Int32 =
   #| (date, month) => date.setUTCMonth(month)
 
 ///|
@@ -585,9 +599,9 @@ pub extern "js" fn Date::set_utc_month_m(self : Date, month : Int) -> Int =
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCSeconds
 pub extern "js" fn Date::set_utc_seconds(
   self : Date,
-  seconds : Int,
-  milliseconds : Int,
-) -> Int =
+  seconds : Int32,
+  milliseconds : Int32,
+) -> Int32 =
   #| (date, seconds, milliseconds) => date.setUTCSeconds(seconds, milliseconds)
 
 ///|
@@ -595,7 +609,10 @@ pub extern "js" fn Date::set_utc_seconds(
 ///
 /// JavaScript API: `Date.prototype.setUTCSeconds()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setUTCSeconds
-pub extern "js" fn Date::set_utc_seconds_s(self : Date, seconds : Int) -> Int =
+pub extern "js" fn Date::set_utc_seconds_s(
+  self : Date,
+  seconds : Int32,
+) -> Int32 =
   #| (date, seconds) => date.setUTCSeconds(seconds)
 
 ///|
@@ -675,5 +692,5 @@ pub extern "js" fn Date::to_utc_string(self : Date) -> String =
 ///
 /// JavaScript API: `Date.prototype.valueOf()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/valueOf
-pub extern "js" fn Date::value_of(self : Date) -> Int =
+pub extern "js" fn Date::value_of(self : Date) -> Int32 =
   #| (date) => date.valueOf()

@@ -7,19 +7,19 @@ pub fn Int8Array::cast_from_typed_array(value : TypedArray) -> Int8Array = "%ide
 
 ///|
 /// Inherited from TypedArray
-pub fn Int8Array::length(self : Self) -> Int {
+pub fn Int8Array::length(self : Self) -> Int32 {
   self.as_typed_array().length()
 }
 
 ///|
 /// Inherited from TypedArray
-pub fn Int8Array::byteLength(self : Self) -> Int {
+pub fn Int8Array::byteLength(self : Self) -> Int32 {
   self.as_typed_array().byteLength()
 }
 
 ///|
 /// Inherited from TypedArray
-pub fn Int8Array::byteOffset(self : Self) -> Int {
+pub fn Int8Array::byteOffset(self : Self) -> Int32 {
   self.as_typed_array().byteOffset()
 }
 
@@ -27,9 +27,9 @@ pub fn Int8Array::byteOffset(self : Self) -> Int {
 /// Inherited from TypedArray
 pub fn Int8Array::indexOf(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
-) -> Int {
+  search_element : Int32,
+  from_index~ : Int32 = 0,
+) -> Int32 {
   self.as_typed_array().indexOf(search_element, from_index~)
 }
 
@@ -37,9 +37,9 @@ pub fn Int8Array::indexOf(
 /// Inherited from TypedArray
 pub fn Int8Array::lastIndexOf(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
-) -> Int {
+  search_element : Int32,
+  from_index~ : Int32 = 0,
+) -> Int32 {
   self.as_typed_array().lastIndexOf(search_element, from_index~)
 }
 
@@ -57,7 +57,7 @@ pub fn Int8Array::sort(self : Self) -> TypedArray {
 
 ///|
 /// Inherited from TypedArray
-pub fn Int8Array::join(self : Self, separator? : String = ", ") -> String {
+pub fn Int8Array::join(self : Self, separator~ : String = ", ") -> String {
   self.as_typed_array().join(separator~)
 }
 
@@ -69,13 +69,13 @@ pub fn Int8Array::toString(self : Self) -> String {
 
 ///|
 /// Inherited from TypedArray
-pub fn Int8Array::set_at(self : Self, index : Int, value : Int) -> Unit {
+pub fn Int8Array::set_at(self : Self, index : Int32, value : Int32) -> Unit {
   self.as_typed_array().set_at(index, value)
 }
 
 ///|
 /// Inherited from TypedArray
-pub fn Int8Array::get_at(self : Self, index : Int) -> Int {
+pub fn Int8Array::get_at(self : Self, index : Int32) -> Int32 {
   self.as_typed_array().get_at(index)
 }
 
@@ -83,8 +83,8 @@ pub fn Int8Array::get_at(self : Self, index : Int) -> Int {
 /// Inherited from TypedArray
 pub fn Int8Array::set(
   self : Self,
-  array : Array[Int],
-  offset? : Int = 0,
+  array : Array[Int32],
+  offset~ : Int32 = 0,
 ) -> Unit {
   self.as_typed_array().set(array, offset~)
 }
@@ -93,8 +93,8 @@ pub fn Int8Array::set(
 /// Inherited from TypedArray
 pub fn Int8Array::includes(
   self : Self,
-  search_element : Int,
-  from_index? : Int = 0,
+  search_element : Int32,
+  from_index~ : Int32 = 0,
 ) -> Bool {
   self.as_typed_array().includes(search_element, from_index~)
 }

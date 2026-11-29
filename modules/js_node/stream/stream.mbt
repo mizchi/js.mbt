@@ -24,13 +24,13 @@ extern "js" fn internal_is_writable(stream : @core.Any) -> Bool = "isWritable"
 
 ///|
 #module("node:stream")
-extern "js" fn internal_get_default_high_water_mark(objectMode : Bool) -> Int = "getDefaultHighWaterMark"
+extern "js" fn internal_get_default_high_water_mark(objectMode : Bool) -> Int32 = "getDefaultHighWaterMark"
 
 ///|
 #module("node:stream")
 extern "js" fn internal_set_default_high_water_mark(
   objectMode : Bool,
-  value : Int,
+  value : Int32,
 ) -> Unit = "setDefaultHighWaterMark"
 
 ///|
@@ -58,7 +58,7 @@ pub fn Readable::as_event_emitter(self : Readable) -> @events.EventEmitter = "%i
 
 ///|
 /// Readable stream methods
-pub fn Readable::read(self : Readable, size? : Int) -> @core.Any {
+pub fn Readable::read(self : Readable, size? : Int32) -> @core.Any {
   let args : FixedArray[@core.Any] = match size {
     Some(s) => [@core.any(s)]
     None => []
@@ -144,12 +144,12 @@ pub fn Readable::readableFlowing(self : Readable) -> @core.Any {
 }
 
 ///|
-pub fn Readable::readableHighWaterMark(self : Readable) -> Int {
+pub fn Readable::readableHighWaterMark(self : Readable) -> Int32 {
   @core.any(self)["readableHighWaterMark"].cast()
 }
 
 ///|
-pub fn Readable::readableLength(self : Readable) -> Int {
+pub fn Readable::readableLength(self : Readable) -> Int32 {
   @core.any(self)["readableLength"].cast()
 }
 
@@ -285,12 +285,12 @@ pub fn Writable::writableFinished(self : Writable) -> Bool {
 }
 
 ///|
-pub fn Writable::writableHighWaterMark(self : Writable) -> Int {
+pub fn Writable::writableHighWaterMark(self : Writable) -> Int32 {
   @core.any(self)["writableHighWaterMark"].cast()
 }
 
 ///|
-pub fn Writable::writableLength(self : Writable) -> Int {
+pub fn Writable::writableLength(self : Writable) -> Int32 {
   @core.any(self)["writableLength"].cast()
 }
 
@@ -300,7 +300,7 @@ pub fn Writable::writableObjectMode(self : Writable) -> Bool {
 }
 
 ///|
-pub fn Writable::writableCorked(self : Writable) -> Int {
+pub fn Writable::writableCorked(self : Writable) -> Int32 {
   @core.any(self)["writableCorked"].cast()
 }
 
@@ -442,11 +442,11 @@ pub fn isWritable(stream : @core.Any) -> Bool {
 }
 
 ///|
-pub fn getDefaultHighWaterMark(objectMode : Bool) -> Int {
+pub fn getDefaultHighWaterMark(objectMode : Bool) -> Int32 {
   internal_get_default_high_water_mark(objectMode)
 }
 
 ///|
-pub fn setDefaultHighWaterMark(objectMode : Bool, value : Int) -> Unit {
+pub fn setDefaultHighWaterMark(objectMode : Bool, value : Int32) -> Unit {
   internal_set_default_high_water_mark(objectMode, value)
 }

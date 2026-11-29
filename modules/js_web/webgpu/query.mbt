@@ -19,7 +19,7 @@ pub fn GPUQuerySet::type_(self : GPUQuerySet) -> String {
 
 ///|
 /// How many queries this set holds.
-pub fn GPUQuerySet::count(self : GPUQuerySet) -> Int {
+pub fn GPUQuerySet::count(self : GPUQuerySet) -> Int32 {
   self.as_any()["count"].cast()
 }
 
@@ -43,7 +43,7 @@ pub fn GPUQuerySet::destroy(self : GPUQuerySet) -> Unit {
 pub fn GPUDevice::createQuerySet(
   self : GPUDevice,
   type_ : String,
-  count : Int,
+  count : Int32,
   label? : String,
 ) -> GPUQuerySet {
   let descriptor = @core.new_object()
@@ -63,10 +63,10 @@ pub fn GPUDevice::createQuerySet(
 pub fn GPUCommandEncoder::resolveQuerySet(
   self : GPUCommandEncoder,
   query_set : GPUQuerySet,
-  first_query : Int,
-  query_count : Int,
+  first_query : Int32,
+  query_count : Int32,
   destination : GPUBuffer,
-  destination_offset : Int,
+  destination_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -86,7 +86,7 @@ pub fn GPUCommandEncoder::resolveQuerySet(
 /// https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/beginOcclusionQuery
 pub fn GPURenderPassEncoder::beginOcclusionQuery(
   self : GPURenderPassEncoder,
-  query_index : Int,
+  query_index : Int32,
 ) -> Unit {
   self.as_any()._call("beginOcclusionQuery", [@core.any(query_index)]) |> ignore
 }

@@ -56,7 +56,7 @@ pub(all) struct IncomingMessage {
   url : String?
   headers : @core.Any
   rawHeaders : Array[String]
-  statusCode : Int?
+  statusCode : Int32?
   statusMessage : String?
   socket : @net.Socket
 }
@@ -80,7 +80,7 @@ pub fn IncomingMessage::method_(self : IncomingMessage) -> String? {
 /// Set timeout
 pub fn IncomingMessage::setTimeout(
   self : IncomingMessage,
-  msecs : Int,
+  msecs : Int32,
   callback? : () -> Unit,
 ) -> IncomingMessage {
   match callback {
@@ -112,7 +112,7 @@ pub fn ServerResponse::as_writable(self : ServerResponse) -> @stream.Writable {
 /// Write response head
 pub fn ServerResponse::writeHead(
   self : ServerResponse,
-  statusCode : Int,
+  statusCode : Int32,
   statusMessage? : String,
   headers? : @core.Any,
 ) -> ServerResponse {
@@ -201,7 +201,7 @@ pub fn ServerResponse::headersSent(self : ServerResponse) -> Bool {
 
 ///|
 /// Get status code
-pub fn ServerResponse::statusCode(self : ServerResponse) -> Int {
+pub fn ServerResponse::statusCode(self : ServerResponse) -> Int32 {
   self.as_any()._get("statusCode").cast()
 }
 
@@ -209,7 +209,7 @@ pub fn ServerResponse::statusCode(self : ServerResponse) -> Int {
 /// Set status code
 pub fn ServerResponse::set_statusCode(
   self : ServerResponse,
-  code : Int,
+  code : Int32,
 ) -> Unit {
   self.as_any()._set("statusCode", @core.any(code))
 }
@@ -233,7 +233,7 @@ pub fn ServerResponse::set_statusMessage(
 /// Set timeout
 pub fn ServerResponse::setTimeout(
   self : ServerResponse,
-  msecs : Int,
+  msecs : Int32,
   callback? : () -> Unit,
 ) -> ServerResponse {
   match callback {
@@ -259,9 +259,9 @@ pub fn Server::as_any(self : Server) -> @core.Any = "%identity"
 /// Listen on a port and host
 pub fn Server::listen(
   self : Server,
-  port : Int,
+  port : Int32,
   host? : String,
-  backlog? : Int,
+  backlog? : Int32,
   callback? : () -> Unit,
 ) -> Server {
   // Register callback as 'listening' event listener if provided
@@ -322,13 +322,13 @@ pub fn Server::listening(self : Server) -> Bool {
 
 ///|
 /// Get max headers count
-pub fn Server::maxHeadersCount(self : Server) -> Int? {
+pub fn Server::maxHeadersCount(self : Server) -> Int32? {
   self.as_any()._get("maxHeadersCount") |> @core.identity_option
 }
 
 ///|
 /// Set max headers count
-pub fn Server::set_maxHeadersCount(self : Server, max : Int) -> Unit {
+pub fn Server::set_maxHeadersCount(self : Server, max : Int32) -> Unit {
   self.as_any()._set("maxHeadersCount", @core.any(max))
 }
 
@@ -336,7 +336,7 @@ pub fn Server::set_maxHeadersCount(self : Server, max : Int) -> Unit {
 /// Set timeout
 pub fn Server::setTimeout(
   self : Server,
-  msecs : Int,
+  msecs : Int32,
   callback? : () -> Unit,
 ) -> Server {
   match callback {
@@ -351,13 +351,13 @@ pub fn Server::setTimeout(
 
 ///|
 /// Get timeout
-pub fn Server::timeout(self : Server) -> Int {
+pub fn Server::timeout(self : Server) -> Int32 {
   self.as_any()._get("timeout").cast()
 }
 
 ///|
 /// Set timeout value
-pub fn Server::set_timeout(self : Server, msecs : Int) -> Unit {
+pub fn Server::set_timeout(self : Server, msecs : Int32) -> Unit {
   self.as_any()._set("timeout", @core.any(msecs))
 }
 
@@ -439,7 +439,7 @@ pub fn ClientRequest::removeHeader(self : ClientRequest, name : String) -> Unit 
 /// Set timeout
 pub fn ClientRequest::setTimeout(
   self : ClientRequest,
-  msecs : Int,
+  msecs : Int32,
   callback? : () -> Unit,
 ) -> ClientRequest {
   match callback {

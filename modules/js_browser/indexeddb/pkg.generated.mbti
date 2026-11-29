@@ -7,13 +7,13 @@ import {
 }
 
 // Values
-pub fn cmp(@js_core.Any, @js_core.Any) -> Int
+pub fn cmp(@js_core.Any, @js_core.Any) -> Int32
 
 pub fn deleteDatabase(String) -> IDBOpenDBRequest
 
 pub fn indexedDB() -> @js_core.Any
 
-pub fn open(String, version? : Int) -> IDBOpenDBRequest
+pub fn open(String, version? : Int32) -> IDBOpenDBRequest
 
 // Errors
 
@@ -24,7 +24,7 @@ pub(all) struct IDBCursor[T] {
   direction : String
   source : @js_core.Any
 }
-pub fn[T] IDBCursor::advance(Self[T], Int) -> Unit
+pub fn[T] IDBCursor::advance(Self[T], Int32) -> Unit
 pub fn[T] IDBCursor::as_any(Self[T]) -> @js_core.Any
 pub fn[T] IDBCursor::continue_(Self[T], key? : @js_core.Any) -> Unit
 pub fn[T] IDBCursor::delete_current(Self[T]) -> IDBRequest[@js_core.Any]
@@ -37,7 +37,7 @@ pub(all) struct IDBCursorWithValue[T] {
   source : @js_core.Any
   value : T
 }
-pub fn[T] IDBCursorWithValue::advance(Self[T], Int) -> Unit
+pub fn[T] IDBCursorWithValue::advance(Self[T], Int32) -> Unit
 pub fn[T] IDBCursorWithValue::as_any(Self[T]) -> @js_core.Any
 pub fn[T] IDBCursorWithValue::continue_(Self[T], key? : @js_core.Any) -> Unit
 pub fn[T] IDBCursorWithValue::delete_current(Self[T]) -> IDBRequest[@js_core.Any]
@@ -45,7 +45,7 @@ pub fn[T] IDBCursorWithValue::update(Self[T], T) -> IDBRequest[@js_core.Any]
 
 pub(all) struct IDBDatabase {
   name : String
-  version : Int
+  version : Int32
   objectStoreNames : @js_core.Any
 }
 pub fn IDBDatabase::as_any(Self) -> @js_core.Any
@@ -64,8 +64,8 @@ pub(all) struct IDBIndex[T] {
 pub fn[T] IDBIndex::as_any(Self[T]) -> @js_core.Any
 pub fn[T] IDBIndex::count(Self[T], query? : @js_core.Any) -> IDBRequest[@js_core.Any]
 pub fn[T] IDBIndex::get(Self[T], @js_core.Any) -> IDBRequest[T]
-pub fn[T] IDBIndex::getAll(Self[T], query? : @js_core.Any, count? : Int) -> IDBRequest[@js_core.Any]
-pub fn[T] IDBIndex::getAllKeys(Self[T], query? : @js_core.Any, count? : Int) -> IDBRequest[@js_core.Any]
+pub fn[T] IDBIndex::getAll(Self[T], query? : @js_core.Any, count? : Int32) -> IDBRequest[@js_core.Any]
+pub fn[T] IDBIndex::getAllKeys(Self[T], query? : @js_core.Any, count? : Int32) -> IDBRequest[@js_core.Any]
 pub fn[T] IDBIndex::openCursor(Self[T], query? : @js_core.Any, direction? : String) -> IDBRequest[@js_core.Any]
 pub fn[T] IDBIndex::openKeyCursor(Self[T], query? : @js_core.Any, direction? : String) -> IDBRequest[@js_core.Any]
 
@@ -97,8 +97,8 @@ pub fn[T] IDBObjectStore::createIndex(Self[T], String, String, unique? : Bool, m
 pub fn[T] IDBObjectStore::delete(Self[T], @js_core.Any) -> IDBRequest[@js_core.Any]
 pub fn[T] IDBObjectStore::deleteIndex(Self[T], String) -> Unit
 pub fn[T] IDBObjectStore::get(Self[T], @js_core.Any) -> IDBRequest[T]
-pub fn[T] IDBObjectStore::getAll(Self[T], query? : @js_core.Any, count? : Int) -> IDBRequest[@js_core.Any]
-pub fn[T] IDBObjectStore::getAllKeys(Self[T], query? : @js_core.Any, count? : Int) -> IDBRequest[@js_core.Any]
+pub fn[T] IDBObjectStore::getAll(Self[T], query? : @js_core.Any, count? : Int32) -> IDBRequest[@js_core.Any]
+pub fn[T] IDBObjectStore::getAllKeys(Self[T], query? : @js_core.Any, count? : Int32) -> IDBRequest[@js_core.Any]
 pub fn[T] IDBObjectStore::index(Self[T], String) -> IDBIndex[T]
 pub fn[T] IDBObjectStore::openCursor(Self[T], query? : @js_core.Any, direction? : String) -> IDBRequest[@js_core.Any]
 pub fn[T] IDBObjectStore::openKeyCursor(Self[T], query? : @js_core.Any, direction? : String) -> IDBRequest[@js_core.Any]

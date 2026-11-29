@@ -39,7 +39,7 @@ pub async fn send_message_to_extension(String, @js_core.Any) -> @js_core.Any
 // Types and methods
 pub struct MessageSender {
   tab : @js_core.Any
-  frame_id : Int?
+  frame_id : Int32?
   id : String?
   url : String?
 }

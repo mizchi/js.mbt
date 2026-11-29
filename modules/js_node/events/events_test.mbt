@@ -10,7 +10,7 @@ async test "Node Events: EventEmitter on/emit/off" {
   let emitter = @events.EventEmitter()
   let mut received = 0
   let callback = (data : @core.Any) => {
-    let v : Int = @core.identity(data)
+    let v : Int32 = @core.identity(data)
     received += v
   }
   emitter.on("vvv", callback)
@@ -75,9 +75,9 @@ async test "Node Events: EventEmitter multiple listeners" {
 ///|
 async test "Node Events: EventEmitter with async handlers" {
   let emitter = @events.EventEmitter()
-  let results : Array[Int] = []
+  let results : Array[Int32] = []
   emitter.on("async", data => {
-    let v : Int = @core.identity(data)
+    let v : Int32 = @core.identity(data)
     results.push(v * 2)
   })
   emitter.emit("async", 10 |> @core.any)
@@ -92,9 +92,9 @@ async test "Node Events: EventEmitter with async handlers" {
 
 ///|
 async test "Node Events: multiple promises concurrent" {
-  let resolver1 : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
-  let resolver2 : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
-  let resolver3 : @core.PromiseResolvers[Int] = @core.Promise::withResolvers()
+  let resolver1 : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
+  let resolver2 : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
+  let resolver3 : @core.PromiseResolvers[Int32] = @core.Promise::withResolvers()
   // Use setImmediate instead of sleep for immediate async resolution
   set_immediate(() => resolver1.resolve(1))
   set_immediate(() => resolver2.resolve(2))
@@ -128,7 +128,7 @@ async test "Node Events: EventEmitter stress test" {
   let emitter = @events.EventEmitter()
   let mut total = 0
   emitter.on("data", data => {
-    let v : Int = @core.identity(data)
+    let v : Int32 = @core.identity(data)
     total += v
   })
   for i = 0; i < 10; i = i + 1 {
@@ -159,7 +159,7 @@ async test "Node Events: EventEmitter with different payload types" {
   let mut int_val = 0
   let mut str_val = ""
   emitter.on("int", data => {
-    let v : Int = @core.identity(data)
+    let v : Int32 = @core.identity(data)
     int_val = v
   })
   emitter.on("string", data => {

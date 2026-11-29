@@ -9,55 +9,55 @@ import {
 }
 
 // Values
-pub const BUFFER_USAGE_COPY_DST : Int = 0x0008
+pub const BUFFER_USAGE_COPY_DST : Int32 = 0x0008
 
-pub const BUFFER_USAGE_COPY_SRC : Int = 0x0004
+pub const BUFFER_USAGE_COPY_SRC : Int32 = 0x0004
 
-pub const BUFFER_USAGE_INDEX : Int = 0x0010
+pub const BUFFER_USAGE_INDEX : Int32 = 0x0010
 
-pub const BUFFER_USAGE_INDIRECT : Int = 0x0100
+pub const BUFFER_USAGE_INDIRECT : Int32 = 0x0100
 
-pub const BUFFER_USAGE_MAP_READ : Int = 0x0001
+pub const BUFFER_USAGE_MAP_READ : Int32 = 0x0001
 
-pub const BUFFER_USAGE_MAP_WRITE : Int = 0x0002
+pub const BUFFER_USAGE_MAP_WRITE : Int32 = 0x0002
 
-pub const BUFFER_USAGE_QUERY_RESOLVE : Int = 0x0200
+pub const BUFFER_USAGE_QUERY_RESOLVE : Int32 = 0x0200
 
-pub const BUFFER_USAGE_STORAGE : Int = 0x0080
+pub const BUFFER_USAGE_STORAGE : Int32 = 0x0080
 
-pub const BUFFER_USAGE_UNIFORM : Int = 0x0040
+pub const BUFFER_USAGE_UNIFORM : Int32 = 0x0040
 
-pub const BUFFER_USAGE_VERTEX : Int = 0x0020
+pub const BUFFER_USAGE_VERTEX : Int32 = 0x0020
 
-pub const COLOR_WRITE_ALL : Int = 0xF
+pub const COLOR_WRITE_ALL : Int32 = 0xF
 
-pub const COLOR_WRITE_ALPHA : Int = 0x8
+pub const COLOR_WRITE_ALPHA : Int32 = 0x8
 
-pub const COLOR_WRITE_BLUE : Int = 0x4
+pub const COLOR_WRITE_BLUE : Int32 = 0x4
 
-pub const COLOR_WRITE_GREEN : Int = 0x2
+pub const COLOR_WRITE_GREEN : Int32 = 0x2
 
-pub const COLOR_WRITE_RED : Int = 0x1
+pub const COLOR_WRITE_RED : Int32 = 0x1
 
-pub const MAP_MODE_READ : Int = 0x1
+pub const MAP_MODE_READ : Int32 = 0x1
 
-pub const MAP_MODE_WRITE : Int = 0x2
+pub const MAP_MODE_WRITE : Int32 = 0x2
 
-pub const SHADER_STAGE_COMPUTE : Int = 0x4
+pub const SHADER_STAGE_COMPUTE : Int32 = 0x4
 
-pub const SHADER_STAGE_FRAGMENT : Int = 0x2
+pub const SHADER_STAGE_FRAGMENT : Int32 = 0x2
 
-pub const SHADER_STAGE_VERTEX : Int = 0x1
+pub const SHADER_STAGE_VERTEX : Int32 = 0x1
 
-pub const TEXTURE_USAGE_COPY_DST : Int = 0x02
+pub const TEXTURE_USAGE_COPY_DST : Int32 = 0x02
 
-pub const TEXTURE_USAGE_COPY_SRC : Int = 0x01
+pub const TEXTURE_USAGE_COPY_SRC : Int32 = 0x01
 
-pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int = 0x10
+pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int32 = 0x10
 
-pub const TEXTURE_USAGE_STORAGE_BINDING : Int = 0x08
+pub const TEXTURE_USAGE_STORAGE_BINDING : Int32 = 0x08
 
-pub const TEXTURE_USAGE_TEXTURE_BINDING : Int = 0x04
+pub const TEXTURE_USAGE_TEXTURE_BINDING : Int32 = 0x04
 
 pub fn gpu() -> GPU?
 
@@ -87,8 +87,8 @@ pub fn GPUAdapterInfo::as_any(Self) -> @js_core.Any
 pub fn GPUAdapterInfo::description(Self) -> String
 pub fn GPUAdapterInfo::device(Self) -> String
 pub fn GPUAdapterInfo::isFallbackAdapter(Self) -> Bool
-pub fn GPUAdapterInfo::subgroupMaxSize(Self) -> Int?
-pub fn GPUAdapterInfo::subgroupMinSize(Self) -> Int?
+pub fn GPUAdapterInfo::subgroupMaxSize(Self) -> Int32?
+pub fn GPUAdapterInfo::subgroupMinSize(Self) -> Int32?
 pub fn GPUAdapterInfo::vendor(Self) -> String
 
 #external
@@ -105,19 +105,19 @@ pub fn GPUBindGroupLayout::label(Self) -> String
 pub type GPUBuffer
 pub fn GPUBuffer::as_any(Self) -> @js_core.Any
 pub fn GPUBuffer::destroy(Self) -> Unit
-pub fn GPUBuffer::getMappedRange(Self, offset? : Int, size? : Int) -> @arraybuffer.ArrayBuffer
+pub fn GPUBuffer::getMappedRange(Self, offset? : Int32, size? : Int32) -> @arraybuffer.ArrayBuffer
 pub fn GPUBuffer::label(Self) -> String
-pub async fn GPUBuffer::mapAsync(Self, Int, offset? : Int, size? : Int) -> Unit
+pub async fn GPUBuffer::mapAsync(Self, Int32, offset? : Int32, size? : Int32) -> Unit
 pub fn GPUBuffer::mapState(Self) -> String
-pub fn GPUBuffer::size(Self) -> Int
+pub fn GPUBuffer::size(Self) -> Int32
 pub fn GPUBuffer::unmap(Self) -> Unit
-pub fn GPUBuffer::usage(Self) -> Int
+pub fn GPUBuffer::usage(Self) -> Int32
 
 #external
 pub type GPUCanvasContext
 pub fn GPUCanvasContext::as_any(Self) -> @js_core.Any
 pub fn GPUCanvasContext::canvas(Self) -> @js_core.Any
-pub fn GPUCanvasContext::configure(Self, GPUDevice, String, usage? : Int, view_formats? : Array[String], color_space? : String, alpha_mode? : String, tone_mapping_mode? : String) -> Unit
+pub fn GPUCanvasContext::configure(Self, GPUDevice, String, usage? : Int32, view_formats? : Array[String], color_space? : String, alpha_mode? : String, tone_mapping_mode? : String) -> Unit
 pub fn GPUCanvasContext::from_any(@js_core.Any) -> Self?
 pub fn GPUCanvasContext::getConfiguration(Self) -> @js_core.Any?
 pub fn GPUCanvasContext::getCurrentTexture(Self) -> GPUTexture
@@ -133,8 +133,8 @@ pub type GPUCommandEncoder
 pub fn GPUCommandEncoder::as_any(Self) -> @js_core.Any
 pub fn GPUCommandEncoder::beginComputePass(Self, label? : String) -> GPUComputePassEncoder
 pub fn GPUCommandEncoder::beginRenderPass(Self, @js_core.Any) -> GPURenderPassEncoder
-pub fn GPUCommandEncoder::clearBuffer(Self, GPUBuffer, offset? : Int, size? : Int) -> Unit
-pub fn GPUCommandEncoder::copyBufferToBuffer(Self, GPUBuffer, Int, GPUBuffer, Int, Int) -> Unit
+pub fn GPUCommandEncoder::clearBuffer(Self, GPUBuffer, offset? : Int32, size? : Int32) -> Unit
+pub fn GPUCommandEncoder::copyBufferToBuffer(Self, GPUBuffer, Int32, GPUBuffer, Int32, Int32) -> Unit
 pub fn GPUCommandEncoder::copyBufferToTexture(Self, @js_core.Any, @js_core.Any, GPUExtent3D) -> Unit
 pub fn GPUCommandEncoder::copyTextureToBuffer(Self, @js_core.Any, @js_core.Any, GPUExtent3D) -> Unit
 pub fn GPUCommandEncoder::copyTextureToTexture(Self, @js_core.Any, @js_core.Any, GPUExtent3D) -> Unit
@@ -143,7 +143,7 @@ pub fn GPUCommandEncoder::insertDebugMarker(Self, String) -> Unit
 pub fn GPUCommandEncoder::label(Self) -> String
 pub fn GPUCommandEncoder::popDebugGroup(Self) -> Unit
 pub fn GPUCommandEncoder::pushDebugGroup(Self, String) -> Unit
-pub fn GPUCommandEncoder::resolveQuerySet(Self, GPUQuerySet, Int, Int, GPUBuffer, Int) -> Unit
+pub fn GPUCommandEncoder::resolveQuerySet(Self, GPUQuerySet, Int32, Int32, GPUBuffer, Int32) -> Unit
 
 #external
 pub type GPUCompilationInfo
@@ -153,27 +153,27 @@ pub fn GPUCompilationInfo::messages(Self) -> @array.JsArray
 #external
 pub type GPUCompilationMessage
 pub fn GPUCompilationMessage::as_any(Self) -> @js_core.Any
-pub fn GPUCompilationMessage::lineNum(Self) -> Int
-pub fn GPUCompilationMessage::linePos(Self) -> Int
+pub fn GPUCompilationMessage::lineNum(Self) -> Int32
+pub fn GPUCompilationMessage::linePos(Self) -> Int32
 pub fn GPUCompilationMessage::message(Self) -> String
 pub fn GPUCompilationMessage::type_(Self) -> String
 
 #external
 pub type GPUComputePassEncoder
 pub fn GPUComputePassEncoder::as_any(Self) -> @js_core.Any
-pub fn GPUComputePassEncoder::dispatchWorkgroups(Self, Int, workgroup_count_y? : Int, workgroup_count_z? : Int) -> Unit
-pub fn GPUComputePassEncoder::dispatchWorkgroupsIndirect(Self, GPUBuffer, Int) -> Unit
+pub fn GPUComputePassEncoder::dispatchWorkgroups(Self, Int32, workgroup_count_y? : Int32, workgroup_count_z? : Int32) -> Unit
+pub fn GPUComputePassEncoder::dispatchWorkgroupsIndirect(Self, GPUBuffer, Int32) -> Unit
 pub fn GPUComputePassEncoder::end(Self) -> Unit
 pub fn GPUComputePassEncoder::insertDebugMarker(Self, String) -> Unit
 pub fn GPUComputePassEncoder::popDebugGroup(Self) -> Unit
 pub fn GPUComputePassEncoder::pushDebugGroup(Self, String) -> Unit
-pub fn GPUComputePassEncoder::setBindGroup(Self, Int, GPUBindGroup, dynamic_offsets? : Array[Int]) -> Unit
+pub fn GPUComputePassEncoder::setBindGroup(Self, Int32, GPUBindGroup, dynamic_offsets? : Array[Int32]) -> Unit
 pub fn GPUComputePassEncoder::setPipeline(Self, GPUComputePipeline) -> Unit
 
 #external
 pub type GPUComputePipeline
 pub fn GPUComputePipeline::as_any(Self) -> @js_core.Any
-pub fn GPUComputePipeline::getBindGroupLayout(Self, Int) -> GPUBindGroupLayout
+pub fn GPUComputePipeline::getBindGroupLayout(Self, Int32) -> GPUBindGroupLayout
 pub fn GPUComputePipeline::label(Self) -> String
 
 #external
@@ -182,18 +182,18 @@ pub fn GPUDevice::adapterInfo(Self) -> GPUAdapterInfo
 pub fn GPUDevice::as_any(Self) -> @js_core.Any
 pub fn GPUDevice::createBindGroup(Self, GPUBindGroupLayout, @js_core.Any, label? : String) -> GPUBindGroup
 pub fn GPUDevice::createBindGroupLayout(Self, @js_core.Any, label? : String) -> GPUBindGroupLayout
-pub fn GPUDevice::createBuffer(Self, Int, Int, label? : String, mapped_at_creation? : Bool) -> GPUBuffer
+pub fn GPUDevice::createBuffer(Self, Int32, Int32, label? : String, mapped_at_creation? : Bool) -> GPUBuffer
 pub fn GPUDevice::createCommandEncoder(Self, label? : String) -> GPUCommandEncoder
 pub fn GPUDevice::createComputePipeline(Self, @js_core.Any) -> GPUComputePipeline
 pub async fn GPUDevice::createComputePipelineAsync(Self, @js_core.Any) -> GPUComputePipeline
 pub fn GPUDevice::createPipelineLayout(Self, Array[GPUBindGroupLayout], label? : String) -> GPUPipelineLayout
-pub fn GPUDevice::createQuerySet(Self, String, Int, label? : String) -> GPUQuerySet
-pub fn GPUDevice::createRenderBundleEncoder(Self, Array[String], depth_stencil_format? : String, sample_count? : Int, depth_read_only? : Bool, stencil_read_only? : Bool, label? : String) -> GPURenderBundleEncoder
+pub fn GPUDevice::createQuerySet(Self, String, Int32, label? : String) -> GPUQuerySet
+pub fn GPUDevice::createRenderBundleEncoder(Self, Array[String], depth_stencil_format? : String, sample_count? : Int32, depth_read_only? : Bool, stencil_read_only? : Bool, label? : String) -> GPURenderBundleEncoder
 pub fn GPUDevice::createRenderPipeline(Self, @js_core.Any) -> GPURenderPipeline
 pub async fn GPUDevice::createRenderPipelineAsync(Self, @js_core.Any) -> GPURenderPipeline
-pub fn GPUDevice::createSampler(Self, label? : String, address_mode_u? : String, address_mode_v? : String, address_mode_w? : String, mag_filter? : String, min_filter? : String, mipmap_filter? : String, lod_min_clamp? : Double, lod_max_clamp? : Double, compare? : String, max_anisotropy? : Int) -> GPUSampler
+pub fn GPUDevice::createSampler(Self, label? : String, address_mode_u? : String, address_mode_v? : String, address_mode_w? : String, mag_filter? : String, min_filter? : String, mipmap_filter? : String, lod_min_clamp? : Double, lod_max_clamp? : Double, compare? : String, max_anisotropy? : Int32) -> GPUSampler
 pub fn GPUDevice::createShaderModule(Self, String, label? : String) -> GPUShaderModule
-pub fn GPUDevice::createTexture(Self, GPUExtent3D, String, Int, label? : String, mip_level_count? : Int, sample_count? : Int, dimension? : String, view_formats? : Array[String]) -> GPUTexture
+pub fn GPUDevice::createTexture(Self, GPUExtent3D, String, Int32, label? : String, mip_level_count? : Int32, sample_count? : Int32, dimension? : String, view_formats? : Array[String]) -> GPUTexture
 pub fn GPUDevice::destroy(Self) -> Unit
 pub fn GPUDevice::features(Self) -> GPUSupportedFeatures
 pub fn GPUDevice::importExternalTexture(Self, @js_core.Any, color_space? : String, label? : String) -> GPUExternalTexture
@@ -221,20 +221,21 @@ pub fn GPUError::as_validation_error(Self) -> GPUValidationError?
 pub fn GPUError::kind(Self) -> GPUErrorKind
 pub fn GPUError::message(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum GPUErrorKind {
   Validation
   OutOfMemory
   Internal
   Unknown
-} derive(Eq, @debug.Debug)
+}
 
 #external
 pub type GPUExtent3D
-pub fn GPUExtent3D::GPUExtent3D(Int, height? : Int, depth_or_array_layers? : Int) -> Self
+pub fn GPUExtent3D::GPUExtent3D(Int32, height? : Int32, depth_or_array_layers? : Int32) -> Self
 pub fn GPUExtent3D::as_any(Self) -> @js_core.Any
-pub fn GPUExtent3D::from_array(Array[Int]) -> Self
+pub fn GPUExtent3D::from_array(Array[Int32]) -> Self
 #deprecated
-pub fn GPUExtent3D::new(Int, height? : Int, depth_or_array_layers? : Int) -> Self
+pub fn GPUExtent3D::new(Int32, height? : Int32, depth_or_array_layers? : Int32) -> Self
 
 #external
 pub type GPUExternalTexture
@@ -268,7 +269,7 @@ pub fn GPUPipelineLayout::label(Self) -> String
 #external
 pub type GPUQuerySet
 pub fn GPUQuerySet::as_any(Self) -> @js_core.Any
-pub fn GPUQuerySet::count(Self) -> Int
+pub fn GPUQuerySet::count(Self) -> Int32
 pub fn GPUQuerySet::destroy(Self) -> Unit
 pub fn GPUQuerySet::label(Self) -> String
 pub fn GPUQuerySet::type_(Self) -> String
@@ -279,7 +280,7 @@ pub fn GPUQueue::as_any(Self) -> @js_core.Any
 pub fn GPUQueue::copyExternalImageToTexture(Self, @js_core.Any, @js_core.Any, GPUExtent3D) -> Unit
 pub async fn GPUQueue::onSubmittedWorkDone(Self) -> Unit
 pub fn GPUQueue::submit(Self, Array[GPUCommandBuffer]) -> Unit
-pub fn GPUQueue::writeBuffer(Self, GPUBuffer, Int, @js_core.Any, data_offset? : Int, size? : Int) -> Unit
+pub fn GPUQueue::writeBuffer(Self, GPUBuffer, Int32, @js_core.Any, data_offset? : Int32, size? : Int32) -> Unit
 pub fn GPUQueue::writeTexture(Self, @js_core.Any, @js_core.Any, @js_core.Any, GPUExtent3D) -> Unit
 
 #external
@@ -290,44 +291,44 @@ pub fn GPURenderBundle::label(Self) -> String
 #external
 pub type GPURenderBundleEncoder
 pub fn GPURenderBundleEncoder::as_any(Self) -> @js_core.Any
-pub fn GPURenderBundleEncoder::draw(Self, Int, instance_count? : Int, first_vertex? : Int, first_instance? : Int) -> Unit
-pub fn GPURenderBundleEncoder::drawIndexed(Self, Int, instance_count? : Int, first_index? : Int, base_vertex? : Int, first_instance? : Int) -> Unit
-pub fn GPURenderBundleEncoder::drawIndexedIndirect(Self, GPUBuffer, Int) -> Unit
-pub fn GPURenderBundleEncoder::drawIndirect(Self, GPUBuffer, Int) -> Unit
+pub fn GPURenderBundleEncoder::draw(Self, Int32, instance_count? : Int32, first_vertex? : Int32, first_instance? : Int32) -> Unit
+pub fn GPURenderBundleEncoder::drawIndexed(Self, Int32, instance_count? : Int32, first_index? : Int32, base_vertex? : Int32, first_instance? : Int32) -> Unit
+pub fn GPURenderBundleEncoder::drawIndexedIndirect(Self, GPUBuffer, Int32) -> Unit
+pub fn GPURenderBundleEncoder::drawIndirect(Self, GPUBuffer, Int32) -> Unit
 pub fn GPURenderBundleEncoder::finish(Self, label? : String) -> GPURenderBundle
 pub fn GPURenderBundleEncoder::label(Self) -> String
-pub fn GPURenderBundleEncoder::setBindGroup(Self, Int, GPUBindGroup, dynamic_offsets? : Array[Int]) -> Unit
-pub fn GPURenderBundleEncoder::setIndexBuffer(Self, GPUBuffer, String, offset? : Int, size? : Int) -> Unit
+pub fn GPURenderBundleEncoder::setBindGroup(Self, Int32, GPUBindGroup, dynamic_offsets? : Array[Int32]) -> Unit
+pub fn GPURenderBundleEncoder::setIndexBuffer(Self, GPUBuffer, String, offset? : Int32, size? : Int32) -> Unit
 pub fn GPURenderBundleEncoder::setPipeline(Self, GPURenderPipeline) -> Unit
-pub fn GPURenderBundleEncoder::setVertexBuffer(Self, Int, GPUBuffer, offset? : Int, size? : Int) -> Unit
+pub fn GPURenderBundleEncoder::setVertexBuffer(Self, Int32, GPUBuffer, offset? : Int32, size? : Int32) -> Unit
 
 #external
 pub type GPURenderPassEncoder
 pub fn GPURenderPassEncoder::as_any(Self) -> @js_core.Any
-pub fn GPURenderPassEncoder::beginOcclusionQuery(Self, Int) -> Unit
-pub fn GPURenderPassEncoder::draw(Self, Int, instance_count? : Int, first_vertex? : Int, first_instance? : Int) -> Unit
-pub fn GPURenderPassEncoder::drawIndexed(Self, Int, instance_count? : Int, first_index? : Int, base_vertex? : Int, first_instance? : Int) -> Unit
-pub fn GPURenderPassEncoder::drawIndexedIndirect(Self, GPUBuffer, Int) -> Unit
-pub fn GPURenderPassEncoder::drawIndirect(Self, GPUBuffer, Int) -> Unit
+pub fn GPURenderPassEncoder::beginOcclusionQuery(Self, Int32) -> Unit
+pub fn GPURenderPassEncoder::draw(Self, Int32, instance_count? : Int32, first_vertex? : Int32, first_instance? : Int32) -> Unit
+pub fn GPURenderPassEncoder::drawIndexed(Self, Int32, instance_count? : Int32, first_index? : Int32, base_vertex? : Int32, first_instance? : Int32) -> Unit
+pub fn GPURenderPassEncoder::drawIndexedIndirect(Self, GPUBuffer, Int32) -> Unit
+pub fn GPURenderPassEncoder::drawIndirect(Self, GPUBuffer, Int32) -> Unit
 pub fn GPURenderPassEncoder::end(Self) -> Unit
 pub fn GPURenderPassEncoder::endOcclusionQuery(Self) -> Unit
 pub fn GPURenderPassEncoder::executeBundles(Self, Array[GPURenderBundle]) -> Unit
 pub fn GPURenderPassEncoder::insertDebugMarker(Self, String) -> Unit
 pub fn GPURenderPassEncoder::popDebugGroup(Self) -> Unit
 pub fn GPURenderPassEncoder::pushDebugGroup(Self, String) -> Unit
-pub fn GPURenderPassEncoder::setBindGroup(Self, Int, GPUBindGroup, dynamic_offsets? : Array[Int]) -> Unit
+pub fn GPURenderPassEncoder::setBindGroup(Self, Int32, GPUBindGroup, dynamic_offsets? : Array[Int32]) -> Unit
 pub fn GPURenderPassEncoder::setBlendConstant(Self, @js_core.Any) -> Unit
-pub fn GPURenderPassEncoder::setIndexBuffer(Self, GPUBuffer, String, offset? : Int, size? : Int) -> Unit
+pub fn GPURenderPassEncoder::setIndexBuffer(Self, GPUBuffer, String, offset? : Int32, size? : Int32) -> Unit
 pub fn GPURenderPassEncoder::setPipeline(Self, GPURenderPipeline) -> Unit
-pub fn GPURenderPassEncoder::setScissorRect(Self, Int, Int, Int, Int) -> Unit
-pub fn GPURenderPassEncoder::setStencilReference(Self, Int) -> Unit
-pub fn GPURenderPassEncoder::setVertexBuffer(Self, Int, GPUBuffer, offset? : Int, size? : Int) -> Unit
+pub fn GPURenderPassEncoder::setScissorRect(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn GPURenderPassEncoder::setStencilReference(Self, Int32) -> Unit
+pub fn GPURenderPassEncoder::setVertexBuffer(Self, Int32, GPUBuffer, offset? : Int32, size? : Int32) -> Unit
 pub fn GPURenderPassEncoder::setViewport(Self, Double, Double, Double, Double, Double, Double) -> Unit
 
 #external
 pub type GPURenderPipeline
 pub fn GPURenderPipeline::as_any(Self) -> @js_core.Any
-pub fn GPURenderPipeline::getBindGroupLayout(Self, Int) -> GPUBindGroupLayout
+pub fn GPURenderPipeline::getBindGroupLayout(Self, Int32) -> GPUBindGroupLayout
 pub fn GPURenderPipeline::label(Self) -> String
 
 #external
@@ -349,55 +350,55 @@ pub fn GPUSupportedFeatures::has(Self, String) -> Bool
 #external
 pub type GPUSupportedLimits
 pub fn GPUSupportedLimits::as_any(Self) -> @js_core.Any
-pub fn GPUSupportedLimits::get(Self, String) -> Int?
-pub fn GPUSupportedLimits::maxBindGroups(Self) -> Int
-pub fn GPUSupportedLimits::maxBindingsPerBindGroup(Self) -> Int
-pub fn GPUSupportedLimits::maxBufferSize(Self) -> Int
-pub fn GPUSupportedLimits::maxColorAttachmentBytesPerSample(Self) -> Int
-pub fn GPUSupportedLimits::maxColorAttachments(Self) -> Int
-pub fn GPUSupportedLimits::maxComputeInvocationsPerWorkgroup(Self) -> Int
-pub fn GPUSupportedLimits::maxComputeWorkgroupSizeX(Self) -> Int
-pub fn GPUSupportedLimits::maxComputeWorkgroupSizeY(Self) -> Int
-pub fn GPUSupportedLimits::maxComputeWorkgroupSizeZ(Self) -> Int
-pub fn GPUSupportedLimits::maxComputeWorkgroupStorageSize(Self) -> Int
-pub fn GPUSupportedLimits::maxComputeWorkgroupsPerDimension(Self) -> Int
-pub fn GPUSupportedLimits::maxDynamicStorageBuffersPerPipelineLayout(Self) -> Int
-pub fn GPUSupportedLimits::maxDynamicUniformBuffersPerPipelineLayout(Self) -> Int
-pub fn GPUSupportedLimits::maxInterStageShaderVariables(Self) -> Int
-pub fn GPUSupportedLimits::maxSampledTexturesPerShaderStage(Self) -> Int
-pub fn GPUSupportedLimits::maxSamplersPerShaderStage(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageBufferBindingSize(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageBuffersInFragmentStage(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageBuffersInVertexStage(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageBuffersPerShaderStage(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageTexturesInFragmentStage(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageTexturesInVertexStage(Self) -> Int
-pub fn GPUSupportedLimits::maxStorageTexturesPerShaderStage(Self) -> Int
-pub fn GPUSupportedLimits::maxTextureArrayLayers(Self) -> Int
-pub fn GPUSupportedLimits::maxTextureDimension1D(Self) -> Int
-pub fn GPUSupportedLimits::maxTextureDimension2D(Self) -> Int
-pub fn GPUSupportedLimits::maxTextureDimension3D(Self) -> Int
-pub fn GPUSupportedLimits::maxUniformBufferBindingSize(Self) -> Int
-pub fn GPUSupportedLimits::maxUniformBuffersPerShaderStage(Self) -> Int
-pub fn GPUSupportedLimits::maxVertexAttributes(Self) -> Int
-pub fn GPUSupportedLimits::maxVertexBufferArrayStride(Self) -> Int
-pub fn GPUSupportedLimits::maxVertexBuffers(Self) -> Int
-pub fn GPUSupportedLimits::minStorageBufferOffsetAlignment(Self) -> Int
-pub fn GPUSupportedLimits::minUniformBufferOffsetAlignment(Self) -> Int
+pub fn GPUSupportedLimits::get(Self, String) -> Int32?
+pub fn GPUSupportedLimits::maxBindGroups(Self) -> Int32
+pub fn GPUSupportedLimits::maxBindingsPerBindGroup(Self) -> Int32
+pub fn GPUSupportedLimits::maxBufferSize(Self) -> Int32
+pub fn GPUSupportedLimits::maxColorAttachmentBytesPerSample(Self) -> Int32
+pub fn GPUSupportedLimits::maxColorAttachments(Self) -> Int32
+pub fn GPUSupportedLimits::maxComputeInvocationsPerWorkgroup(Self) -> Int32
+pub fn GPUSupportedLimits::maxComputeWorkgroupSizeX(Self) -> Int32
+pub fn GPUSupportedLimits::maxComputeWorkgroupSizeY(Self) -> Int32
+pub fn GPUSupportedLimits::maxComputeWorkgroupSizeZ(Self) -> Int32
+pub fn GPUSupportedLimits::maxComputeWorkgroupStorageSize(Self) -> Int32
+pub fn GPUSupportedLimits::maxComputeWorkgroupsPerDimension(Self) -> Int32
+pub fn GPUSupportedLimits::maxDynamicStorageBuffersPerPipelineLayout(Self) -> Int32
+pub fn GPUSupportedLimits::maxDynamicUniformBuffersPerPipelineLayout(Self) -> Int32
+pub fn GPUSupportedLimits::maxInterStageShaderVariables(Self) -> Int32
+pub fn GPUSupportedLimits::maxSampledTexturesPerShaderStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxSamplersPerShaderStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageBufferBindingSize(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageBuffersInFragmentStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageBuffersInVertexStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageBuffersPerShaderStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageTexturesInFragmentStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageTexturesInVertexStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxStorageTexturesPerShaderStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxTextureArrayLayers(Self) -> Int32
+pub fn GPUSupportedLimits::maxTextureDimension1D(Self) -> Int32
+pub fn GPUSupportedLimits::maxTextureDimension2D(Self) -> Int32
+pub fn GPUSupportedLimits::maxTextureDimension3D(Self) -> Int32
+pub fn GPUSupportedLimits::maxUniformBufferBindingSize(Self) -> Int32
+pub fn GPUSupportedLimits::maxUniformBuffersPerShaderStage(Self) -> Int32
+pub fn GPUSupportedLimits::maxVertexAttributes(Self) -> Int32
+pub fn GPUSupportedLimits::maxVertexBufferArrayStride(Self) -> Int32
+pub fn GPUSupportedLimits::maxVertexBuffers(Self) -> Int32
+pub fn GPUSupportedLimits::minStorageBufferOffsetAlignment(Self) -> Int32
+pub fn GPUSupportedLimits::minUniformBufferOffsetAlignment(Self) -> Int32
 
 #external
 pub type GPUTexture
 pub fn GPUTexture::as_any(Self) -> @js_core.Any
-pub fn GPUTexture::createView(Self, format? : String, dimension? : String, aspect? : String, base_mip_level? : Int, mip_level_count? : Int, base_array_layer? : Int, array_layer_count? : Int, label? : String) -> GPUTextureView
-pub fn GPUTexture::depthOrArrayLayers(Self) -> Int
+pub fn GPUTexture::createView(Self, format? : String, dimension? : String, aspect? : String, base_mip_level? : Int32, mip_level_count? : Int32, base_array_layer? : Int32, array_layer_count? : Int32, label? : String) -> GPUTextureView
+pub fn GPUTexture::depthOrArrayLayers(Self) -> Int32
 pub fn GPUTexture::destroy(Self) -> Unit
 pub fn GPUTexture::dimension(Self) -> String
 pub fn GPUTexture::format(Self) -> String
-pub fn GPUTexture::height(Self) -> Int
-pub fn GPUTexture::mipLevelCount(Self) -> Int
-pub fn GPUTexture::sampleCount(Self) -> Int
-pub fn GPUTexture::usage(Self) -> Int
-pub fn GPUTexture::width(Self) -> Int
+pub fn GPUTexture::height(Self) -> Int32
+pub fn GPUTexture::mipLevelCount(Self) -> Int32
+pub fn GPUTexture::sampleCount(Self) -> Int32
+pub fn GPUTexture::usage(Self) -> Int32
+pub fn GPUTexture::width(Self) -> Int32
 
 #external
 pub type GPUTextureView

@@ -50,7 +50,7 @@ extern "js" fn internal_parse_args(config : @core.Any) -> @core.Any = "parseArgs
 pub fn parseArgs(
   args~ : Array[String],
   options~ : Array[ParseArgsOption],
-  allow_positionals? : Bool = false,
+  allow_positionals~ : Bool = false,
   // tokens?: Bool = false,
 ) -> ParseArgsResult {
   let opts_obj : @core.Any = if options.is_empty() {

@@ -3,5 +3,5 @@
 
 ///|
 test "nextTick works without error" {
-  nextTick(fn() { () })
+  @process.nextTick(fn() { () })
 }

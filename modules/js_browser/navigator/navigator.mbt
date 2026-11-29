@@ -7,9 +7,9 @@ pub(all) struct Navigator {
   language : String
   languages : Array[String]
   platform : String
-  hardwareConcurrency : Int
+  hardwareConcurrency : Int32
   deviceMemory : Double?
-  maxTouchPoints : Int
+  maxTouchPoints : Int32
   vendor : String
   cookieEnabled : Bool
   doNotTrack : String?
@@ -30,6 +30,6 @@ pub extern "js" fn navigator() -> Navigator =
 ///|
 /// Vibrates the device
 /// https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate
-pub fn Navigator::vibrate(self : Navigator, pattern : Int) -> Bool {
+pub fn Navigator::vibrate(self : Navigator, pattern : Int32) -> Bool {
   self.as_any()._call("vibrate", [@core.any(pattern)]).cast()
 }

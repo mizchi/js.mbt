@@ -1,22 +1,22 @@
 ///|
 /// Tests for node:assert module
 test "ok with truthy value" {
-  ok(true)
-  ok(true, message="should pass")
+  @assert.ok(true)
+  @assert.ok(true, message="should pass")
 }
 
 ///|
 test "equal checks equality" {
   let obj1 = @core.any(42)
   let obj2 = @core.any(42)
-  equal(obj1, obj2)
+  @assert.equal(obj1, obj2)
 }
 
 ///|
 test "notEqual checks inequality" {
   let obj1 = @core.any(42)
   let obj2 = @core.any(43)
-  notEqual(obj1, obj2)
+  @assert.notEqual(obj1, obj2)
 }
 
 ///|
@@ -27,7 +27,7 @@ test "deepEqual checks deep equality" {
   let obj2 = @core.new_object()
   obj2["a"] = @core.any(1)
   obj2["b"] = @core.any(2)
-  deepEqual(obj1, obj2)
+  @assert.deepEqual(obj1, obj2)
 }
 
 ///|
@@ -38,26 +38,26 @@ test "notDeepEqual checks deep inequality" {
   let obj2 = @core.new_object()
   obj2["a"] = @core.any(1)
   obj2["b"] = @core.any(3)
-  notDeepEqual(obj1, obj2)
+  @assert.notDeepEqual(obj1, obj2)
 }
 
 ///|
 test "strictEqual checks strict equality" {
   let obj1 = @core.any("hello")
   let obj2 = @core.any("hello")
-  strictEqual(obj1, obj2)
+  @assert.strictEqual(obj1, obj2)
 }
 
 ///|
 test "notStrictEqual checks strict inequality" {
   let obj1 = @core.any(42)
   let obj2 = @core.any("42")
-  notStrictEqual(obj1, obj2)
+  @assert.notStrictEqual(obj1, obj2)
 }
 
 ///|
 test "throws checks if function throws" {
-  throws(fn() {
+  @assert.throws(fn() {
     @core.throw_(@core.any("Expected error"))
     ()
   })
@@ -65,16 +65,16 @@ test "throws checks if function throws" {
 
 ///|
 test "doesNotThrow checks if function does not throw" {
-  doesNotThrow(fn() { () })
+  @assert.doesNotThrow(fn() { () })
 }
 
 ///|
 test "match_ checks regex match" {
-  match_("hello world", "hello", message="should match")
-  match_("test123", "\\d+")
+  @assert.match_("hello world", "hello", message="should match")
+  @assert.match_("test123", "\\d+")
 }
 
 ///|
 test "doesNotMatch checks regex does not match" {
-  doesNotMatch("hello", "\\d+")
+  @assert.doesNotMatch("hello", "\\d+")
 }

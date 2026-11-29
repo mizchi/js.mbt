@@ -54,7 +54,7 @@ pub fn GPUDevice::adapterInfo(self : GPUDevice) -> GPUAdapterInfo {
 pub fn GPURenderPassEncoder::drawIndirect(
   self : GPURenderPassEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -68,7 +68,7 @@ pub fn GPURenderPassEncoder::drawIndirect(
 pub fn GPURenderPassEncoder::drawIndexedIndirect(
   self : GPURenderPassEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -175,7 +175,7 @@ pub fn GPUAdapterInfo::isFallbackAdapter(self : GPUAdapterInfo) -> Bool {
 ///
 /// Worth checking when a shader hardcodes a subgroup width -- see the
 /// "subgroups" feature.
-pub fn GPUAdapterInfo::subgroupMinSize(self : GPUAdapterInfo) -> Int? {
+pub fn GPUAdapterInfo::subgroupMinSize(self : GPUAdapterInfo) -> Int32? {
   let v = self.as_any()["subgroupMinSize"]
   if @core.is_nullish(v) {
     None
@@ -187,7 +187,7 @@ pub fn GPUAdapterInfo::subgroupMinSize(self : GPUAdapterInfo) -> Int? {
 ///|
 /// Largest subgroup size the adapter supports, or `None` if it does not
 /// report subgroup sizes.
-pub fn GPUAdapterInfo::subgroupMaxSize(self : GPUAdapterInfo) -> Int? {
+pub fn GPUAdapterInfo::subgroupMaxSize(self : GPUAdapterInfo) -> Int32? {
   let v = self.as_any()["subgroupMaxSize"]
   if @core.is_nullish(v) {
     None

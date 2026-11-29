@@ -8,7 +8,7 @@ import {
 // Values
 pub fn get_servers() -> @js_core.Any
 
-pub fn lookup(String, (@js_core.Any?, @js_core.Any) -> Unit, family? : Int, all? : Bool, order? : String) -> Unit
+pub fn lookup(String, (@js_core.Any?, @js_core.Any) -> Unit, family? : Int32, all? : Bool, order? : String) -> Unit
 
 pub fn resolve(String, String, (@js_core.Any?, @js_core.Any) -> Unit) -> Unit
 

@@ -10,7 +10,7 @@ Functions in MoonBit are similar to TypeScript but with explicit type annotation
 // MoonBit function
 
 ///|
-fn add(a : Int, b : Int) -> Int {
+fn add(a : Int32, b : Int32) -> Int32 {
   a + b
 }
 
@@ -34,7 +34,7 @@ MoonBit uses `Option[T]` (like TypeScript's `T | null`) and has a special `guard
 ```moonbit nocheck
 ///|
 test "guard and option types" {
-  let opt_value : Int? = Some(10) // Int? is shorthand for Option[Int]
+  let opt_value : Int32? = Some(10) // Int? is shorthand for Option[Int]
 
   // Guard statement for early return
   guard opt_value is Some(v) else {
@@ -66,18 +66,19 @@ Structs are like TypeScript interfaces/classes with auto-implemented traits:
 
 ```moonbit nocheck
 ///|
+#derive(Eq, Show)
 struct Point {
-  x : Int
-  y : Int
-} derive(Eq, Show)
+  x : Int32
+  y : Int32
+}
 
 ///|
-fn Point::new(x : Int, y : Int) -> Self {
+fn Point::new(x : Int32, y : Int32) -> Self {
   Point::{ x, y, }
 }
 
 ///|
-fn Point::to_tuple(self : Self) -> (Int, Int) {
+fn Point::to_tuple(self : Self) -> (Int32, Int32) {
   (self.x, self.y)
 }
 
@@ -190,14 +191,14 @@ MoonBit supports named parameters with `~` and optional parameters with `?`:
 // Named parameters (required)
 
 ///|
-fn param_func(a~ : Int, b~ : Int) -> (Int, Int) {
+fn param_func(a~ : Int32, b~ : Int32) -> (Int32, Int32) {
   (a, b)
 }
 
 // Optional parameters with defaults
 
 ///|
-fn param_func2(a? : Int = 1, b? : Int) -> (Int, Int) {
+fn param_func2(a~ : Int32 = 1, b? : Int32) -> (Int32, Int32) {
   (a, b.unwrap_or(-1))
 }
 
@@ -234,7 +235,7 @@ MoonBit has explicit error handling with `raise` and `try/catch`:
 ///|
 test "error handling" {
   // Function that can raise errors
-  let divide = fn(x : Int) -> Int raise {
+  let divide = fn(x : Int32) -> Int32 raise {
     if x == 0 {
       fail("Division by zero")
     } else {
@@ -286,7 +287,7 @@ suberror MyError
 
 ///|
 test "custom errors" {
-  let risky_operation = fn() -> Int raise MyError { raise MyError }
+  let risky_operation = fn() -> Int32 raise MyError { raise MyError }
   let result = risky_operation() catch {
     MyError => {
       inspect("Caught MyError", content="Caught MyError")
@@ -320,8 +321,8 @@ Use `Option[T]` instead:
 ```moonbit nocheck
 ///|
 test "no null" {
-  let value : Int? = Some(42)
-  let empty : Int? = None
+  let value : Int32? = Some(42)
+  let empty : Int32? = None
   assert_eq(value.unwrap_or(0), 42)
   assert_eq(empty.unwrap_or(0), 0)
 }
@@ -366,13 +367,13 @@ Native tuple support:
 ```moonbit nocheck
 ///|
 test "tuples" {
-  let pair : (Int, String) = (42, "answer")
+  let pair : (Int32, String) = (42, "answer")
   let (num, text) = pair
   assert_eq(num, 42)
   assert_eq(text, "answer")
 
   // Nested tuples
-  let nested : ((Int, Int), String) = ((1, 2), "test")
+  let nested : ((Int32, Int32), String) = ((1, 2), "test")
   let ((a, b), c) = nested
   assert_eq(a, 1)
   assert_eq(b, 2)

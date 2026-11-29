@@ -11,7 +11,7 @@ test "SVGElement - create circle element" {
   let element = doc.createElementNs("http://www.w3.org/2000/svg", "circle")
 
   // Cast to SVGCircleElement and set attributes
-  let circle : SVGCircleElement = element |> @core.identity
+  let circle : @dom.SVGCircleElement = element |> @core.identity
   circle.setAttribute("cx", "50")
   circle.setAttribute("cy", "50")
   circle.setAttribute("r", "40")
@@ -26,7 +26,7 @@ test "SVGElement - create rect element" {
   defer window.close()
   let doc = window.document()
   let element = doc.createElementNs("http://www.w3.org/2000/svg", "rect")
-  let rect : SVGRectElement = element |> @core.identity
+  let rect : @dom.SVGRectElement = element |> @core.identity
   rect.setAttribute("x", "10")
   rect.setAttribute("y", "20")
   rect.setAttribute("width", "100")
@@ -42,7 +42,7 @@ test "SVGElement - create path element" {
   defer window.close()
   let doc = window.document()
   let element = doc.createElementNs("http://www.w3.org/2000/svg", "path")
-  let path : SVGPathElement = element |> @core.identity
+  let path : @dom.SVGPathElement = element |> @core.identity
   path.setAttribute("d", "M 10 10 L 90 90")
 
   // Verify no errors occurred
@@ -55,7 +55,7 @@ test "SVGElement - width property access (baseVal.value)" {
   defer window.close()
   let doc = window.document()
   let element = doc.createElementNs("http://www.w3.org/2000/svg", "rect")
-  let rect : SVGRectElement = element |> @core.identity
+  let rect : @dom.SVGRectElement = element |> @core.identity
   rect.setAttribute("width", "100")
 
   // SVG properties like width return SVGAnimatedLength, need baseVal.value
@@ -70,7 +70,7 @@ test "SVGElement - use width() method" {
   defer window.close()
   let doc = window.document()
   let element = doc.createElementNs("http://www.w3.org/2000/svg", "rect")
-  let rect : SVGRectElement = element |> @core.identity
+  let rect : @dom.SVGRectElement = element |> @core.identity
   rect.setAttribute("width", "150")
   rect.setAttribute("height", "75")
   rect.setAttribute("x", "10")
@@ -89,7 +89,7 @@ test "SVGCircleElement - cx, cy, r methods" {
   defer window.close()
   let doc = window.document()
   let element = doc.createElementNs("http://www.w3.org/2000/svg", "circle")
-  let circle : SVGCircleElement = element |> @core.identity
+  let circle : @dom.SVGCircleElement = element |> @core.identity
   circle.setAttribute("cx", "50")
   circle.setAttribute("cy", "60")
   circle.setAttribute("r", "25")

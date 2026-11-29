@@ -5,8 +5,8 @@
 /// File represents a file object, extending Blob
 pub(all) struct File {
   name : String
-  lastModified : Int
-  size : Int
+  lastModified : Int32
+  size : Int32
 }
 
 ///|
@@ -34,7 +34,7 @@ pub fn File::File(
   data : Array[String],
   filename : String,
   content_type? : String,
-  last_modified? : Int,
+  last_modified? : Int32,
 ) -> File {
   let entries : Array[(String, @core.Any)] = []
   if content_type is Some(v) {
@@ -77,7 +77,7 @@ pub async fn File::text(self : Self) -> String {
 
 ///|
 /// Create a new File containing a slice of this File (inherited from Blob)
-pub fn File::slice(self : Self, start? : Int, end? : Int) -> @blob.Blob {
+pub fn File::slice(self : Self, start? : Int32, end? : Int32) -> @blob.Blob {
   let js = self.as_any()
   match (start, end) {
     (None, None) => js._call("slice", []).cast()
@@ -92,7 +92,7 @@ pub fn File::slice(self : Self, start? : Int, end? : Int) -> @blob.Blob {
 ///|
 /// FileReader allows reading file contents asynchronously
 pub(all) struct FileReader {
-  readyState : Int
+  readyState : Int32
   result : @core.Nullable[@core.Any]
   error : @core.Nullable[@core.Any]
 }

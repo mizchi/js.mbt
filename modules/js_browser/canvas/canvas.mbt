@@ -337,8 +337,8 @@ pub extern "js" fn CanvasRenderingContext2D::putImageData(
 ///|
 pub extern "js" fn CanvasRenderingContext2D::createImageData(
   self : Self,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> ImageData =
   #|(self, width, height) => self.createImageData(width, height)
 
@@ -360,8 +360,8 @@ pub(all) struct TextMetrics {
 ///|
 /// ImageData
 pub(all) struct ImageData {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
   data : @arraybuffer.Uint8Array
 }
 
@@ -381,15 +381,15 @@ extern "js" fn ffi_new_image_data_with_data(
   #|(data, width, height) => new ImageData(data, width, height)
 
 ///|
-pub fn ImageData::ImageData(width : Int, height : Int) -> ImageData {
+pub fn ImageData::ImageData(width : Int32, height : Int32) -> ImageData {
   @core.identity(ffi_new_image_data(width |> @core.any, height |> @core.any))
 }
 
 ///|
 pub fn ImageData::from_data(
   data : @arraybuffer.Uint8Array,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> ImageData {
   @core.identity(
     ffi_new_image_data_with_data(
@@ -403,8 +403,8 @@ pub fn ImageData::from_data(
 ///|
 /// ImageBitmap
 pub(all) struct ImageBitmap {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
 }
 
 ///|
@@ -444,10 +444,10 @@ pub fn createImageBitmap(image : @core.Any) -> ImageBitmap {
 #alias(create_image_bitmap_rect)
 pub async fn createImageBitmapRect(
   image : @core.Any,
-  sx : Int,
-  sy : Int,
-  sw : Int,
-  sh : Int,
+  sx : Int32,
+  sy : Int32,
+  sw : Int32,
+  sh : Int32,
 ) -> ImageBitmap {
   let promise : @core.Promise[ImageBitmap] = @core.identity(
     ffi_create_image_bitmap_with_rect(

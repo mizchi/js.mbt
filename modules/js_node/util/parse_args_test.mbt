@@ -1,6 +1,6 @@
 ///|
 test "parse_args" {
-  let res = parseArgs(
+  let res = @util.parseArgs(
     args=[
       "--name", "alice", "--verbose", "-k", "v", "-h", "file1.txt", "file2.txt",
     ],
@@ -26,7 +26,7 @@ test "parse_args" {
 
 ///|
 test "parse_args with empty options" {
-  let res = parseArgs(
+  let res = @util.parseArgs(
     args=["file1.txt", "file2.txt"],
     options=[],
     allow_positionals=true,

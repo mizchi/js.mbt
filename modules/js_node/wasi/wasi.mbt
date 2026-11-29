@@ -63,9 +63,9 @@ pub fn WASI::WASI(
   env? : Map[String, String],
   preopens? : Map[String, String],
   returnOnExit? : Bool,
-  stdin? : Int,
-  stdout? : Int,
-  stderr? : Int,
+  stdin? : Int32,
+  stdout? : Int32,
+  stderr? : Int32,
 ) -> WASI {
   let env_obj = match env {
     Some(env) => {

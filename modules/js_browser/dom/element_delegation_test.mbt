@@ -270,7 +270,7 @@ test "Element - insertAdjacentHTML, insertAdjacentText" {
 
   // insertAdjacentText - beforeend
   div.insertAdjacentText("beforeend", "text content")
-  let inner = HTMLElement::cast_from_element(div).innerHTML()
+  let inner = @dom.HTMLElement::cast_from_element(div).innerHTML()
   assert_eq(inner.contains("text content"), true)
 }
 

@@ -67,8 +67,8 @@ pub async fn Bun::file_arrayBuffer(
 
 ///|
 /// Write data to a file
-pub async fn Bun::write(self : Bun, path : String, data : @core.Any) -> Int {
-  let promise : @core.Promise[Int] = self
+pub async fn Bun::write(self : Bun, path : String, data : @core.Any) -> Int32 {
+  let promise : @core.Promise[Int32] = self
     .as_any()
     ._call("write", [@core.any(path), data])
     .cast()
@@ -105,7 +105,7 @@ pub fn Bun::main_(self : Bun) -> String {
 
 ///|
 /// Exit the process
-pub fn Bun::exit(self : Bun, code? : Int) -> Unit {
+pub fn Bun::exit(self : Bun, code? : Int32) -> Unit {
   match code {
     Some(c) => self.as_any()._call("exit", [@core.any(c)]) |> ignore
     None => self.as_any()._call("exit", []) |> ignore
@@ -250,7 +250,7 @@ pub fn Server::as_any(self : Server) -> @core.Any = "%identity"
 
 ///|
 /// Get the server port
-pub fn Server::port(self : Server) -> Int {
+pub fn Server::port(self : Server) -> Int32 {
   self.as_any()["port"].cast()
 }
 
@@ -270,7 +270,7 @@ pub fn Server::stop(self : Server) -> Unit {
 /// Create an HTTP server with a fetch handler
 pub fn Bun::serve(
   self : Bun,
-  port? : Int,
+  port? : Int32,
   hostname? : String,
   fetch : @core.Any,
 ) -> Server {
@@ -314,7 +314,7 @@ pub async fn Bun::password_verify(
 
 ///|
 /// Sleep for a duration in milliseconds
-pub async fn Bun::sleep(self : Bun, ms : Int) -> Unit {
+pub async fn Bun::sleep(self : Bun, ms : Int32) -> Unit {
   let promise : @core.Promise[Unit] = self
     .as_any()
     ._call("sleep", [@core.any(ms)])
@@ -324,7 +324,7 @@ pub async fn Bun::sleep(self : Bun, ms : Int) -> Unit {
 
 ///|
 /// Get a high-resolution timestamp in nanoseconds
-pub fn Bun::nanoseconds(self : Bun) -> Int {
+pub fn Bun::nanoseconds(self : Bun) -> Int32 {
   self.as_any()._call("nanoseconds", []).cast()
 }
 
@@ -354,13 +354,13 @@ pub fn Subprocess::as_any(self : Subprocess) -> @core.Any = "%identity"
 
 ///|
 /// Get process ID
-pub fn Subprocess::pid(self : Subprocess) -> Int {
+pub fn Subprocess::pid(self : Subprocess) -> Int32 {
   self.as_any()["pid"].cast()
 }
 
 ///|
 /// Get exit code (if process has exited)
-pub fn Subprocess::exitCode(self : Subprocess) -> Int? {
+pub fn Subprocess::exitCode(self : Subprocess) -> Int32? {
   self.as_any()["exitCode"].cast() |> @core.identity_option
 }
 
@@ -384,7 +384,7 @@ pub fn Subprocess::stderr(self : Subprocess) -> @core.Any {
 
 ///|
 /// Kill the subprocess
-pub fn Subprocess::kill(self : Subprocess, signal? : Int) -> Unit {
+pub fn Subprocess::kill(self : Subprocess, signal? : Int32) -> Unit {
   match signal {
     Some(s) => self.as_any()._call("kill", [@core.any(s)]) |> ignore
     None => self.as_any()._call("kill", []) |> ignore
@@ -393,8 +393,8 @@ pub fn Subprocess::kill(self : Subprocess, signal? : Int) -> Unit {
 
 ///|
 /// Wait for the process to exit
-pub async fn Subprocess::exited(self : Subprocess) -> Int {
-  let promise : @core.Promise[Int] = self.as_any()["exited"].cast()
+pub async fn Subprocess::exited(self : Subprocess) -> Int32 {
+  let promise : @core.Promise[Int32] = self.as_any()["exited"].cast()
   promise.wait()
 }
 
@@ -535,7 +535,7 @@ pub fn Bun::escapeHTML(self : Bun, html : String) -> String {
 
 ///|
 /// Get string display width (Bun.stringWidth)
-pub fn Bun::stringWidth(self : Bun, text : String) -> Int {
+pub fn Bun::stringWidth(self : Bun, text : String) -> Int32 {
   self.as_any()._call("stringWidth", [@core.any(text)]).cast()
 }
 

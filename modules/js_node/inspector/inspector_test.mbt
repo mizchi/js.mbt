@@ -1,7 +1,7 @@
 ///|
 /// Test Session creation
 test "Session::new creates session" {
-  let session = Session()
+  let session = @inspector.Session()
   let session_js : @core.Any = session.as_any().cast()
   inspect(@core.typeof_(session_js), content="object")
 }
@@ -9,7 +9,7 @@ test "Session::new creates session" {
 ///|
 /// Test Session connect and disconnect
 test "Session connect and disconnect" {
-  let session = Session()
+  let session = @inspector.Session()
   session.connect()
   session.disconnect()
   let session_js : @core.Any = session.as_any().cast()
@@ -19,7 +19,7 @@ test "Session connect and disconnect" {
 ///|
 /// Test url function
 test "url returns string or undefined" {
-  let result = url()
+  let result = @inspector.url()
   match result {
     Some(_) => inspect(true, content="true")
     None => inspect(true, content="true")
@@ -29,7 +29,7 @@ test "url returns string or undefined" {
 ///|
 /// Test console function
 test "console returns Console instance" {
-  let inspector_console = console()
+  let inspector_console = @inspector.console()
   let console_js : @core.Any = @core.any(inspector_console)
   inspect(@core.typeof_(console_js), content="object")
 }

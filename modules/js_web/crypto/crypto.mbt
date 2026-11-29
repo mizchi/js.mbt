@@ -150,7 +150,7 @@ pub async fn SubtleCrypto::deriveBits(
   self : Self,
   algorithm : @core.Any,
   base_key : @core.Any,
-  length : Int,
+  length : Int32,
 ) -> @arraybuffer.ArrayBuffer {
   let promise : @core.Promise[@arraybuffer.ArrayBuffer] = self
     .as_any()

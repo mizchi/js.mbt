@@ -3,15 +3,15 @@ package "mizchi/js_web/event"
 
 import {
   "mizchi/js_core",
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 // Values
-pub fn event_source_closed() -> Int
+pub fn event_source_closed() -> Int32
 
-pub fn event_source_connecting() -> Int
+pub fn event_source_connecting() -> Int32
 
-pub fn event_source_open() -> Int
+pub fn event_source_open() -> Int32
 
 pub fn get_event_data(@js_core.Any) -> String
 
@@ -40,7 +40,7 @@ pub fn Event::type_(Self) -> String
 
 pub(all) struct EventSource {
   url : String
-  readyState : Int
+  readyState : Int32
   withCredentials : Bool
 }
 pub fn EventSource::EventSource(String, withCredentials? : Bool) -> Self

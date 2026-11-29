@@ -50,7 +50,7 @@ fn main {
   log(con, "=== JS -> MoonBit ===")
   try {
     let result = @core.try_sync(js_succeeding_op)
-    let value : Int = result["result"].cast()
+    let value : Int32 = result["result"].cast()
     log(con, "Success: " + value.to_string())
   } catch {
     @core.JsError(msg) => log(con, "Error: " + msg)

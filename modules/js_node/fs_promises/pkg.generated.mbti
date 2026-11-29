@@ -5,17 +5,17 @@ import {
   "mizchi/js_builtin/iterator",
   "mizchi/js_core",
   "mizchi/js_node/buffer",
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 // Values
-pub async fn access(String, mode? : Int) -> Unit
+pub async fn access(String, mode? : Int32) -> Unit
 
 pub async fn appendFile(String, String, encoding? : String) -> Unit
 
-pub async fn chmod(String, Int) -> Unit
+pub async fn chmod(String, Int32) -> Unit
 
-pub async fn chown(String, Int, Int) -> Unit
+pub async fn chown(String, Int32, Int32) -> Unit
 
 pub async fn copyFile(String, String) -> Unit
 
@@ -52,12 +52,12 @@ pub async fn stat(String) -> Stat
 
 pub async fn symlink(String, String, type_? : String) -> Unit
 
-pub async fn truncate(String, len? : Int) -> Unit
+pub async fn truncate(String, len? : Int32) -> Unit
 
 pub async fn unlink(String) -> Unit
 
 #alias(write_file)
-pub async fn writeFile(String, String, encoding? : String, mode? : Int, flag? : String, flush? : Bool, signal? : @js_async.AbortSignal) -> Unit
+pub async fn writeFile(String, String, encoding? : String, mode? : Int32, flag? : String, flush? : Bool, signal? : @js_async.AbortSignal) -> Unit
 
 // Errors
 
@@ -81,7 +81,7 @@ pub fn Stat::as_any(Self) -> @js_core.Any
 pub fn Stat::isDirectory(Self) -> Bool
 pub fn Stat::isFile(Self) -> Bool
 pub fn Stat::mtime_ms(Self) -> Float
-pub fn Stat::size(Self) -> Int
+pub fn Stat::size(Self) -> Int32
 
 // Type aliases
 

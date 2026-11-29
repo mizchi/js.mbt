@@ -69,7 +69,7 @@ pub fn MLGraphBuilder::op_with_options(
 pub fn MLGraphBuilder::input(
   self : MLGraphBuilder,
   name : String,
-  shape : Array[Int],
+  shape : Array[Int32],
 ) -> MLOperand {
   self.input_of(name, "float32", shape)
 }
@@ -80,7 +80,7 @@ pub fn MLGraphBuilder::input_of(
   self : MLGraphBuilder,
   name : String,
   data_type : String,
-  shape : Array[Int],
+  shape : Array[Int32],
 ) -> MLOperand {
   self
   .as_any()
@@ -93,7 +93,7 @@ pub fn MLGraphBuilder::input_of(
 /// https://www.w3.org/TR/webnn/#dom-mlgraphbuilder-constant
 pub fn MLGraphBuilder::constant_float32(
   self : MLGraphBuilder,
-  shape : Array[Int],
+  shape : Array[Int32],
   values : Array[Float],
 ) -> MLOperand {
   self
@@ -106,8 +106,8 @@ pub fn MLGraphBuilder::constant_float32(
 /// An int32 constant.
 pub fn MLGraphBuilder::constant_int32(
   self : MLGraphBuilder,
-  shape : Array[Int],
-  values : Array[Int],
+  shape : Array[Int32],
+  values : Array[Int32],
 ) -> MLOperand {
   self
   .as_any()
@@ -120,7 +120,7 @@ pub fn MLGraphBuilder::constant_int32(
 pub fn MLGraphBuilder::constant_raw(
   self : MLGraphBuilder,
   data_type : String,
-  shape : Array[Int],
+  shape : Array[Int32],
   buffer : @core.Any,
 ) -> MLOperand {
   self.as_any()._call("constant", [descriptor(data_type, shape), buffer]).cast()
@@ -247,7 +247,7 @@ pub fn MLGraphBuilder::clamp(
 pub fn MLGraphBuilder::softmax(
   self : MLGraphBuilder,
   input : MLOperand,
-  axis : Int,
+  axis : Int32,
 ) -> MLOperand {
   self.as_any()._call("softmax", [input.as_any(), @core.any(axis)]).cast()
 }
@@ -258,14 +258,14 @@ pub fn MLGraphBuilder::softmax(
 pub fn MLGraphBuilder::reshape(
   self : MLGraphBuilder,
   input : MLOperand,
-  shape : Array[Int],
+  shape : Array[Int32],
 ) -> MLOperand {
   self.as_any()._call("reshape", [input.as_any(), @core.any(shape)]).cast()
 }
 
 ///|
 extern "js" fn ffi_transpose_options(
-  permutation : FixedArray[Int],
+  permutation : FixedArray[Int32],
 ) -> @core.Any =
   #| (permutation) => ({ permutation })
 
@@ -273,7 +273,7 @@ extern "js" fn ffi_transpose_options(
 pub fn MLGraphBuilder::transpose(
   self : MLGraphBuilder,
   input : MLOperand,
-  permutation : Array[Int],
+  permutation : Array[Int32],
 ) -> MLOperand {
   self
   .as_any()
@@ -288,7 +288,7 @@ pub fn MLGraphBuilder::transpose(
 pub fn MLGraphBuilder::concat(
   self : MLGraphBuilder,
   inputs : Array[MLOperand],
-  axis : Int,
+  axis : Int32,
 ) -> MLOperand {
   let operands = inputs.map(fn(input) { input.as_any() })
   self.as_any()._call("concat", [@core.any(operands), @core.any(axis)]).cast()
@@ -298,8 +298,8 @@ pub fn MLGraphBuilder::concat(
 pub fn MLGraphBuilder::slice(
   self : MLGraphBuilder,
   input : MLOperand,
-  starts : Array[Int],
-  sizes : Array[Int],
+  starts : Array[Int32],
+  sizes : Array[Int32],
 ) -> MLOperand {
   self
   .as_any()
@@ -308,7 +308,7 @@ pub fn MLGraphBuilder::slice(
 }
 
 ///|
-extern "js" fn ffi_gather_options(axis : Int) -> @core.Any =
+extern "js" fn ffi_gather_options(axis : Int32) -> @core.Any =
   #| (axis) => ({ axis })
 
 ///|
@@ -316,7 +316,7 @@ pub fn MLGraphBuilder::gather(
   self : MLGraphBuilder,
   input : MLOperand,
   indices : MLOperand,
-  axis : Int,
+  axis : Int32,
 ) -> MLOperand {
   self
   .as_any()
@@ -328,7 +328,7 @@ pub fn MLGraphBuilder::gather(
 
 ///|
 extern "js" fn ffi_reduce_options(
-  axes : FixedArray[Int],
+  axes : FixedArray[Int32],
   keep_dimensions : Bool,
 ) -> @core.Any =
   #| (axes, keepDimensions) => ({ axes, keepDimensions })
@@ -337,7 +337,7 @@ extern "js" fn ffi_reduce_options(
 pub fn MLGraphBuilder::reduce_mean(
   self : MLGraphBuilder,
   input : MLOperand,
-  axes : Array[Int],
+  axes : Array[Int32],
   keep_dimensions : Bool,
 ) -> MLOperand {
   self
@@ -355,7 +355,7 @@ pub fn MLGraphBuilder::reduce_mean(
 extern "js" fn ffi_layer_normalization_options(
   scale : @core.Any,
   bias : @core.Any,
-  axes : FixedArray[Int],
+  axes : FixedArray[Int32],
   epsilon : Float,
 ) -> @core.Any =
   #| (scale, bias, axes, epsilon) => ({ scale, bias, axes, epsilon })
@@ -366,7 +366,7 @@ pub fn MLGraphBuilder::layer_normalization(
   input : MLOperand,
   scale : MLOperand,
   bias : MLOperand,
-  axes : Array[Int],
+  axes : Array[Int32],
   epsilon : Float,
 ) -> MLOperand {
   self
@@ -387,10 +387,10 @@ pub fn MLGraphBuilder::layer_normalization(
 
 ///|
 extern "js" fn ffi_conv2d_options(
-  padding : FixedArray[Int],
-  strides : FixedArray[Int],
-  dilations : FixedArray[Int],
-  groups : Int,
+  padding : FixedArray[Int32],
+  strides : FixedArray[Int32],
+  dilations : FixedArray[Int32],
+  groups : Int32,
   input_layout : String,
   filter_layout : String,
 ) -> @core.Any =
@@ -411,10 +411,10 @@ pub fn MLGraphBuilder::conv2d(
   self : MLGraphBuilder,
   input : MLOperand,
   filter : MLOperand,
-  padding : Array[Int],
-  strides : Array[Int],
-  dilations : Array[Int],
-  groups : Int,
+  padding : Array[Int32],
+  strides : Array[Int32],
+  dilations : Array[Int32],
+  groups : Int32,
   input_layout : String,
   filter_layout : String,
 ) -> MLOperand {
@@ -437,10 +437,10 @@ pub fn MLGraphBuilder::conv2d(
 
 ///|
 extern "js" fn ffi_pool2d_options(
-  window_dimensions : FixedArray[Int],
-  padding : FixedArray[Int],
-  strides : FixedArray[Int],
-  dilations : FixedArray[Int],
+  window_dimensions : FixedArray[Int32],
+  padding : FixedArray[Int32],
+  strides : FixedArray[Int32],
+  dilations : FixedArray[Int32],
   layout : String,
 ) -> @core.Any =
   #| (windowDimensions, padding, strides, dilations, layout) => ({
@@ -456,10 +456,10 @@ fn pool2d(
   builder : MLGraphBuilder,
   operation : String,
   input : MLOperand,
-  window_dimensions : Array[Int],
-  padding : Array[Int],
-  strides : Array[Int],
-  dilations : Array[Int],
+  window_dimensions : Array[Int32],
+  padding : Array[Int32],
+  strides : Array[Int32],
+  dilations : Array[Int32],
   layout : String,
 ) -> MLOperand {
   builder
@@ -482,10 +482,10 @@ fn pool2d(
 pub fn MLGraphBuilder::max_pool2d(
   self : MLGraphBuilder,
   input : MLOperand,
-  window_dimensions : Array[Int],
-  padding : Array[Int],
-  strides : Array[Int],
-  dilations : Array[Int],
+  window_dimensions : Array[Int32],
+  padding : Array[Int32],
+  strides : Array[Int32],
+  dilations : Array[Int32],
   layout : String,
 ) -> MLOperand {
   pool2d(
@@ -498,10 +498,10 @@ pub fn MLGraphBuilder::max_pool2d(
 pub fn MLGraphBuilder::average_pool2d(
   self : MLGraphBuilder,
   input : MLOperand,
-  window_dimensions : Array[Int],
-  padding : Array[Int],
-  strides : Array[Int],
-  dilations : Array[Int],
+  window_dimensions : Array[Int32],
+  padding : Array[Int32],
+  strides : Array[Int32],
+  dilations : Array[Int32],
   layout : String,
 ) -> MLOperand {
   pool2d(

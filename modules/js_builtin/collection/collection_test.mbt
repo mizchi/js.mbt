@@ -2,7 +2,7 @@
 
 ///|
 test "JsMap creation and basic operations" {
-  let map : @collection.JsMap[String, Int] = @collection.JsMap()
+  let map : @collection.JsMap[String, Int32] = @collection.JsMap()
 
   // Add items
   map.set("one", 1) |> ignore
@@ -25,7 +25,7 @@ test "JsMap creation and basic operations" {
 
 ///|
 test "JsMap::from_entries" {
-  let map = JsMap::from_entries([("a", 1), ("b", 2), ("c", 3)])
+  let map = @collection.JsMap::from_entries([("a", 1), ("b", 2), ("c", 3)])
   assert_eq(map.size(), 3)
   assert_eq(map._get("a"), Some(1))
   assert_eq(map._get("b"), Some(2))
@@ -34,7 +34,7 @@ test "JsMap::from_entries" {
 
 ///|
 test "JsMap delete and clear" {
-  let map : JsMap[String, Int] = JsMap()
+  let map : @collection.JsMap[String, Int32] = JsMap()
   map.set("a", 1) |> ignore
   map.set("b", 2) |> ignore
   map.set("c", 3) |> ignore
@@ -53,7 +53,7 @@ test "JsMap delete and clear" {
 
 ///|
 test "JsMap iteration" {
-  let map = JsMap::from_entries([("x", 10), ("y", 20), ("z", 30)])
+  let map = @collection.JsMap::from_entries([("x", 10), ("y", 20), ("z", 30)])
 
   // Test keys
   let keys = map.keys().toArray()
@@ -76,7 +76,7 @@ test "JsMap iteration" {
 
 ///|
 test "JsMap forEach" {
-  let map = JsMap::from_entries([("a", 1), ("b", 2)])
+  let map = @collection.JsMap::from_entries([("a", 1), ("b", 2)])
   let mut sum = 0
   map.forEach(fn(value, _key) { sum = sum + value })
   assert_eq(sum, 3)
@@ -86,7 +86,7 @@ test "JsMap forEach" {
 
 ///|
 test "JsSet creation and basic operations" {
-  let set : JsSet[Int] = JsSet()
+  let set : @collection.JsSet[Int32] = JsSet()
 
   // Add items
   set.add(1) |> ignore
@@ -106,7 +106,7 @@ test "JsSet creation and basic operations" {
 
 ///|
 test "JsSet::from_array" {
-  let set = JsSet::from_array([1, 2, 3, 2, 1])
+  let set = @collection.JsSet::from_array([1, 2, 3, 2, 1])
 
   // Duplicates should be removed
   assert_eq(set.size(), 3)
@@ -117,7 +117,7 @@ test "JsSet::from_array" {
 
 ///|
 test "JsSet delete and clear" {
-  let set = JsSet::from_array([10, 20, 30])
+  let set = @collection.JsSet::from_array([10, 20, 30])
 
   // Delete one item
   assert_true(set.delete(20))
@@ -150,7 +150,7 @@ test "JsSet iteration" {
 
 ///|
 test "JsSet forEach" {
-  let set = JsSet::from_array([1, 2, 3])
+  let set = @collection.JsSet::from_array([1, 2, 3])
   let mut sum = 0
   set.forEach(fn(value) { sum = sum + value })
   assert_eq(sum, 6)

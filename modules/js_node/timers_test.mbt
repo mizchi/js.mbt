@@ -3,13 +3,13 @@
 
 ///|
 test "setImmediate returns Immediate object" {
-  let immediate = setImmediate(fn() { () })
+  let immediate = @js_node.setImmediate(fn() { () })
   // Just verify it returns without error
   immediate.as_any() |> ignore
 }
 
 ///|
 test "clearImmediate works without error" {
-  let immediate = setImmediate(fn() { () })
-  clearImmediate(immediate)
+  let immediate = @js_node.setImmediate(fn() { () })
+  @js_node.clearImmediate(immediate)
 }

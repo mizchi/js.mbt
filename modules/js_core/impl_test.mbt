@@ -19,10 +19,11 @@ test "identity converts between Any and MoonBit types" {
 }
 
 ///|
+#derive(Eq)
 struct ImplTestPoint {
-  x : Int
-  y : Int
-} derive(Eq)
+  x : Int32
+  y : Int32
+}
 
 ///|
 test "identity converts struct to Any object" {
@@ -248,12 +249,12 @@ test "JsImpl for Array[&JsImpl]" {
 ///|
 test "JsImpl for Option[T]" {
   // Some value
-  let some_val : Int? = Some(42)
+  let some_val : Int32? = Some(42)
   let some_js = @core.nullable(some_val)
   assert_eq(@core.identity(some_js), 42)
 
   // None value - represented as undefined in MoonBit
-  let none_val : Int? = None
+  let none_val : Int32? = None
   let none_js = @core.nullable(none_val)
   assert_true(@core.is_undefined(none_js))
 }

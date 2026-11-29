@@ -3,7 +3,6 @@ name = "mizchi/js_core"
 version = "0.13.0"
 
 import {
-  "moonbitlang/async@0.20.5",
 }
 
 readme = "README.md"

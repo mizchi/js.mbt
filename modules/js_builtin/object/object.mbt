@@ -337,9 +337,9 @@ pub fn Object::getOwnPropertySymbols(obj : @core.Any) -> Array[@symbol.Symbol] {
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy
 pub fn[T] Object::groupBy(
   items : Array[T],
-  callback : (T, Int) -> String,
+  callback : (T, Int32) -> String,
 ) -> @core.Any {
-  let js_callback : (@core.Any, Int) -> String = fn(item, index) {
+  let js_callback : (@core.Any, Int32) -> String = fn(item, index) {
     callback(item |> @core.identity, index)
   }
   @core.any(object_class())._call("groupBy", [

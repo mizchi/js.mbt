@@ -49,7 +49,7 @@ pub fn Writable::eventNames(self : Self) -> Array[String] {
 
 ///|
 /// Inherited from EventEmitter
-pub fn Writable::listenerCount(self : Self, eventName : String) -> Int {
+pub fn Writable::listenerCount(self : Self, eventName : String) -> Int32 {
   self.as_stream().as_event_emitter().listenerCount(eventName)
 }
 

@@ -2,11 +2,11 @@ import {
   "mizchi/js_core" @core,
   "mizchi/js_node/buffer",
   "mizchi/js_builtin/iterator",
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"
 
 supported_targets = "js"

@@ -253,7 +253,7 @@ async test "IndexedDB: getAll returns all items" {
 
   // Get all
   let results = request_to_promise(store.getAll()).wait()
-  let len : Int = @core.identity(results._get("length"))
+  let len : Int32 = @core.identity(results._get("length"))
   assert_eq(len, 3)
   db.close()
   @indexeddb.deleteDatabase("test-getall-db") |> ignore
@@ -341,7 +341,7 @@ async test "IndexedDB: IDBKeyRange operations" {
     upperOpen=false,
   )
   let results = request_to_promise(store.getAll(query=range.as_any())).wait()
-  let len : Int = @core.identity(results._get("length"))
+  let len : Int32 = @core.identity(results._get("length"))
   assert_eq(len, 5) // 3, 4, 5, 6, 7
   db.close()
   @indexeddb.deleteDatabase("test-keyrange-db") |> ignore
@@ -360,10 +360,10 @@ async test "IndexedDB: cmp function compares keys" {
 ///|
 /// Define MoonBit struct types for type-safe IndexedDB operations
 struct User {
-  id : Int
+  id : Int32
   name : String
   email : String
-  age : Int
+  age : Int32
 }
 
 ///|
@@ -373,13 +373,13 @@ struct Product {
   name : String
   category : String
   price : Double
-  stock : Int
+  stock : Int32
 }
 
 ///|
 /// Order struct
 struct Order {
-  order_id : Int
+  order_id : Int32
   customer : String
   total : Double
   status : String
@@ -491,7 +491,7 @@ async test "IndexedDB: manage products with Product struct type safety" {
   let electronics_array = request_to_promise(electronics_request).wait()
 
   // Array operations with Js
-  let length : Int = @core.identity(electronics_array._get("length"))
+  let length : Int32 = @core.identity(electronics_array._get("length"))
   assert_eq(length, 2)
 
   // Access first product with direct cast

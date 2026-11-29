@@ -17,8 +17,8 @@ pub fn RegExp::to_any(self : RegExp) -> @core.Any = "%identity"
 pub struct RegExpResult {
   full : String
   input : String
-  index : Int
-  lastIndex : Int
+  index : Int32
+  lastIndex : Int32
   groups : Map[String, String]?
 }
 
@@ -33,7 +33,7 @@ pub fn RegExpResult::to_any(self : RegExpResult) -> @core.Any = "%identity"
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll
 pub struct RegExpMatchArray {
   matches : Array[String]
-  index : Int?
+  index : Int32?
   input : String?
   groups : Map[String, String]?
 }
@@ -103,14 +103,14 @@ extern "js" fn RegExp::ffi_regexp_has_indices(self : RegExp) -> Bool =
 
 ///|
 /// JavaScript API: RegExp.prototype.lastIndex (getter)
-extern "js" fn RegExp::ffi_regexp_get_last_index(self : RegExp) -> Int =
+extern "js" fn RegExp::ffi_regexp_get_last_index(self : RegExp) -> Int32 =
   #|(re) => re.lastIndex
 
 ///|
 /// JavaScript API: RegExp.prototype.lastIndex (setter)
 extern "js" fn RegExp::ffi_regexp_set_last_index(
   self : RegExp,
-  index : Int,
+  index : Int32,
 ) -> Unit =
   #|(re, index) => { re.lastIndex = index; }
 
@@ -167,7 +167,7 @@ extern "js" fn ffi_string_replace_all_fn(
 
 ///|
 /// JavaScript API: String.prototype.search()
-extern "js" fn ffi_string_search(string : String, re : RegExp) -> Int =
+extern "js" fn ffi_string_search(string : String, re : RegExp) -> Int32 =
   #|(string, re) => string.search(re)
 
 ///|
@@ -265,7 +265,7 @@ pub fn RegExp::hasIndices(self : RegExp) -> Bool {
 ///
 /// JavaScript API: `RegExp.prototype.lastIndex` (getter)
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex
-pub fn RegExp::lastIndex(self : RegExp) -> Int {
+pub fn RegExp::lastIndex(self : RegExp) -> Int32 {
   RegExp::ffi_regexp_get_last_index(self)
 }
 
@@ -274,7 +274,7 @@ pub fn RegExp::lastIndex(self : RegExp) -> Int {
 ///
 /// JavaScript API: `RegExp.prototype.lastIndex` (setter)
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex
-pub fn RegExp::set_last_index(self : RegExp, index : Int) -> Unit {
+pub fn RegExp::set_last_index(self : RegExp, index : Int32) -> Unit {
   RegExp::ffi_regexp_set_last_index(self, index)
 }
 
@@ -307,8 +307,8 @@ pub fn RegExp::exec(self : RegExp, s : String) -> RegExpResult? {
     return None
   }
   let full : String = v["0"].cast()
-  let index : Int = v["index"].cast()
-  let last_index : Int = v["lastIndex"].cast()
+  let index : Int32 = v["index"].cast()
+  let last_index : Int32 = v["lastIndex"].cast()
   let input : String = v["input"].cast()
   let groups : Map[String, String]? = if @core.is_undefined(v["groups"]) {
     None
@@ -346,12 +346,12 @@ pub fn RegExp::match_(self : RegExp, string : String) -> RegExpMatchArray? {
   if @core.is_null(v) {
     return None
   }
-  let len : Int = v["length"].cast()
+  let len : Int32 = v["length"].cast()
   let matches : Array[String] = Array(capacity=len)
   for i = 0; i < len; i = i + 1 {
     matches.push(v[i.to_string()].cast())
   }
-  let index : Int? = if @core.is_undefined(v["index"]) {
+  let index : Int32? = if @core.is_undefined(v["index"]) {
     None
   } else {
     Some(v["index"].cast())
@@ -384,16 +384,16 @@ pub fn RegExp::matchAll(
   string : String,
 ) -> Array[RegExpMatchArray] {
   let v : @core.Any = ffi_string_match_all(string, self) |> @core.any
-  let len : Int = v["length"].cast()
+  let len : Int32 = v["length"].cast()
   let results : Array[RegExpMatchArray] = []
   for i = 0; i < len; i = i + 1 {
     let item = v[i.to_string()]
-    let match_len : Int = item["length"].cast()
+    let match_len : Int32 = item["length"].cast()
     let matches : Array[String] = Array(capacity=match_len)
     for j = 0; j < match_len; j = j + 1 {
       matches.push(item[j.to_string()].cast())
     }
-    let index : Int? = if @core.is_undefined(item["index"]) {
+    let index : Int32? = if @core.is_undefined(item["index"]) {
       None
     } else {
       Some(item["index"].cast())
@@ -452,16 +452,16 @@ pub fn RegExp::replace_all(
 pub fn RegExp::replace_fn(
   self : RegExp,
   string : String,
-  replacer : (String, Array[String], Int, String) -> String,
+  replacer : (String, Array[String], Int32, String) -> String,
 ) -> String {
   let wrapper = fn(
     matched : String,
     groups_val : @core.Any,
-    offset : Int,
+    offset : Int32,
     input : String,
   ) -> String {
     let gv : @core.Any = groups_val |> @core.any
-    let groups_len : Int = gv["length"].cast()
+    let groups_len : Int32 = gv["length"].cast()
     let groups : Array[String] = Array(capacity=groups_len)
     for i = 0; i < groups_len; i = i + 1 {
       let item = gv[i.to_string()]
@@ -484,16 +484,16 @@ pub fn RegExp::replace_fn(
 pub fn RegExp::replace_all_fn(
   self : RegExp,
   string : String,
-  replacer : (String, Array[String], Int, String) -> String,
+  replacer : (String, Array[String], Int32, String) -> String,
 ) -> String {
   let wrapper = fn(
     matched : String,
     groups_val : @core.Any,
-    offset : Int,
+    offset : Int32,
     input : String,
   ) -> String {
     let gv : @core.Any = groups_val |> @core.any
-    let groups_len : Int = gv["length"].cast()
+    let groups_len : Int32 = gv["length"].cast()
     let groups : Array[String] = Array(capacity=groups_len)
     for i = 0; i < groups_len; i = i + 1 {
       let item = gv[i.to_string()]
@@ -513,7 +513,7 @@ pub fn RegExp::replace_all_fn(
 ///
 /// JavaScript API: `String.prototype.search()`
 /// See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search
-pub fn RegExp::search(self : RegExp, string : String) -> Int {
+pub fn RegExp::search(self : RegExp, string : String) -> Int32 {
   ffi_string_search(string, self)
 }
 
@@ -525,7 +525,7 @@ pub fn RegExp::search(self : RegExp, string : String) -> Int {
 pub fn RegExp::split(
   self : RegExp,
   string : String,
-  limit? : Int,
+  limit? : Int32,
 ) -> Array[String] {
   let limit_val = match limit {
     None => @core.null()

@@ -12,7 +12,7 @@ pub extern "js" fn Any::_get(self : Any, key : String) -> Any =
 
 ///|
 /// Get by index: obj[index]
-pub extern "js" fn Any::_get_by_index(self : Any, key : Int) -> Any =
+pub extern "js" fn Any::_get_by_index(self : Any, key : Int32) -> Any =
   #| (obj, key) => obj[key]
 
 ///|
@@ -157,7 +157,7 @@ pub extern "js" fn json_stringify(value : Any) -> String =
   #| (value) => JSON.stringify(value)
 
 ///|
-pub extern "js" fn json_stringify_pretty(value : Any, space : Int) -> String =
+pub extern "js" fn json_stringify_pretty(value : Any, space : Int32) -> String =
   #| (value, space) => JSON.stringify(value, null, space)
 
 ///|

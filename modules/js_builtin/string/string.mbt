@@ -12,7 +12,7 @@ fn string_instance() -> JsString {
 
 ///|
 /// JS: String.fromCharCode(...values)
-pub fn JsString::fromCharCode(values : Array[Int]) -> String {
+pub fn JsString::fromCharCode(values : Array[Int32]) -> String {
   let string_class = string_instance()
   let from_char_code = string_class.to_any()["fromCharCode"]
   from_char_code._call("apply", [
@@ -24,7 +24,7 @@ pub fn JsString::fromCharCode(values : Array[Int]) -> String {
 
 ///|
 /// JS: String.fromCodePoint(...values)
-pub fn JsString::fromCodePoint(values : Array[Int]) -> String {
+pub fn JsString::fromCodePoint(values : Array[Int32]) -> String {
   let string_class = string_instance()
   let from_code_point = string_class.to_any()["fromCodePoint"]
   from_code_point._call("apply", [

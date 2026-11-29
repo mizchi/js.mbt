@@ -12,9 +12,9 @@ pub fn Node::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -28,9 +28,9 @@ pub fn Node::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -45,7 +45,7 @@ pub fn Node::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self.as_event_target().removeEventListener(event_type, handler, capture~)
 }
@@ -56,7 +56,7 @@ pub fn Node::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self.as_event_target().off(event_type, handler, capture~)
 }

@@ -16,13 +16,13 @@ extern "js" fn ffi_new_agent(options : @core.Any) -> Agent =
 ///|
 /// Create a new HTTPS Agent
 pub fn Agent::Agent(
-  max_cached_sessions? : Int,
+  max_cached_sessions? : Int32,
   servername? : String,
   keep_alive? : Bool,
-  keep_alive_msecs? : Int,
-  max_sockets? : Int,
-  max_free_sockets? : Int,
-  timeout? : Int,
+  keep_alive_msecs? : Int32,
+  max_sockets? : Int32,
+  max_free_sockets? : Int32,
+  timeout? : Int32,
 ) -> Agent {
   let entries : Array[(String, @core.Any)] = []
   if max_cached_sessions is Some(v) {
@@ -101,7 +101,11 @@ pub fn create_server(
 
 ///|
 /// Start listening on the specified port
-pub fn Server::listen(self : Server, port : Int, callback : () -> Unit) -> Unit {
+pub fn Server::listen(
+  self : Server,
+  port : Int32,
+  callback : () -> Unit,
+) -> Unit {
   let cb : @core.Any = @core.identity(callback)
   self.as_any()._call("listen", [@core.any(port), cb]) |> ignore
 }
@@ -143,7 +147,7 @@ pub fn request(
   callback : (@core.Any) -> Unit,
   method_? : String,
   host? : String,
-  port? : Int,
+  port? : Int32,
   path? : String,
   headers? : @core.Any,
   agent? : Agent,

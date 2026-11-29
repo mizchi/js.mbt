@@ -90,7 +90,7 @@ pub fn NavigationDestination::as_any(Self) -> @js_core.Any
 #alias(get_state)
 pub fn NavigationDestination::getState(Self) -> @js_core.Any
 pub fn NavigationDestination::id(Self) -> String
-pub fn NavigationDestination::index(Self) -> Int
+pub fn NavigationDestination::index(Self) -> Int32
 pub fn NavigationDestination::key(Self) -> String
 #alias(same_document)
 pub fn NavigationDestination::sameDocument(Self) -> Bool
@@ -102,7 +102,7 @@ pub fn NavigationHistoryEntry::as_any(Self) -> @js_core.Any
 #alias(get_state)
 pub fn NavigationHistoryEntry::getState(Self) -> @js_core.Any
 pub fn NavigationHistoryEntry::id(Self) -> String
-pub fn NavigationHistoryEntry::index(Self) -> Int
+pub fn NavigationHistoryEntry::index(Self) -> Int32
 pub fn NavigationHistoryEntry::key(Self) -> String
 #alias(on_dispose)
 pub fn NavigationHistoryEntry::onDispose(Self, (@js_core.Any) -> Unit) -> Unit

@@ -90,12 +90,12 @@ extern "js" fn ffi_create_server(
 pub fn create_server(
   request_handler : (@core.Any, @core.Any) -> Unit,
   allow_http1? : Bool,
-  max_deflate_dynamic_table_size? : Int,
-  max_session_memory? : Int,
-  max_header_list_size? : Int,
-  max_outstanding_pings? : Int,
-  max_send_header_block_length? : Int,
-  padding_strategy? : Int,
+  max_deflate_dynamic_table_size? : Int32,
+  max_session_memory? : Int32,
+  max_header_list_size? : Int32,
+  max_outstanding_pings? : Int32,
+  max_send_header_block_length? : Int32,
+  padding_strategy? : Int32,
 ) -> Http2Server {
   let entries : Array[(String, @core.Any)] = []
   if allow_http1 is Some(v) {
@@ -164,7 +164,7 @@ pub fn create_secure_server(
 /// Start listening on the specified port
 pub fn Http2Server::listen(
   self : Http2Server,
-  port : Int,
+  port : Int32,
   callback : () -> Unit,
 ) -> Unit {
   let cb : @core.Any = @core.identity(callback)
@@ -175,7 +175,7 @@ pub fn Http2Server::listen(
 /// Start listening on the specified port (secure server)
 pub fn Http2SecureServer::listen(
   self : Http2SecureServer,
-  port : Int,
+  port : Int32,
   callback : () -> Unit,
 ) -> Unit {
   let cb : @core.Any = @core.identity(callback)

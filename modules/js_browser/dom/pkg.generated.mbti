@@ -9,7 +9,7 @@ import {
   "mizchi/js_web/file",
   "mizchi/js_web/http",
   "mizchi/js_web/message",
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 // Values
@@ -81,12 +81,12 @@ pub fn CSSRule::as_any(Self) -> @js_core.Any
 pub fn CSSRule::css_text(Self) -> String
 pub fn CSSRule::parent_rule(Self) -> Self?
 pub fn CSSRule::parent_stylesheet(Self) -> CSSStyleSheet?
-pub fn CSSRule::rule_type(Self) -> Int
+pub fn CSSRule::rule_type(Self) -> Int32
 pub fn CSSRule::set_css_text(Self, String) -> Unit
 
 pub(all) struct CSSStyleDeclaration {
   mut cssText : String
-  length : Int
+  length : Int32
   parentRule : CSSRule?
 }
 pub fn CSSStyleDeclaration::as_any(Self) -> @js_core.Any
@@ -100,11 +100,11 @@ pub fn CSSStyleDeclaration::set_property_priority(Self, String, String, String) 
 pub type CSSStyleSheet
 pub fn CSSStyleSheet::as_any(Self) -> @js_core.Any
 pub fn CSSStyleSheet::cssRules(Self) -> @js_core.Any
-pub fn CSSStyleSheet::deleteRule(Self, Int) -> Unit
+pub fn CSSStyleSheet::deleteRule(Self, Int32) -> Unit
 pub fn CSSStyleSheet::disabled(Self) -> Bool
 pub fn CSSStyleSheet::href(Self) -> String?
-pub fn CSSStyleSheet::insertRule(Self, String) -> Int
-pub fn CSSStyleSheet::insertRuleAt(Self, String, Int) -> Int
+pub fn CSSStyleSheet::insertRule(Self, String) -> Int32
+pub fn CSSStyleSheet::insertRuleAt(Self, String, Int32) -> Int32
 pub fn CSSStyleSheet::media(Self) -> @js_core.Any
 pub fn CSSStyleSheet::ownerNode(Self) -> @js_core.Any?
 pub fn CSSStyleSheet::set_disabled(Self, Bool) -> Unit
@@ -210,7 +210,7 @@ pub fn Document::cast_from_node(Node) -> Self
 pub fn Document::characterSet(Self) -> String
 pub fn Document::childNodes(Self) -> Array[Node]
 pub fn Document::cloneNode(Self, Bool) -> Node
-pub fn Document::compareDocumentPosition(Self, Node) -> Int
+pub fn Document::compareDocumentPosition(Self, Node) -> Int32
 pub fn Document::contains(Self, Node?) -> Bool
 #alias(content_type)
 pub fn Document::contentType(Self) -> String
@@ -258,7 +258,7 @@ pub fn Document::lastChild(Self) -> Node?
 pub fn Document::moveBefore(Self, Node, Node?) -> Unit
 pub fn Document::nextSibling(Self) -> Node?
 pub fn Document::nodeName(Self) -> String
-pub fn Document::nodeType(Self) -> Int
+pub fn Document::nodeType(Self) -> Int32
 pub fn Document::nodeValue(Self) -> String?
 pub fn Document::normalize(Self) -> Unit
 pub fn Document::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -322,15 +322,15 @@ pub fn Element::as_node(Self) -> Node
 pub fn Element::before(Self, FixedArray[Node]) -> Unit
 pub fn Element::cast_from_event_target(@event.EventTarget) -> Self
 pub fn Element::cast_from_node(Node) -> Self
-pub fn Element::childElementCount(Self) -> Int
+pub fn Element::childElementCount(Self) -> Int32
 pub fn Element::childNodes(Self) -> Array[Node]
 pub fn Element::children(Self) -> Array[Self]
 pub fn Element::className(Self) -> String
-pub fn Element::clientHeight(Self) -> Int
-pub fn Element::clientWidth(Self) -> Int
+pub fn Element::clientHeight(Self) -> Int32
+pub fn Element::clientWidth(Self) -> Int32
 pub fn Element::cloneNode(Self, Bool) -> Node
 pub fn Element::closest(Self, String) -> Self?
-pub fn Element::compareDocumentPosition(Self, Node) -> Int
+pub fn Element::compareDocumentPosition(Self, Node) -> Int32
 pub fn Element::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn Element::dispatchEvent(Self, @event.Event) -> Bool
@@ -360,7 +360,7 @@ pub fn Element::moveBefore(Self, Node, Node?) -> Unit
 pub fn Element::nextElementSibling(Self) -> Self?
 pub fn Element::nextSibling(Self) -> Node?
 pub fn Element::nodeName(Self) -> String
-pub fn Element::nodeType(Self) -> Int
+pub fn Element::nodeType(Self) -> Int32
 pub fn Element::nodeValue(Self) -> String?
 pub fn Element::normalize(Self) -> Unit
 pub fn Element::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -382,19 +382,19 @@ pub fn Element::removeEventListener(Self, String, (@js_core.Any) -> Unit, captur
 pub fn Element::replaceChild(Self, Node, Node) -> Node
 pub fn Element::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn Element::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn Element::scrollHeight(Self) -> Int
+pub fn Element::scrollHeight(Self) -> Int32
 pub fn Element::scrollIntoView(Self) -> Unit
-pub fn Element::scrollLeft(Self) -> Int
-pub fn Element::scrollTop(Self) -> Int
-pub fn Element::scrollWidth(Self) -> Int
+pub fn Element::scrollLeft(Self) -> Int32
+pub fn Element::scrollTop(Self) -> Int32
+pub fn Element::scrollWidth(Self) -> Int32
 pub fn Element::setAttribute(Self, String, String) -> Unit
 pub fn Element::setClassName(Self, String) -> Unit
 pub fn Element::setId(Self, String) -> Unit
 pub fn Element::setInnerHTML(Self, String) -> Unit
 pub fn Element::setNodeValue(Self, String?) -> Unit
 pub fn Element::setOuterHTML(Self, String) -> Unit
-pub fn Element::setScrollLeft(Self, Int) -> Unit
-pub fn Element::setScrollTop(Self, Int) -> Unit
+pub fn Element::setScrollLeft(Self, Int32) -> Unit
+pub fn Element::setScrollTop(Self, Int32) -> Unit
 pub fn Element::setTextContent(Self, String) -> Unit
 pub fn Element::tagName(Self) -> String
 pub fn Element::textContent(Self) -> String
@@ -461,16 +461,16 @@ pub fn HTMLAnchorElement::cast_from_element(Element) -> Self
 pub fn HTMLAnchorElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLAnchorElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLAnchorElement::cast_from_node(Node) -> Self
-pub fn HTMLAnchorElement::childElementCount(Self) -> Int
+pub fn HTMLAnchorElement::childElementCount(Self) -> Int32
 pub fn HTMLAnchorElement::childNodes(Self) -> Array[Node]
 pub fn HTMLAnchorElement::children(Self) -> Array[Element]
 pub fn HTMLAnchorElement::className(Self) -> String
 pub fn HTMLAnchorElement::click(Self) -> Unit
-pub fn HTMLAnchorElement::clientHeight(Self) -> Int
-pub fn HTMLAnchorElement::clientWidth(Self) -> Int
+pub fn HTMLAnchorElement::clientHeight(Self) -> Int32
+pub fn HTMLAnchorElement::clientWidth(Self) -> Int32
 pub fn HTMLAnchorElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLAnchorElement::closest(Self, String) -> Element?
-pub fn HTMLAnchorElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLAnchorElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLAnchorElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLAnchorElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -502,7 +502,7 @@ pub fn HTMLAnchorElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLAnchorElement::nextElementSibling(Self) -> Element?
 pub fn HTMLAnchorElement::nextSibling(Self) -> Node?
 pub fn HTMLAnchorElement::nodeName(Self) -> String
-pub fn HTMLAnchorElement::nodeType(Self) -> Int
+pub fn HTMLAnchorElement::nodeType(Self) -> Int32
 pub fn HTMLAnchorElement::nodeValue(Self) -> String?
 pub fn HTMLAnchorElement::normalize(Self) -> Unit
 pub fn HTMLAnchorElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -524,11 +524,11 @@ pub fn HTMLAnchorElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn HTMLAnchorElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLAnchorElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLAnchorElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLAnchorElement::scrollHeight(Self) -> Int
+pub fn HTMLAnchorElement::scrollHeight(Self) -> Int32
 pub fn HTMLAnchorElement::scrollIntoView(Self) -> Unit
-pub fn HTMLAnchorElement::scrollLeft(Self) -> Int
-pub fn HTMLAnchorElement::scrollTop(Self) -> Int
-pub fn HTMLAnchorElement::scrollWidth(Self) -> Int
+pub fn HTMLAnchorElement::scrollLeft(Self) -> Int32
+pub fn HTMLAnchorElement::scrollTop(Self) -> Int32
+pub fn HTMLAnchorElement::scrollWidth(Self) -> Int32
 pub fn HTMLAnchorElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLAnchorElement::setClassName(Self, String) -> Unit
 pub fn HTMLAnchorElement::setId(Self, String) -> Unit
@@ -536,8 +536,8 @@ pub fn HTMLAnchorElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLAnchorElement::setInnerText(Self, String) -> Unit
 pub fn HTMLAnchorElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLAnchorElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLAnchorElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLAnchorElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLAnchorElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLAnchorElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLAnchorElement::setTextContent(Self, String) -> Unit
 pub fn HTMLAnchorElement::tagName(Self) -> String
 pub fn HTMLAnchorElement::textContent(Self) -> String
@@ -560,16 +560,16 @@ pub fn HTMLBodyElement::cast_from_element(Element) -> Self
 pub fn HTMLBodyElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLBodyElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLBodyElement::cast_from_node(Node) -> Self
-pub fn HTMLBodyElement::childElementCount(Self) -> Int
+pub fn HTMLBodyElement::childElementCount(Self) -> Int32
 pub fn HTMLBodyElement::childNodes(Self) -> Array[Node]
 pub fn HTMLBodyElement::children(Self) -> Array[Element]
 pub fn HTMLBodyElement::className(Self) -> String
 pub fn HTMLBodyElement::click(Self) -> Unit
-pub fn HTMLBodyElement::clientHeight(Self) -> Int
-pub fn HTMLBodyElement::clientWidth(Self) -> Int
+pub fn HTMLBodyElement::clientHeight(Self) -> Int32
+pub fn HTMLBodyElement::clientWidth(Self) -> Int32
 pub fn HTMLBodyElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLBodyElement::closest(Self, String) -> Element?
-pub fn HTMLBodyElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLBodyElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLBodyElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLBodyElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -601,7 +601,7 @@ pub fn HTMLBodyElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLBodyElement::nextElementSibling(Self) -> Element?
 pub fn HTMLBodyElement::nextSibling(Self) -> Node?
 pub fn HTMLBodyElement::nodeName(Self) -> String
-pub fn HTMLBodyElement::nodeType(Self) -> Int
+pub fn HTMLBodyElement::nodeType(Self) -> Int32
 pub fn HTMLBodyElement::nodeValue(Self) -> String?
 pub fn HTMLBodyElement::normalize(Self) -> Unit
 pub fn HTMLBodyElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -623,11 +623,11 @@ pub fn HTMLBodyElement::removeEventListener(Self, String, (@js_core.Any) -> Unit
 pub fn HTMLBodyElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLBodyElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLBodyElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLBodyElement::scrollHeight(Self) -> Int
+pub fn HTMLBodyElement::scrollHeight(Self) -> Int32
 pub fn HTMLBodyElement::scrollIntoView(Self) -> Unit
-pub fn HTMLBodyElement::scrollLeft(Self) -> Int
-pub fn HTMLBodyElement::scrollTop(Self) -> Int
-pub fn HTMLBodyElement::scrollWidth(Self) -> Int
+pub fn HTMLBodyElement::scrollLeft(Self) -> Int32
+pub fn HTMLBodyElement::scrollTop(Self) -> Int32
+pub fn HTMLBodyElement::scrollWidth(Self) -> Int32
 pub fn HTMLBodyElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLBodyElement::setClassName(Self, String) -> Unit
 pub fn HTMLBodyElement::setId(Self, String) -> Unit
@@ -635,8 +635,8 @@ pub fn HTMLBodyElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLBodyElement::setInnerText(Self, String) -> Unit
 pub fn HTMLBodyElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLBodyElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLBodyElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLBodyElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLBodyElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLBodyElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLBodyElement::setTextContent(Self, String) -> Unit
 pub fn HTMLBodyElement::tagName(Self) -> String
 pub fn HTMLBodyElement::textContent(Self) -> String
@@ -660,16 +660,16 @@ pub fn HTMLButtonElement::cast_from_element(Element) -> Self
 pub fn HTMLButtonElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLButtonElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLButtonElement::cast_from_node(Node) -> Self
-pub fn HTMLButtonElement::childElementCount(Self) -> Int
+pub fn HTMLButtonElement::childElementCount(Self) -> Int32
 pub fn HTMLButtonElement::childNodes(Self) -> Array[Node]
 pub fn HTMLButtonElement::children(Self) -> Array[Element]
 pub fn HTMLButtonElement::className(Self) -> String
 pub fn HTMLButtonElement::click(Self) -> Unit
-pub fn HTMLButtonElement::clientHeight(Self) -> Int
-pub fn HTMLButtonElement::clientWidth(Self) -> Int
+pub fn HTMLButtonElement::clientHeight(Self) -> Int32
+pub fn HTMLButtonElement::clientWidth(Self) -> Int32
 pub fn HTMLButtonElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLButtonElement::closest(Self, String) -> Element?
-pub fn HTMLButtonElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLButtonElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLButtonElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLButtonElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -701,7 +701,7 @@ pub fn HTMLButtonElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLButtonElement::nextElementSibling(Self) -> Element?
 pub fn HTMLButtonElement::nextSibling(Self) -> Node?
 pub fn HTMLButtonElement::nodeName(Self) -> String
-pub fn HTMLButtonElement::nodeType(Self) -> Int
+pub fn HTMLButtonElement::nodeType(Self) -> Int32
 pub fn HTMLButtonElement::nodeValue(Self) -> String?
 pub fn HTMLButtonElement::normalize(Self) -> Unit
 pub fn HTMLButtonElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -723,11 +723,11 @@ pub fn HTMLButtonElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn HTMLButtonElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLButtonElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLButtonElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLButtonElement::scrollHeight(Self) -> Int
+pub fn HTMLButtonElement::scrollHeight(Self) -> Int32
 pub fn HTMLButtonElement::scrollIntoView(Self) -> Unit
-pub fn HTMLButtonElement::scrollLeft(Self) -> Int
-pub fn HTMLButtonElement::scrollTop(Self) -> Int
-pub fn HTMLButtonElement::scrollWidth(Self) -> Int
+pub fn HTMLButtonElement::scrollLeft(Self) -> Int32
+pub fn HTMLButtonElement::scrollTop(Self) -> Int32
+pub fn HTMLButtonElement::scrollWidth(Self) -> Int32
 pub fn HTMLButtonElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLButtonElement::setClassName(Self, String) -> Unit
 pub fn HTMLButtonElement::setId(Self, String) -> Unit
@@ -735,16 +735,16 @@ pub fn HTMLButtonElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLButtonElement::setInnerText(Self, String) -> Unit
 pub fn HTMLButtonElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLButtonElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLButtonElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLButtonElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLButtonElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLButtonElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLButtonElement::setTextContent(Self, String) -> Unit
 pub fn HTMLButtonElement::tagName(Self) -> String
 pub fn HTMLButtonElement::textContent(Self) -> String
 pub fn HTMLButtonElement::toggleAttribute(Self, String, force? : Bool) -> Bool
 
 pub(all) struct HTMLCanvasElement {
-  mut width : Int
-  mut height : Int
+  mut width : Int32
+  mut height : Int32
 }
 #alias(add_event_listener)
 pub fn HTMLCanvasElement::addEventListener(Self, String, (@js_core.Any) -> Unit, capture? : Bool, once? : Bool, passive? : Bool, signal? : @js_async.AbortSignal) -> Unit
@@ -761,16 +761,16 @@ pub fn HTMLCanvasElement::cast_from_element(Element) -> Self
 pub fn HTMLCanvasElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLCanvasElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLCanvasElement::cast_from_node(Node) -> Self
-pub fn HTMLCanvasElement::childElementCount(Self) -> Int
+pub fn HTMLCanvasElement::childElementCount(Self) -> Int32
 pub fn HTMLCanvasElement::childNodes(Self) -> Array[Node]
 pub fn HTMLCanvasElement::children(Self) -> Array[Element]
 pub fn HTMLCanvasElement::className(Self) -> String
 pub fn HTMLCanvasElement::click(Self) -> Unit
-pub fn HTMLCanvasElement::clientHeight(Self) -> Int
-pub fn HTMLCanvasElement::clientWidth(Self) -> Int
+pub fn HTMLCanvasElement::clientHeight(Self) -> Int32
+pub fn HTMLCanvasElement::clientWidth(Self) -> Int32
 pub fn HTMLCanvasElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLCanvasElement::closest(Self, String) -> Element?
-pub fn HTMLCanvasElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLCanvasElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLCanvasElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLCanvasElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -803,7 +803,7 @@ pub fn HTMLCanvasElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLCanvasElement::nextElementSibling(Self) -> Element?
 pub fn HTMLCanvasElement::nextSibling(Self) -> Node?
 pub fn HTMLCanvasElement::nodeName(Self) -> String
-pub fn HTMLCanvasElement::nodeType(Self) -> Int
+pub fn HTMLCanvasElement::nodeType(Self) -> Int32
 pub fn HTMLCanvasElement::nodeValue(Self) -> String?
 pub fn HTMLCanvasElement::normalize(Self) -> Unit
 pub fn HTMLCanvasElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -825,11 +825,11 @@ pub fn HTMLCanvasElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn HTMLCanvasElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLCanvasElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLCanvasElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLCanvasElement::scrollHeight(Self) -> Int
+pub fn HTMLCanvasElement::scrollHeight(Self) -> Int32
 pub fn HTMLCanvasElement::scrollIntoView(Self) -> Unit
-pub fn HTMLCanvasElement::scrollLeft(Self) -> Int
-pub fn HTMLCanvasElement::scrollTop(Self) -> Int
-pub fn HTMLCanvasElement::scrollWidth(Self) -> Int
+pub fn HTMLCanvasElement::scrollLeft(Self) -> Int32
+pub fn HTMLCanvasElement::scrollTop(Self) -> Int32
+pub fn HTMLCanvasElement::scrollWidth(Self) -> Int32
 pub fn HTMLCanvasElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLCanvasElement::setClassName(Self, String) -> Unit
 pub fn HTMLCanvasElement::setId(Self, String) -> Unit
@@ -837,8 +837,8 @@ pub fn HTMLCanvasElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLCanvasElement::setInnerText(Self, String) -> Unit
 pub fn HTMLCanvasElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLCanvasElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLCanvasElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLCanvasElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLCanvasElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLCanvasElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLCanvasElement::setTextContent(Self, String) -> Unit
 pub fn HTMLCanvasElement::tagName(Self) -> String
 pub fn HTMLCanvasElement::textContent(Self) -> String
@@ -864,16 +864,16 @@ pub fn HTMLDivElement::cast_from_element(Element) -> Self
 pub fn HTMLDivElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLDivElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLDivElement::cast_from_node(Node) -> Self
-pub fn HTMLDivElement::childElementCount(Self) -> Int
+pub fn HTMLDivElement::childElementCount(Self) -> Int32
 pub fn HTMLDivElement::childNodes(Self) -> Array[Node]
 pub fn HTMLDivElement::children(Self) -> Array[Element]
 pub fn HTMLDivElement::className(Self) -> String
 pub fn HTMLDivElement::click(Self) -> Unit
-pub fn HTMLDivElement::clientHeight(Self) -> Int
-pub fn HTMLDivElement::clientWidth(Self) -> Int
+pub fn HTMLDivElement::clientHeight(Self) -> Int32
+pub fn HTMLDivElement::clientWidth(Self) -> Int32
 pub fn HTMLDivElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLDivElement::closest(Self, String) -> Element?
-pub fn HTMLDivElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLDivElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLDivElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLDivElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -905,7 +905,7 @@ pub fn HTMLDivElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLDivElement::nextElementSibling(Self) -> Element?
 pub fn HTMLDivElement::nextSibling(Self) -> Node?
 pub fn HTMLDivElement::nodeName(Self) -> String
-pub fn HTMLDivElement::nodeType(Self) -> Int
+pub fn HTMLDivElement::nodeType(Self) -> Int32
 pub fn HTMLDivElement::nodeValue(Self) -> String?
 pub fn HTMLDivElement::normalize(Self) -> Unit
 pub fn HTMLDivElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -927,11 +927,11 @@ pub fn HTMLDivElement::removeEventListener(Self, String, (@js_core.Any) -> Unit,
 pub fn HTMLDivElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLDivElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLDivElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLDivElement::scrollHeight(Self) -> Int
+pub fn HTMLDivElement::scrollHeight(Self) -> Int32
 pub fn HTMLDivElement::scrollIntoView(Self) -> Unit
-pub fn HTMLDivElement::scrollLeft(Self) -> Int
-pub fn HTMLDivElement::scrollTop(Self) -> Int
-pub fn HTMLDivElement::scrollWidth(Self) -> Int
+pub fn HTMLDivElement::scrollLeft(Self) -> Int32
+pub fn HTMLDivElement::scrollTop(Self) -> Int32
+pub fn HTMLDivElement::scrollWidth(Self) -> Int32
 pub fn HTMLDivElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLDivElement::setClassName(Self, String) -> Unit
 pub fn HTMLDivElement::setId(Self, String) -> Unit
@@ -939,8 +939,8 @@ pub fn HTMLDivElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLDivElement::setInnerText(Self, String) -> Unit
 pub fn HTMLDivElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLDivElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLDivElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLDivElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLDivElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLDivElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLDivElement::setTextContent(Self, String) -> Unit
 pub fn HTMLDivElement::tagName(Self) -> String
 pub fn HTMLDivElement::textContent(Self) -> String
@@ -962,16 +962,16 @@ pub fn HTMLElement::before(Self, FixedArray[Node]) -> Unit
 pub fn HTMLElement::cast_from_element(Element) -> Self
 pub fn HTMLElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLElement::cast_from_node(Node) -> Self
-pub fn HTMLElement::childElementCount(Self) -> Int
+pub fn HTMLElement::childElementCount(Self) -> Int32
 pub fn HTMLElement::childNodes(Self) -> Array[Node]
 pub fn HTMLElement::children(Self) -> Array[Element]
 pub fn HTMLElement::className(Self) -> String
 pub fn HTMLElement::click(Self) -> Unit
-pub fn HTMLElement::clientHeight(Self) -> Int
-pub fn HTMLElement::clientWidth(Self) -> Int
+pub fn HTMLElement::clientHeight(Self) -> Int32
+pub fn HTMLElement::clientWidth(Self) -> Int32
 pub fn HTMLElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLElement::closest(Self, String) -> Element?
-pub fn HTMLElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1003,7 +1003,7 @@ pub fn HTMLElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLElement::nextElementSibling(Self) -> Element?
 pub fn HTMLElement::nextSibling(Self) -> Node?
 pub fn HTMLElement::nodeName(Self) -> String
-pub fn HTMLElement::nodeType(Self) -> Int
+pub fn HTMLElement::nodeType(Self) -> Int32
 pub fn HTMLElement::nodeValue(Self) -> String?
 pub fn HTMLElement::normalize(Self) -> Unit
 pub fn HTMLElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1025,11 +1025,11 @@ pub fn HTMLElement::removeEventListener(Self, String, (@js_core.Any) -> Unit, ca
 pub fn HTMLElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLElement::scrollHeight(Self) -> Int
+pub fn HTMLElement::scrollHeight(Self) -> Int32
 pub fn HTMLElement::scrollIntoView(Self) -> Unit
-pub fn HTMLElement::scrollLeft(Self) -> Int
-pub fn HTMLElement::scrollTop(Self) -> Int
-pub fn HTMLElement::scrollWidth(Self) -> Int
+pub fn HTMLElement::scrollLeft(Self) -> Int32
+pub fn HTMLElement::scrollTop(Self) -> Int32
+pub fn HTMLElement::scrollWidth(Self) -> Int32
 pub fn HTMLElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLElement::setClassName(Self, String) -> Unit
 pub fn HTMLElement::setId(Self, String) -> Unit
@@ -1037,8 +1037,8 @@ pub fn HTMLElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLElement::setInnerText(Self, String) -> Unit
 pub fn HTMLElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLElement::setTextContent(Self, String) -> Unit
 pub fn HTMLElement::shadowRoot(Self) -> ShadowRoot?
 pub fn HTMLElement::tagName(Self) -> String
@@ -1062,16 +1062,16 @@ pub fn HTMLFormElement::cast_from_element(Element) -> Self
 pub fn HTMLFormElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLFormElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLFormElement::cast_from_node(Node) -> Self
-pub fn HTMLFormElement::childElementCount(Self) -> Int
+pub fn HTMLFormElement::childElementCount(Self) -> Int32
 pub fn HTMLFormElement::childNodes(Self) -> Array[Node]
 pub fn HTMLFormElement::children(Self) -> Array[Element]
 pub fn HTMLFormElement::className(Self) -> String
 pub fn HTMLFormElement::click(Self) -> Unit
-pub fn HTMLFormElement::clientHeight(Self) -> Int
-pub fn HTMLFormElement::clientWidth(Self) -> Int
+pub fn HTMLFormElement::clientHeight(Self) -> Int32
+pub fn HTMLFormElement::clientWidth(Self) -> Int32
 pub fn HTMLFormElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLFormElement::closest(Self, String) -> Element?
-pub fn HTMLFormElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLFormElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLFormElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLFormElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1103,7 +1103,7 @@ pub fn HTMLFormElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLFormElement::nextElementSibling(Self) -> Element?
 pub fn HTMLFormElement::nextSibling(Self) -> Node?
 pub fn HTMLFormElement::nodeName(Self) -> String
-pub fn HTMLFormElement::nodeType(Self) -> Int
+pub fn HTMLFormElement::nodeType(Self) -> Int32
 pub fn HTMLFormElement::nodeValue(Self) -> String?
 pub fn HTMLFormElement::normalize(Self) -> Unit
 pub fn HTMLFormElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1125,11 +1125,11 @@ pub fn HTMLFormElement::removeEventListener(Self, String, (@js_core.Any) -> Unit
 pub fn HTMLFormElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLFormElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLFormElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLFormElement::scrollHeight(Self) -> Int
+pub fn HTMLFormElement::scrollHeight(Self) -> Int32
 pub fn HTMLFormElement::scrollIntoView(Self) -> Unit
-pub fn HTMLFormElement::scrollLeft(Self) -> Int
-pub fn HTMLFormElement::scrollTop(Self) -> Int
-pub fn HTMLFormElement::scrollWidth(Self) -> Int
+pub fn HTMLFormElement::scrollLeft(Self) -> Int32
+pub fn HTMLFormElement::scrollTop(Self) -> Int32
+pub fn HTMLFormElement::scrollWidth(Self) -> Int32
 pub fn HTMLFormElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLFormElement::setClassName(Self, String) -> Unit
 pub fn HTMLFormElement::setId(Self, String) -> Unit
@@ -1137,8 +1137,8 @@ pub fn HTMLFormElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLFormElement::setInnerText(Self, String) -> Unit
 pub fn HTMLFormElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLFormElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLFormElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLFormElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLFormElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLFormElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLFormElement::setTextContent(Self, String) -> Unit
 pub fn HTMLFormElement::tagName(Self) -> String
 pub fn HTMLFormElement::textContent(Self) -> String
@@ -1161,16 +1161,16 @@ pub fn HTMLHeadElement::cast_from_element(Element) -> Self
 pub fn HTMLHeadElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLHeadElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLHeadElement::cast_from_node(Node) -> Self
-pub fn HTMLHeadElement::childElementCount(Self) -> Int
+pub fn HTMLHeadElement::childElementCount(Self) -> Int32
 pub fn HTMLHeadElement::childNodes(Self) -> Array[Node]
 pub fn HTMLHeadElement::children(Self) -> Array[Element]
 pub fn HTMLHeadElement::className(Self) -> String
 pub fn HTMLHeadElement::click(Self) -> Unit
-pub fn HTMLHeadElement::clientHeight(Self) -> Int
-pub fn HTMLHeadElement::clientWidth(Self) -> Int
+pub fn HTMLHeadElement::clientHeight(Self) -> Int32
+pub fn HTMLHeadElement::clientWidth(Self) -> Int32
 pub fn HTMLHeadElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLHeadElement::closest(Self, String) -> Element?
-pub fn HTMLHeadElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLHeadElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLHeadElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLHeadElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1202,7 +1202,7 @@ pub fn HTMLHeadElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLHeadElement::nextElementSibling(Self) -> Element?
 pub fn HTMLHeadElement::nextSibling(Self) -> Node?
 pub fn HTMLHeadElement::nodeName(Self) -> String
-pub fn HTMLHeadElement::nodeType(Self) -> Int
+pub fn HTMLHeadElement::nodeType(Self) -> Int32
 pub fn HTMLHeadElement::nodeValue(Self) -> String?
 pub fn HTMLHeadElement::normalize(Self) -> Unit
 pub fn HTMLHeadElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1224,11 +1224,11 @@ pub fn HTMLHeadElement::removeEventListener(Self, String, (@js_core.Any) -> Unit
 pub fn HTMLHeadElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLHeadElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLHeadElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLHeadElement::scrollHeight(Self) -> Int
+pub fn HTMLHeadElement::scrollHeight(Self) -> Int32
 pub fn HTMLHeadElement::scrollIntoView(Self) -> Unit
-pub fn HTMLHeadElement::scrollLeft(Self) -> Int
-pub fn HTMLHeadElement::scrollTop(Self) -> Int
-pub fn HTMLHeadElement::scrollWidth(Self) -> Int
+pub fn HTMLHeadElement::scrollLeft(Self) -> Int32
+pub fn HTMLHeadElement::scrollTop(Self) -> Int32
+pub fn HTMLHeadElement::scrollWidth(Self) -> Int32
 pub fn HTMLHeadElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLHeadElement::setClassName(Self, String) -> Unit
 pub fn HTMLHeadElement::setId(Self, String) -> Unit
@@ -1236,8 +1236,8 @@ pub fn HTMLHeadElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLHeadElement::setInnerText(Self, String) -> Unit
 pub fn HTMLHeadElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLHeadElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLHeadElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLHeadElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLHeadElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLHeadElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLHeadElement::setTextContent(Self, String) -> Unit
 pub fn HTMLHeadElement::tagName(Self) -> String
 pub fn HTMLHeadElement::textContent(Self) -> String
@@ -1260,16 +1260,16 @@ pub fn HTMLHeadingElement::cast_from_element(Element) -> Self
 pub fn HTMLHeadingElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLHeadingElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLHeadingElement::cast_from_node(Node) -> Self
-pub fn HTMLHeadingElement::childElementCount(Self) -> Int
+pub fn HTMLHeadingElement::childElementCount(Self) -> Int32
 pub fn HTMLHeadingElement::childNodes(Self) -> Array[Node]
 pub fn HTMLHeadingElement::children(Self) -> Array[Element]
 pub fn HTMLHeadingElement::className(Self) -> String
 pub fn HTMLHeadingElement::click(Self) -> Unit
-pub fn HTMLHeadingElement::clientHeight(Self) -> Int
-pub fn HTMLHeadingElement::clientWidth(Self) -> Int
+pub fn HTMLHeadingElement::clientHeight(Self) -> Int32
+pub fn HTMLHeadingElement::clientWidth(Self) -> Int32
 pub fn HTMLHeadingElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLHeadingElement::closest(Self, String) -> Element?
-pub fn HTMLHeadingElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLHeadingElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLHeadingElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLHeadingElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1301,7 +1301,7 @@ pub fn HTMLHeadingElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLHeadingElement::nextElementSibling(Self) -> Element?
 pub fn HTMLHeadingElement::nextSibling(Self) -> Node?
 pub fn HTMLHeadingElement::nodeName(Self) -> String
-pub fn HTMLHeadingElement::nodeType(Self) -> Int
+pub fn HTMLHeadingElement::nodeType(Self) -> Int32
 pub fn HTMLHeadingElement::nodeValue(Self) -> String?
 pub fn HTMLHeadingElement::normalize(Self) -> Unit
 pub fn HTMLHeadingElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1323,11 +1323,11 @@ pub fn HTMLHeadingElement::removeEventListener(Self, String, (@js_core.Any) -> U
 pub fn HTMLHeadingElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLHeadingElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLHeadingElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLHeadingElement::scrollHeight(Self) -> Int
+pub fn HTMLHeadingElement::scrollHeight(Self) -> Int32
 pub fn HTMLHeadingElement::scrollIntoView(Self) -> Unit
-pub fn HTMLHeadingElement::scrollLeft(Self) -> Int
-pub fn HTMLHeadingElement::scrollTop(Self) -> Int
-pub fn HTMLHeadingElement::scrollWidth(Self) -> Int
+pub fn HTMLHeadingElement::scrollLeft(Self) -> Int32
+pub fn HTMLHeadingElement::scrollTop(Self) -> Int32
+pub fn HTMLHeadingElement::scrollWidth(Self) -> Int32
 pub fn HTMLHeadingElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLHeadingElement::setClassName(Self, String) -> Unit
 pub fn HTMLHeadingElement::setId(Self, String) -> Unit
@@ -1335,8 +1335,8 @@ pub fn HTMLHeadingElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLHeadingElement::setInnerText(Self, String) -> Unit
 pub fn HTMLHeadingElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLHeadingElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLHeadingElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLHeadingElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLHeadingElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLHeadingElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLHeadingElement::setTextContent(Self, String) -> Unit
 pub fn HTMLHeadingElement::tagName(Self) -> String
 pub fn HTMLHeadingElement::textContent(Self) -> String
@@ -1359,16 +1359,16 @@ pub fn HTMLHtmlElement::cast_from_element(Element) -> Self
 pub fn HTMLHtmlElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLHtmlElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLHtmlElement::cast_from_node(Node) -> Self
-pub fn HTMLHtmlElement::childElementCount(Self) -> Int
+pub fn HTMLHtmlElement::childElementCount(Self) -> Int32
 pub fn HTMLHtmlElement::childNodes(Self) -> Array[Node]
 pub fn HTMLHtmlElement::children(Self) -> Array[Element]
 pub fn HTMLHtmlElement::className(Self) -> String
 pub fn HTMLHtmlElement::click(Self) -> Unit
-pub fn HTMLHtmlElement::clientHeight(Self) -> Int
-pub fn HTMLHtmlElement::clientWidth(Self) -> Int
+pub fn HTMLHtmlElement::clientHeight(Self) -> Int32
+pub fn HTMLHtmlElement::clientWidth(Self) -> Int32
 pub fn HTMLHtmlElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLHtmlElement::closest(Self, String) -> Element?
-pub fn HTMLHtmlElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLHtmlElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLHtmlElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLHtmlElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1400,7 +1400,7 @@ pub fn HTMLHtmlElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLHtmlElement::nextElementSibling(Self) -> Element?
 pub fn HTMLHtmlElement::nextSibling(Self) -> Node?
 pub fn HTMLHtmlElement::nodeName(Self) -> String
-pub fn HTMLHtmlElement::nodeType(Self) -> Int
+pub fn HTMLHtmlElement::nodeType(Self) -> Int32
 pub fn HTMLHtmlElement::nodeValue(Self) -> String?
 pub fn HTMLHtmlElement::normalize(Self) -> Unit
 pub fn HTMLHtmlElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1422,11 +1422,11 @@ pub fn HTMLHtmlElement::removeEventListener(Self, String, (@js_core.Any) -> Unit
 pub fn HTMLHtmlElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLHtmlElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLHtmlElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLHtmlElement::scrollHeight(Self) -> Int
+pub fn HTMLHtmlElement::scrollHeight(Self) -> Int32
 pub fn HTMLHtmlElement::scrollIntoView(Self) -> Unit
-pub fn HTMLHtmlElement::scrollLeft(Self) -> Int
-pub fn HTMLHtmlElement::scrollTop(Self) -> Int
-pub fn HTMLHtmlElement::scrollWidth(Self) -> Int
+pub fn HTMLHtmlElement::scrollLeft(Self) -> Int32
+pub fn HTMLHtmlElement::scrollTop(Self) -> Int32
+pub fn HTMLHtmlElement::scrollWidth(Self) -> Int32
 pub fn HTMLHtmlElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLHtmlElement::setClassName(Self, String) -> Unit
 pub fn HTMLHtmlElement::setId(Self, String) -> Unit
@@ -1434,8 +1434,8 @@ pub fn HTMLHtmlElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLHtmlElement::setInnerText(Self, String) -> Unit
 pub fn HTMLHtmlElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLHtmlElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLHtmlElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLHtmlElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLHtmlElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLHtmlElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLHtmlElement::setTextContent(Self, String) -> Unit
 pub fn HTMLHtmlElement::tagName(Self) -> String
 pub fn HTMLHtmlElement::textContent(Self) -> String
@@ -1463,16 +1463,16 @@ pub fn HTMLIFrameElement::cast_from_element(Element) -> Self
 pub fn HTMLIFrameElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLIFrameElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLIFrameElement::cast_from_node(Node) -> Self
-pub fn HTMLIFrameElement::childElementCount(Self) -> Int
+pub fn HTMLIFrameElement::childElementCount(Self) -> Int32
 pub fn HTMLIFrameElement::childNodes(Self) -> Array[Node]
 pub fn HTMLIFrameElement::children(Self) -> Array[Element]
 pub fn HTMLIFrameElement::className(Self) -> String
 pub fn HTMLIFrameElement::click(Self) -> Unit
-pub fn HTMLIFrameElement::clientHeight(Self) -> Int
-pub fn HTMLIFrameElement::clientWidth(Self) -> Int
+pub fn HTMLIFrameElement::clientHeight(Self) -> Int32
+pub fn HTMLIFrameElement::clientWidth(Self) -> Int32
 pub fn HTMLIFrameElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLIFrameElement::closest(Self, String) -> Element?
-pub fn HTMLIFrameElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLIFrameElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLIFrameElement::contains(Self, Node?) -> Bool
 pub fn HTMLIFrameElement::contentDocument(Self) -> Document?
 pub fn HTMLIFrameElement::contentWindow(Self) -> Window?
@@ -1506,7 +1506,7 @@ pub fn HTMLIFrameElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLIFrameElement::nextElementSibling(Self) -> Element?
 pub fn HTMLIFrameElement::nextSibling(Self) -> Node?
 pub fn HTMLIFrameElement::nodeName(Self) -> String
-pub fn HTMLIFrameElement::nodeType(Self) -> Int
+pub fn HTMLIFrameElement::nodeType(Self) -> Int32
 pub fn HTMLIFrameElement::nodeValue(Self) -> String?
 pub fn HTMLIFrameElement::normalize(Self) -> Unit
 pub fn HTMLIFrameElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1528,11 +1528,11 @@ pub fn HTMLIFrameElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn HTMLIFrameElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLIFrameElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLIFrameElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLIFrameElement::scrollHeight(Self) -> Int
+pub fn HTMLIFrameElement::scrollHeight(Self) -> Int32
 pub fn HTMLIFrameElement::scrollIntoView(Self) -> Unit
-pub fn HTMLIFrameElement::scrollLeft(Self) -> Int
-pub fn HTMLIFrameElement::scrollTop(Self) -> Int
-pub fn HTMLIFrameElement::scrollWidth(Self) -> Int
+pub fn HTMLIFrameElement::scrollLeft(Self) -> Int32
+pub fn HTMLIFrameElement::scrollTop(Self) -> Int32
+pub fn HTMLIFrameElement::scrollWidth(Self) -> Int32
 pub fn HTMLIFrameElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLIFrameElement::setClassName(Self, String) -> Unit
 pub fn HTMLIFrameElement::setId(Self, String) -> Unit
@@ -1540,8 +1540,8 @@ pub fn HTMLIFrameElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLIFrameElement::setInnerText(Self, String) -> Unit
 pub fn HTMLIFrameElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLIFrameElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLIFrameElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLIFrameElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLIFrameElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLIFrameElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLIFrameElement::setTextContent(Self, String) -> Unit
 pub fn HTMLIFrameElement::tagName(Self) -> String
 pub fn HTMLIFrameElement::textContent(Self) -> String
@@ -1567,16 +1567,16 @@ pub fn HTMLImageElement::cast_from_element(Element) -> Self
 pub fn HTMLImageElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLImageElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLImageElement::cast_from_node(Node) -> Self
-pub fn HTMLImageElement::childElementCount(Self) -> Int
+pub fn HTMLImageElement::childElementCount(Self) -> Int32
 pub fn HTMLImageElement::childNodes(Self) -> Array[Node]
 pub fn HTMLImageElement::children(Self) -> Array[Element]
 pub fn HTMLImageElement::className(Self) -> String
 pub fn HTMLImageElement::click(Self) -> Unit
-pub fn HTMLImageElement::clientHeight(Self) -> Int
-pub fn HTMLImageElement::clientWidth(Self) -> Int
+pub fn HTMLImageElement::clientHeight(Self) -> Int32
+pub fn HTMLImageElement::clientWidth(Self) -> Int32
 pub fn HTMLImageElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLImageElement::closest(Self, String) -> Element?
-pub fn HTMLImageElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLImageElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLImageElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLImageElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1608,7 +1608,7 @@ pub fn HTMLImageElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLImageElement::nextElementSibling(Self) -> Element?
 pub fn HTMLImageElement::nextSibling(Self) -> Node?
 pub fn HTMLImageElement::nodeName(Self) -> String
-pub fn HTMLImageElement::nodeType(Self) -> Int
+pub fn HTMLImageElement::nodeType(Self) -> Int32
 pub fn HTMLImageElement::nodeValue(Self) -> String?
 pub fn HTMLImageElement::normalize(Self) -> Unit
 pub fn HTMLImageElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1630,11 +1630,11 @@ pub fn HTMLImageElement::removeEventListener(Self, String, (@js_core.Any) -> Uni
 pub fn HTMLImageElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLImageElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLImageElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLImageElement::scrollHeight(Self) -> Int
+pub fn HTMLImageElement::scrollHeight(Self) -> Int32
 pub fn HTMLImageElement::scrollIntoView(Self) -> Unit
-pub fn HTMLImageElement::scrollLeft(Self) -> Int
-pub fn HTMLImageElement::scrollTop(Self) -> Int
-pub fn HTMLImageElement::scrollWidth(Self) -> Int
+pub fn HTMLImageElement::scrollLeft(Self) -> Int32
+pub fn HTMLImageElement::scrollTop(Self) -> Int32
+pub fn HTMLImageElement::scrollWidth(Self) -> Int32
 pub fn HTMLImageElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLImageElement::setClassName(Self, String) -> Unit
 pub fn HTMLImageElement::setId(Self, String) -> Unit
@@ -1642,8 +1642,8 @@ pub fn HTMLImageElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLImageElement::setInnerText(Self, String) -> Unit
 pub fn HTMLImageElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLImageElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLImageElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLImageElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLImageElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLImageElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLImageElement::setTextContent(Self, String) -> Unit
 pub fn HTMLImageElement::tagName(Self) -> String
 pub fn HTMLImageElement::textContent(Self) -> String
@@ -1670,16 +1670,16 @@ pub fn HTMLInputElement::cast_from_element(Element) -> Self
 pub fn HTMLInputElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLInputElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLInputElement::cast_from_node(Node) -> Self
-pub fn HTMLInputElement::childElementCount(Self) -> Int
+pub fn HTMLInputElement::childElementCount(Self) -> Int32
 pub fn HTMLInputElement::childNodes(Self) -> Array[Node]
 pub fn HTMLInputElement::children(Self) -> Array[Element]
 pub fn HTMLInputElement::className(Self) -> String
 pub fn HTMLInputElement::click(Self) -> Unit
-pub fn HTMLInputElement::clientHeight(Self) -> Int
-pub fn HTMLInputElement::clientWidth(Self) -> Int
+pub fn HTMLInputElement::clientHeight(Self) -> Int32
+pub fn HTMLInputElement::clientWidth(Self) -> Int32
 pub fn HTMLInputElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLInputElement::closest(Self, String) -> Element?
-pub fn HTMLInputElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLInputElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLInputElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLInputElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1712,7 +1712,7 @@ pub fn HTMLInputElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLInputElement::nextElementSibling(Self) -> Element?
 pub fn HTMLInputElement::nextSibling(Self) -> Node?
 pub fn HTMLInputElement::nodeName(Self) -> String
-pub fn HTMLInputElement::nodeType(Self) -> Int
+pub fn HTMLInputElement::nodeType(Self) -> Int32
 pub fn HTMLInputElement::nodeValue(Self) -> String?
 pub fn HTMLInputElement::normalize(Self) -> Unit
 pub fn HTMLInputElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1734,11 +1734,11 @@ pub fn HTMLInputElement::removeEventListener(Self, String, (@js_core.Any) -> Uni
 pub fn HTMLInputElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLInputElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLInputElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLInputElement::scrollHeight(Self) -> Int
+pub fn HTMLInputElement::scrollHeight(Self) -> Int32
 pub fn HTMLInputElement::scrollIntoView(Self) -> Unit
-pub fn HTMLInputElement::scrollLeft(Self) -> Int
-pub fn HTMLInputElement::scrollTop(Self) -> Int
-pub fn HTMLInputElement::scrollWidth(Self) -> Int
+pub fn HTMLInputElement::scrollLeft(Self) -> Int32
+pub fn HTMLInputElement::scrollTop(Self) -> Int32
+pub fn HTMLInputElement::scrollWidth(Self) -> Int32
 pub fn HTMLInputElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLInputElement::setClassName(Self, String) -> Unit
 pub fn HTMLInputElement::setId(Self, String) -> Unit
@@ -1746,8 +1746,8 @@ pub fn HTMLInputElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLInputElement::setInnerText(Self, String) -> Unit
 pub fn HTMLInputElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLInputElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLInputElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLInputElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLInputElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLInputElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLInputElement::setTextContent(Self, String) -> Unit
 pub fn HTMLInputElement::setType(Self, String) -> Unit
 pub fn HTMLInputElement::tagName(Self) -> String
@@ -1772,16 +1772,16 @@ pub fn HTMLLIElement::cast_from_element(Element) -> Self
 pub fn HTMLLIElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLLIElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLLIElement::cast_from_node(Node) -> Self
-pub fn HTMLLIElement::childElementCount(Self) -> Int
+pub fn HTMLLIElement::childElementCount(Self) -> Int32
 pub fn HTMLLIElement::childNodes(Self) -> Array[Node]
 pub fn HTMLLIElement::children(Self) -> Array[Element]
 pub fn HTMLLIElement::className(Self) -> String
 pub fn HTMLLIElement::click(Self) -> Unit
-pub fn HTMLLIElement::clientHeight(Self) -> Int
-pub fn HTMLLIElement::clientWidth(Self) -> Int
+pub fn HTMLLIElement::clientHeight(Self) -> Int32
+pub fn HTMLLIElement::clientWidth(Self) -> Int32
 pub fn HTMLLIElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLLIElement::closest(Self, String) -> Element?
-pub fn HTMLLIElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLLIElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLLIElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLLIElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1813,7 +1813,7 @@ pub fn HTMLLIElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLLIElement::nextElementSibling(Self) -> Element?
 pub fn HTMLLIElement::nextSibling(Self) -> Node?
 pub fn HTMLLIElement::nodeName(Self) -> String
-pub fn HTMLLIElement::nodeType(Self) -> Int
+pub fn HTMLLIElement::nodeType(Self) -> Int32
 pub fn HTMLLIElement::nodeValue(Self) -> String?
 pub fn HTMLLIElement::normalize(Self) -> Unit
 pub fn HTMLLIElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1835,11 +1835,11 @@ pub fn HTMLLIElement::removeEventListener(Self, String, (@js_core.Any) -> Unit, 
 pub fn HTMLLIElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLLIElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLLIElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLLIElement::scrollHeight(Self) -> Int
+pub fn HTMLLIElement::scrollHeight(Self) -> Int32
 pub fn HTMLLIElement::scrollIntoView(Self) -> Unit
-pub fn HTMLLIElement::scrollLeft(Self) -> Int
-pub fn HTMLLIElement::scrollTop(Self) -> Int
-pub fn HTMLLIElement::scrollWidth(Self) -> Int
+pub fn HTMLLIElement::scrollLeft(Self) -> Int32
+pub fn HTMLLIElement::scrollTop(Self) -> Int32
+pub fn HTMLLIElement::scrollWidth(Self) -> Int32
 pub fn HTMLLIElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLLIElement::setClassName(Self, String) -> Unit
 pub fn HTMLLIElement::setId(Self, String) -> Unit
@@ -1847,8 +1847,8 @@ pub fn HTMLLIElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLLIElement::setInnerText(Self, String) -> Unit
 pub fn HTMLLIElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLLIElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLLIElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLLIElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLLIElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLLIElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLLIElement::setTextContent(Self, String) -> Unit
 pub fn HTMLLIElement::tagName(Self) -> String
 pub fn HTMLLIElement::textContent(Self) -> String
@@ -1872,16 +1872,16 @@ pub fn HTMLLabelElement::cast_from_element(Element) -> Self
 pub fn HTMLLabelElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLLabelElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLLabelElement::cast_from_node(Node) -> Self
-pub fn HTMLLabelElement::childElementCount(Self) -> Int
+pub fn HTMLLabelElement::childElementCount(Self) -> Int32
 pub fn HTMLLabelElement::childNodes(Self) -> Array[Node]
 pub fn HTMLLabelElement::children(Self) -> Array[Element]
 pub fn HTMLLabelElement::className(Self) -> String
 pub fn HTMLLabelElement::click(Self) -> Unit
-pub fn HTMLLabelElement::clientHeight(Self) -> Int
-pub fn HTMLLabelElement::clientWidth(Self) -> Int
+pub fn HTMLLabelElement::clientHeight(Self) -> Int32
+pub fn HTMLLabelElement::clientWidth(Self) -> Int32
 pub fn HTMLLabelElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLLabelElement::closest(Self, String) -> Element?
-pub fn HTMLLabelElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLLabelElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLLabelElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLLabelElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -1913,7 +1913,7 @@ pub fn HTMLLabelElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLLabelElement::nextElementSibling(Self) -> Element?
 pub fn HTMLLabelElement::nextSibling(Self) -> Node?
 pub fn HTMLLabelElement::nodeName(Self) -> String
-pub fn HTMLLabelElement::nodeType(Self) -> Int
+pub fn HTMLLabelElement::nodeType(Self) -> Int32
 pub fn HTMLLabelElement::nodeValue(Self) -> String?
 pub fn HTMLLabelElement::normalize(Self) -> Unit
 pub fn HTMLLabelElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -1935,11 +1935,11 @@ pub fn HTMLLabelElement::removeEventListener(Self, String, (@js_core.Any) -> Uni
 pub fn HTMLLabelElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLLabelElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLLabelElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLLabelElement::scrollHeight(Self) -> Int
+pub fn HTMLLabelElement::scrollHeight(Self) -> Int32
 pub fn HTMLLabelElement::scrollIntoView(Self) -> Unit
-pub fn HTMLLabelElement::scrollLeft(Self) -> Int
-pub fn HTMLLabelElement::scrollTop(Self) -> Int
-pub fn HTMLLabelElement::scrollWidth(Self) -> Int
+pub fn HTMLLabelElement::scrollLeft(Self) -> Int32
+pub fn HTMLLabelElement::scrollTop(Self) -> Int32
+pub fn HTMLLabelElement::scrollWidth(Self) -> Int32
 pub fn HTMLLabelElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLLabelElement::setClassName(Self, String) -> Unit
 pub fn HTMLLabelElement::setId(Self, String) -> Unit
@@ -1947,8 +1947,8 @@ pub fn HTMLLabelElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLLabelElement::setInnerText(Self, String) -> Unit
 pub fn HTMLLabelElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLLabelElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLLabelElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLLabelElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLLabelElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLLabelElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLLabelElement::setTextContent(Self, String) -> Unit
 pub fn HTMLLabelElement::tagName(Self) -> String
 pub fn HTMLLabelElement::textContent(Self) -> String
@@ -1971,16 +1971,16 @@ pub fn HTMLOListElement::cast_from_element(Element) -> Self
 pub fn HTMLOListElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLOListElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLOListElement::cast_from_node(Node) -> Self
-pub fn HTMLOListElement::childElementCount(Self) -> Int
+pub fn HTMLOListElement::childElementCount(Self) -> Int32
 pub fn HTMLOListElement::childNodes(Self) -> Array[Node]
 pub fn HTMLOListElement::children(Self) -> Array[Element]
 pub fn HTMLOListElement::className(Self) -> String
 pub fn HTMLOListElement::click(Self) -> Unit
-pub fn HTMLOListElement::clientHeight(Self) -> Int
-pub fn HTMLOListElement::clientWidth(Self) -> Int
+pub fn HTMLOListElement::clientHeight(Self) -> Int32
+pub fn HTMLOListElement::clientWidth(Self) -> Int32
 pub fn HTMLOListElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLOListElement::closest(Self, String) -> Element?
-pub fn HTMLOListElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLOListElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLOListElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLOListElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2012,7 +2012,7 @@ pub fn HTMLOListElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLOListElement::nextElementSibling(Self) -> Element?
 pub fn HTMLOListElement::nextSibling(Self) -> Node?
 pub fn HTMLOListElement::nodeName(Self) -> String
-pub fn HTMLOListElement::nodeType(Self) -> Int
+pub fn HTMLOListElement::nodeType(Self) -> Int32
 pub fn HTMLOListElement::nodeValue(Self) -> String?
 pub fn HTMLOListElement::normalize(Self) -> Unit
 pub fn HTMLOListElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2034,11 +2034,11 @@ pub fn HTMLOListElement::removeEventListener(Self, String, (@js_core.Any) -> Uni
 pub fn HTMLOListElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLOListElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLOListElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLOListElement::scrollHeight(Self) -> Int
+pub fn HTMLOListElement::scrollHeight(Self) -> Int32
 pub fn HTMLOListElement::scrollIntoView(Self) -> Unit
-pub fn HTMLOListElement::scrollLeft(Self) -> Int
-pub fn HTMLOListElement::scrollTop(Self) -> Int
-pub fn HTMLOListElement::scrollWidth(Self) -> Int
+pub fn HTMLOListElement::scrollLeft(Self) -> Int32
+pub fn HTMLOListElement::scrollTop(Self) -> Int32
+pub fn HTMLOListElement::scrollWidth(Self) -> Int32
 pub fn HTMLOListElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLOListElement::setClassName(Self, String) -> Unit
 pub fn HTMLOListElement::setId(Self, String) -> Unit
@@ -2046,8 +2046,8 @@ pub fn HTMLOListElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLOListElement::setInnerText(Self, String) -> Unit
 pub fn HTMLOListElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLOListElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLOListElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLOListElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLOListElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLOListElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLOListElement::setTextContent(Self, String) -> Unit
 pub fn HTMLOListElement::tagName(Self) -> String
 pub fn HTMLOListElement::textContent(Self) -> String
@@ -2072,16 +2072,16 @@ pub fn HTMLOptionElement::cast_from_element(Element) -> Self
 pub fn HTMLOptionElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLOptionElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLOptionElement::cast_from_node(Node) -> Self
-pub fn HTMLOptionElement::childElementCount(Self) -> Int
+pub fn HTMLOptionElement::childElementCount(Self) -> Int32
 pub fn HTMLOptionElement::childNodes(Self) -> Array[Node]
 pub fn HTMLOptionElement::children(Self) -> Array[Element]
 pub fn HTMLOptionElement::className(Self) -> String
 pub fn HTMLOptionElement::click(Self) -> Unit
-pub fn HTMLOptionElement::clientHeight(Self) -> Int
-pub fn HTMLOptionElement::clientWidth(Self) -> Int
+pub fn HTMLOptionElement::clientHeight(Self) -> Int32
+pub fn HTMLOptionElement::clientWidth(Self) -> Int32
 pub fn HTMLOptionElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLOptionElement::closest(Self, String) -> Element?
-pub fn HTMLOptionElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLOptionElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLOptionElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLOptionElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2113,7 +2113,7 @@ pub fn HTMLOptionElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLOptionElement::nextElementSibling(Self) -> Element?
 pub fn HTMLOptionElement::nextSibling(Self) -> Node?
 pub fn HTMLOptionElement::nodeName(Self) -> String
-pub fn HTMLOptionElement::nodeType(Self) -> Int
+pub fn HTMLOptionElement::nodeType(Self) -> Int32
 pub fn HTMLOptionElement::nodeValue(Self) -> String?
 pub fn HTMLOptionElement::normalize(Self) -> Unit
 pub fn HTMLOptionElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2135,11 +2135,11 @@ pub fn HTMLOptionElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn HTMLOptionElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLOptionElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLOptionElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLOptionElement::scrollHeight(Self) -> Int
+pub fn HTMLOptionElement::scrollHeight(Self) -> Int32
 pub fn HTMLOptionElement::scrollIntoView(Self) -> Unit
-pub fn HTMLOptionElement::scrollLeft(Self) -> Int
-pub fn HTMLOptionElement::scrollTop(Self) -> Int
-pub fn HTMLOptionElement::scrollWidth(Self) -> Int
+pub fn HTMLOptionElement::scrollLeft(Self) -> Int32
+pub fn HTMLOptionElement::scrollTop(Self) -> Int32
+pub fn HTMLOptionElement::scrollWidth(Self) -> Int32
 pub fn HTMLOptionElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLOptionElement::setClassName(Self, String) -> Unit
 pub fn HTMLOptionElement::setId(Self, String) -> Unit
@@ -2147,8 +2147,8 @@ pub fn HTMLOptionElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLOptionElement::setInnerText(Self, String) -> Unit
 pub fn HTMLOptionElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLOptionElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLOptionElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLOptionElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLOptionElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLOptionElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLOptionElement::setTextContent(Self, String) -> Unit
 pub fn HTMLOptionElement::tagName(Self) -> String
 pub fn HTMLOptionElement::textContent(Self) -> String
@@ -2171,16 +2171,16 @@ pub fn HTMLParagraphElement::cast_from_element(Element) -> Self
 pub fn HTMLParagraphElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLParagraphElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLParagraphElement::cast_from_node(Node) -> Self
-pub fn HTMLParagraphElement::childElementCount(Self) -> Int
+pub fn HTMLParagraphElement::childElementCount(Self) -> Int32
 pub fn HTMLParagraphElement::childNodes(Self) -> Array[Node]
 pub fn HTMLParagraphElement::children(Self) -> Array[Element]
 pub fn HTMLParagraphElement::className(Self) -> String
 pub fn HTMLParagraphElement::click(Self) -> Unit
-pub fn HTMLParagraphElement::clientHeight(Self) -> Int
-pub fn HTMLParagraphElement::clientWidth(Self) -> Int
+pub fn HTMLParagraphElement::clientHeight(Self) -> Int32
+pub fn HTMLParagraphElement::clientWidth(Self) -> Int32
 pub fn HTMLParagraphElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLParagraphElement::closest(Self, String) -> Element?
-pub fn HTMLParagraphElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLParagraphElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLParagraphElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLParagraphElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2212,7 +2212,7 @@ pub fn HTMLParagraphElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLParagraphElement::nextElementSibling(Self) -> Element?
 pub fn HTMLParagraphElement::nextSibling(Self) -> Node?
 pub fn HTMLParagraphElement::nodeName(Self) -> String
-pub fn HTMLParagraphElement::nodeType(Self) -> Int
+pub fn HTMLParagraphElement::nodeType(Self) -> Int32
 pub fn HTMLParagraphElement::nodeValue(Self) -> String?
 pub fn HTMLParagraphElement::normalize(Self) -> Unit
 pub fn HTMLParagraphElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2234,11 +2234,11 @@ pub fn HTMLParagraphElement::removeEventListener(Self, String, (@js_core.Any) ->
 pub fn HTMLParagraphElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLParagraphElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLParagraphElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLParagraphElement::scrollHeight(Self) -> Int
+pub fn HTMLParagraphElement::scrollHeight(Self) -> Int32
 pub fn HTMLParagraphElement::scrollIntoView(Self) -> Unit
-pub fn HTMLParagraphElement::scrollLeft(Self) -> Int
-pub fn HTMLParagraphElement::scrollTop(Self) -> Int
-pub fn HTMLParagraphElement::scrollWidth(Self) -> Int
+pub fn HTMLParagraphElement::scrollLeft(Self) -> Int32
+pub fn HTMLParagraphElement::scrollTop(Self) -> Int32
+pub fn HTMLParagraphElement::scrollWidth(Self) -> Int32
 pub fn HTMLParagraphElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLParagraphElement::setClassName(Self, String) -> Unit
 pub fn HTMLParagraphElement::setId(Self, String) -> Unit
@@ -2246,8 +2246,8 @@ pub fn HTMLParagraphElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLParagraphElement::setInnerText(Self, String) -> Unit
 pub fn HTMLParagraphElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLParagraphElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLParagraphElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLParagraphElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLParagraphElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLParagraphElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLParagraphElement::setTextContent(Self, String) -> Unit
 pub fn HTMLParagraphElement::tagName(Self) -> String
 pub fn HTMLParagraphElement::textContent(Self) -> String
@@ -2272,16 +2272,16 @@ pub fn HTMLSelectElement::cast_from_element(Element) -> Self
 pub fn HTMLSelectElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLSelectElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLSelectElement::cast_from_node(Node) -> Self
-pub fn HTMLSelectElement::childElementCount(Self) -> Int
+pub fn HTMLSelectElement::childElementCount(Self) -> Int32
 pub fn HTMLSelectElement::childNodes(Self) -> Array[Node]
 pub fn HTMLSelectElement::children(Self) -> Array[Element]
 pub fn HTMLSelectElement::className(Self) -> String
 pub fn HTMLSelectElement::click(Self) -> Unit
-pub fn HTMLSelectElement::clientHeight(Self) -> Int
-pub fn HTMLSelectElement::clientWidth(Self) -> Int
+pub fn HTMLSelectElement::clientHeight(Self) -> Int32
+pub fn HTMLSelectElement::clientWidth(Self) -> Int32
 pub fn HTMLSelectElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLSelectElement::closest(Self, String) -> Element?
-pub fn HTMLSelectElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLSelectElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLSelectElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLSelectElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2313,7 +2313,7 @@ pub fn HTMLSelectElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLSelectElement::nextElementSibling(Self) -> Element?
 pub fn HTMLSelectElement::nextSibling(Self) -> Node?
 pub fn HTMLSelectElement::nodeName(Self) -> String
-pub fn HTMLSelectElement::nodeType(Self) -> Int
+pub fn HTMLSelectElement::nodeType(Self) -> Int32
 pub fn HTMLSelectElement::nodeValue(Self) -> String?
 pub fn HTMLSelectElement::normalize(Self) -> Unit
 pub fn HTMLSelectElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2335,11 +2335,11 @@ pub fn HTMLSelectElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn HTMLSelectElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLSelectElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLSelectElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLSelectElement::scrollHeight(Self) -> Int
+pub fn HTMLSelectElement::scrollHeight(Self) -> Int32
 pub fn HTMLSelectElement::scrollIntoView(Self) -> Unit
-pub fn HTMLSelectElement::scrollLeft(Self) -> Int
-pub fn HTMLSelectElement::scrollTop(Self) -> Int
-pub fn HTMLSelectElement::scrollWidth(Self) -> Int
+pub fn HTMLSelectElement::scrollLeft(Self) -> Int32
+pub fn HTMLSelectElement::scrollTop(Self) -> Int32
+pub fn HTMLSelectElement::scrollWidth(Self) -> Int32
 pub fn HTMLSelectElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLSelectElement::setClassName(Self, String) -> Unit
 pub fn HTMLSelectElement::setId(Self, String) -> Unit
@@ -2347,8 +2347,8 @@ pub fn HTMLSelectElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLSelectElement::setInnerText(Self, String) -> Unit
 pub fn HTMLSelectElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLSelectElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLSelectElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLSelectElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLSelectElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLSelectElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLSelectElement::setTextContent(Self, String) -> Unit
 pub fn HTMLSelectElement::tagName(Self) -> String
 pub fn HTMLSelectElement::textContent(Self) -> String
@@ -2371,16 +2371,16 @@ pub fn HTMLSpanElement::cast_from_element(Element) -> Self
 pub fn HTMLSpanElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLSpanElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLSpanElement::cast_from_node(Node) -> Self
-pub fn HTMLSpanElement::childElementCount(Self) -> Int
+pub fn HTMLSpanElement::childElementCount(Self) -> Int32
 pub fn HTMLSpanElement::childNodes(Self) -> Array[Node]
 pub fn HTMLSpanElement::children(Self) -> Array[Element]
 pub fn HTMLSpanElement::className(Self) -> String
 pub fn HTMLSpanElement::click(Self) -> Unit
-pub fn HTMLSpanElement::clientHeight(Self) -> Int
-pub fn HTMLSpanElement::clientWidth(Self) -> Int
+pub fn HTMLSpanElement::clientHeight(Self) -> Int32
+pub fn HTMLSpanElement::clientWidth(Self) -> Int32
 pub fn HTMLSpanElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLSpanElement::closest(Self, String) -> Element?
-pub fn HTMLSpanElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLSpanElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLSpanElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLSpanElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2412,7 +2412,7 @@ pub fn HTMLSpanElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLSpanElement::nextElementSibling(Self) -> Element?
 pub fn HTMLSpanElement::nextSibling(Self) -> Node?
 pub fn HTMLSpanElement::nodeName(Self) -> String
-pub fn HTMLSpanElement::nodeType(Self) -> Int
+pub fn HTMLSpanElement::nodeType(Self) -> Int32
 pub fn HTMLSpanElement::nodeValue(Self) -> String?
 pub fn HTMLSpanElement::normalize(Self) -> Unit
 pub fn HTMLSpanElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2434,11 +2434,11 @@ pub fn HTMLSpanElement::removeEventListener(Self, String, (@js_core.Any) -> Unit
 pub fn HTMLSpanElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLSpanElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLSpanElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLSpanElement::scrollHeight(Self) -> Int
+pub fn HTMLSpanElement::scrollHeight(Self) -> Int32
 pub fn HTMLSpanElement::scrollIntoView(Self) -> Unit
-pub fn HTMLSpanElement::scrollLeft(Self) -> Int
-pub fn HTMLSpanElement::scrollTop(Self) -> Int
-pub fn HTMLSpanElement::scrollWidth(Self) -> Int
+pub fn HTMLSpanElement::scrollLeft(Self) -> Int32
+pub fn HTMLSpanElement::scrollTop(Self) -> Int32
+pub fn HTMLSpanElement::scrollWidth(Self) -> Int32
 pub fn HTMLSpanElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLSpanElement::setClassName(Self, String) -> Unit
 pub fn HTMLSpanElement::setId(Self, String) -> Unit
@@ -2446,8 +2446,8 @@ pub fn HTMLSpanElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLSpanElement::setInnerText(Self, String) -> Unit
 pub fn HTMLSpanElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLSpanElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLSpanElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLSpanElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLSpanElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLSpanElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLSpanElement::setTextContent(Self, String) -> Unit
 pub fn HTMLSpanElement::tagName(Self) -> String
 pub fn HTMLSpanElement::textContent(Self) -> String
@@ -2457,8 +2457,8 @@ pub(all) struct HTMLTextAreaElement {
   mut value : String
   mut placeholder : String
   mut disabled : Bool
-  mut rows : Int
-  mut cols : Int
+  mut rows : Int32
+  mut cols : Int32
   mut readOnly : Bool
 }
 #alias(add_event_listener)
@@ -2476,16 +2476,16 @@ pub fn HTMLTextAreaElement::cast_from_element(Element) -> Self
 pub fn HTMLTextAreaElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLTextAreaElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLTextAreaElement::cast_from_node(Node) -> Self
-pub fn HTMLTextAreaElement::childElementCount(Self) -> Int
+pub fn HTMLTextAreaElement::childElementCount(Self) -> Int32
 pub fn HTMLTextAreaElement::childNodes(Self) -> Array[Node]
 pub fn HTMLTextAreaElement::children(Self) -> Array[Element]
 pub fn HTMLTextAreaElement::className(Self) -> String
 pub fn HTMLTextAreaElement::click(Self) -> Unit
-pub fn HTMLTextAreaElement::clientHeight(Self) -> Int
-pub fn HTMLTextAreaElement::clientWidth(Self) -> Int
+pub fn HTMLTextAreaElement::clientHeight(Self) -> Int32
+pub fn HTMLTextAreaElement::clientWidth(Self) -> Int32
 pub fn HTMLTextAreaElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLTextAreaElement::closest(Self, String) -> Element?
-pub fn HTMLTextAreaElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLTextAreaElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLTextAreaElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLTextAreaElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2517,7 +2517,7 @@ pub fn HTMLTextAreaElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLTextAreaElement::nextElementSibling(Self) -> Element?
 pub fn HTMLTextAreaElement::nextSibling(Self) -> Node?
 pub fn HTMLTextAreaElement::nodeName(Self) -> String
-pub fn HTMLTextAreaElement::nodeType(Self) -> Int
+pub fn HTMLTextAreaElement::nodeType(Self) -> Int32
 pub fn HTMLTextAreaElement::nodeValue(Self) -> String?
 pub fn HTMLTextAreaElement::normalize(Self) -> Unit
 pub fn HTMLTextAreaElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2539,11 +2539,11 @@ pub fn HTMLTextAreaElement::removeEventListener(Self, String, (@js_core.Any) -> 
 pub fn HTMLTextAreaElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLTextAreaElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLTextAreaElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLTextAreaElement::scrollHeight(Self) -> Int
+pub fn HTMLTextAreaElement::scrollHeight(Self) -> Int32
 pub fn HTMLTextAreaElement::scrollIntoView(Self) -> Unit
-pub fn HTMLTextAreaElement::scrollLeft(Self) -> Int
-pub fn HTMLTextAreaElement::scrollTop(Self) -> Int
-pub fn HTMLTextAreaElement::scrollWidth(Self) -> Int
+pub fn HTMLTextAreaElement::scrollLeft(Self) -> Int32
+pub fn HTMLTextAreaElement::scrollTop(Self) -> Int32
+pub fn HTMLTextAreaElement::scrollWidth(Self) -> Int32
 pub fn HTMLTextAreaElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLTextAreaElement::setClassName(Self, String) -> Unit
 pub fn HTMLTextAreaElement::setId(Self, String) -> Unit
@@ -2551,8 +2551,8 @@ pub fn HTMLTextAreaElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLTextAreaElement::setInnerText(Self, String) -> Unit
 pub fn HTMLTextAreaElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLTextAreaElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLTextAreaElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLTextAreaElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLTextAreaElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLTextAreaElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLTextAreaElement::setTextContent(Self, String) -> Unit
 pub fn HTMLTextAreaElement::tagName(Self) -> String
 pub fn HTMLTextAreaElement::textContent(Self) -> String
@@ -2575,16 +2575,16 @@ pub fn HTMLUListElement::cast_from_element(Element) -> Self
 pub fn HTMLUListElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn HTMLUListElement::cast_from_html_element(HTMLElement) -> Self
 pub fn HTMLUListElement::cast_from_node(Node) -> Self
-pub fn HTMLUListElement::childElementCount(Self) -> Int
+pub fn HTMLUListElement::childElementCount(Self) -> Int32
 pub fn HTMLUListElement::childNodes(Self) -> Array[Node]
 pub fn HTMLUListElement::children(Self) -> Array[Element]
 pub fn HTMLUListElement::className(Self) -> String
 pub fn HTMLUListElement::click(Self) -> Unit
-pub fn HTMLUListElement::clientHeight(Self) -> Int
-pub fn HTMLUListElement::clientWidth(Self) -> Int
+pub fn HTMLUListElement::clientHeight(Self) -> Int32
+pub fn HTMLUListElement::clientWidth(Self) -> Int32
 pub fn HTMLUListElement::cloneNode(Self, Bool) -> Node
 pub fn HTMLUListElement::closest(Self, String) -> Element?
-pub fn HTMLUListElement::compareDocumentPosition(Self, Node) -> Int
+pub fn HTMLUListElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn HTMLUListElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn HTMLUListElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -2616,7 +2616,7 @@ pub fn HTMLUListElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn HTMLUListElement::nextElementSibling(Self) -> Element?
 pub fn HTMLUListElement::nextSibling(Self) -> Node?
 pub fn HTMLUListElement::nodeName(Self) -> String
-pub fn HTMLUListElement::nodeType(Self) -> Int
+pub fn HTMLUListElement::nodeType(Self) -> Int32
 pub fn HTMLUListElement::nodeValue(Self) -> String?
 pub fn HTMLUListElement::normalize(Self) -> Unit
 pub fn HTMLUListElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2638,11 +2638,11 @@ pub fn HTMLUListElement::removeEventListener(Self, String, (@js_core.Any) -> Uni
 pub fn HTMLUListElement::replaceChild(Self, Node, Node) -> Node
 pub fn HTMLUListElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn HTMLUListElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn HTMLUListElement::scrollHeight(Self) -> Int
+pub fn HTMLUListElement::scrollHeight(Self) -> Int32
 pub fn HTMLUListElement::scrollIntoView(Self) -> Unit
-pub fn HTMLUListElement::scrollLeft(Self) -> Int
-pub fn HTMLUListElement::scrollTop(Self) -> Int
-pub fn HTMLUListElement::scrollWidth(Self) -> Int
+pub fn HTMLUListElement::scrollLeft(Self) -> Int32
+pub fn HTMLUListElement::scrollTop(Self) -> Int32
+pub fn HTMLUListElement::scrollWidth(Self) -> Int32
 pub fn HTMLUListElement::setAttribute(Self, String, String) -> Unit
 pub fn HTMLUListElement::setClassName(Self, String) -> Unit
 pub fn HTMLUListElement::setId(Self, String) -> Unit
@@ -2650,8 +2650,8 @@ pub fn HTMLUListElement::setInnerHTML(Self, String) -> Unit
 pub fn HTMLUListElement::setInnerText(Self, String) -> Unit
 pub fn HTMLUListElement::setNodeValue(Self, String?) -> Unit
 pub fn HTMLUListElement::setOuterHTML(Self, String) -> Unit
-pub fn HTMLUListElement::setScrollLeft(Self, Int) -> Unit
-pub fn HTMLUListElement::setScrollTop(Self, Int) -> Unit
+pub fn HTMLUListElement::setScrollLeft(Self, Int32) -> Unit
+pub fn HTMLUListElement::setScrollTop(Self, Int32) -> Unit
 pub fn HTMLUListElement::setTextContent(Self, String) -> Unit
 pub fn HTMLUListElement::tagName(Self) -> String
 pub fn HTMLUListElement::textContent(Self) -> String
@@ -2693,14 +2693,14 @@ pub fn InputEvent::target(Self) -> Element
 pub(all) struct KeyboardEvent {
   key : String
   code : String
-  keyCode : Int
-  which : Int
+  keyCode : Int32
+  which : Int32
   ctrlKey : Bool
   altKey : Bool
   shiftKey : Bool
   metaKey : Bool
   repeat : Bool
-  location : Int
+  location : Int32
   isComposing : Bool
 }
 pub fn KeyboardEvent::as_any(Self) -> @js_core.Any
@@ -2755,8 +2755,8 @@ pub(all) struct MouseEvent {
   pageY : Double
   movementX : Double
   movementY : Double
-  button : Int
-  buttons : Int
+  button : Int32
+  buttons : Int32
   ctrlKey : Bool
   shiftKey : Bool
   altKey : Bool
@@ -2785,7 +2785,7 @@ pub fn Node::as_event_target(Self) -> @event.EventTarget
 pub fn Node::cast_from_event_target(@event.EventTarget) -> Self
 pub fn Node::childNodes(Self) -> Array[Self]
 pub fn Node::cloneNode(Self, Bool) -> Self
-pub fn Node::compareDocumentPosition(Self, Self) -> Int
+pub fn Node::compareDocumentPosition(Self, Self) -> Int32
 pub fn Node::contains(Self, Self?) -> Bool
 #alias(dispatch_event)
 pub fn Node::dispatchEvent(Self, @event.Event) -> Bool
@@ -2800,7 +2800,7 @@ pub fn Node::lastChild(Self) -> Self?
 pub fn Node::moveBefore(Self, Self, Self?) -> Unit
 pub fn Node::nextSibling(Self) -> Self?
 pub fn Node::nodeName(Self) -> String
-pub fn Node::nodeType(Self) -> Int
+pub fn Node::nodeType(Self) -> Int32
 pub fn Node::nodeValue(Self) -> String?
 pub fn Node::normalize(Self) -> Unit
 pub fn Node::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2832,7 +2832,7 @@ pub fn PageTransitionEvent::target(Self) -> Element
 pub impl Show for PageTransitionEvent
 
 pub(all) struct PointerEvent {
-  pointerId : Int
+  pointerId : Int32
   width : Double
   height : Double
   pressure : Double
@@ -2889,15 +2889,15 @@ pub fn SVGCircleElement::cast_from_element(Element) -> Self
 pub fn SVGCircleElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGCircleElement::cast_from_node(Node) -> Self
 pub fn SVGCircleElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGCircleElement::childElementCount(Self) -> Int
+pub fn SVGCircleElement::childElementCount(Self) -> Int32
 pub fn SVGCircleElement::childNodes(Self) -> Array[Node]
 pub fn SVGCircleElement::children(Self) -> Array[Element]
 pub fn SVGCircleElement::className(Self) -> String
-pub fn SVGCircleElement::clientHeight(Self) -> Int
-pub fn SVGCircleElement::clientWidth(Self) -> Int
+pub fn SVGCircleElement::clientHeight(Self) -> Int32
+pub fn SVGCircleElement::clientWidth(Self) -> Int32
 pub fn SVGCircleElement::cloneNode(Self, Bool) -> Node
 pub fn SVGCircleElement::closest(Self, String) -> Element?
-pub fn SVGCircleElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGCircleElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGCircleElement::contains(Self, Node?) -> Bool
 pub fn SVGCircleElement::cx(Self) -> Double
 pub fn SVGCircleElement::cy(Self) -> Double
@@ -2929,7 +2929,7 @@ pub fn SVGCircleElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGCircleElement::nextElementSibling(Self) -> Element?
 pub fn SVGCircleElement::nextSibling(Self) -> Node?
 pub fn SVGCircleElement::nodeName(Self) -> String
-pub fn SVGCircleElement::nodeType(Self) -> Int
+pub fn SVGCircleElement::nodeType(Self) -> Int32
 pub fn SVGCircleElement::nodeValue(Self) -> String?
 pub fn SVGCircleElement::normalize(Self) -> Unit
 pub fn SVGCircleElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -2952,19 +2952,19 @@ pub fn SVGCircleElement::removeEventListener(Self, String, (@js_core.Any) -> Uni
 pub fn SVGCircleElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGCircleElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGCircleElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGCircleElement::scrollHeight(Self) -> Int
+pub fn SVGCircleElement::scrollHeight(Self) -> Int32
 pub fn SVGCircleElement::scrollIntoView(Self) -> Unit
-pub fn SVGCircleElement::scrollLeft(Self) -> Int
-pub fn SVGCircleElement::scrollTop(Self) -> Int
-pub fn SVGCircleElement::scrollWidth(Self) -> Int
+pub fn SVGCircleElement::scrollLeft(Self) -> Int32
+pub fn SVGCircleElement::scrollTop(Self) -> Int32
+pub fn SVGCircleElement::scrollWidth(Self) -> Int32
 pub fn SVGCircleElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGCircleElement::setClassName(Self, String) -> Unit
 pub fn SVGCircleElement::setId(Self, String) -> Unit
 pub fn SVGCircleElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGCircleElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGCircleElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGCircleElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGCircleElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGCircleElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGCircleElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGCircleElement::setTextContent(Self, String) -> Unit
 pub fn SVGCircleElement::tagName(Self) -> String
 pub fn SVGCircleElement::textContent(Self) -> String
@@ -2985,15 +2985,15 @@ pub fn SVGElement::before(Self, FixedArray[Node]) -> Unit
 pub fn SVGElement::cast_from_element(Element) -> Self
 pub fn SVGElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGElement::cast_from_node(Node) -> Self
-pub fn SVGElement::childElementCount(Self) -> Int
+pub fn SVGElement::childElementCount(Self) -> Int32
 pub fn SVGElement::childNodes(Self) -> Array[Node]
 pub fn SVGElement::children(Self) -> Array[Element]
 pub fn SVGElement::className(Self) -> String
-pub fn SVGElement::clientHeight(Self) -> Int
-pub fn SVGElement::clientWidth(Self) -> Int
+pub fn SVGElement::clientHeight(Self) -> Int32
+pub fn SVGElement::clientWidth(Self) -> Int32
 pub fn SVGElement::cloneNode(Self, Bool) -> Node
 pub fn SVGElement::closest(Self, String) -> Element?
-pub fn SVGElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3023,7 +3023,7 @@ pub fn SVGElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGElement::nextElementSibling(Self) -> Element?
 pub fn SVGElement::nextSibling(Self) -> Node?
 pub fn SVGElement::nodeName(Self) -> String
-pub fn SVGElement::nodeType(Self) -> Int
+pub fn SVGElement::nodeType(Self) -> Int32
 pub fn SVGElement::nodeValue(Self) -> String?
 pub fn SVGElement::normalize(Self) -> Unit
 pub fn SVGElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3045,19 +3045,19 @@ pub fn SVGElement::removeEventListener(Self, String, (@js_core.Any) -> Unit, cap
 pub fn SVGElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGElement::scrollHeight(Self) -> Int
+pub fn SVGElement::scrollHeight(Self) -> Int32
 pub fn SVGElement::scrollIntoView(Self) -> Unit
-pub fn SVGElement::scrollLeft(Self) -> Int
-pub fn SVGElement::scrollTop(Self) -> Int
-pub fn SVGElement::scrollWidth(Self) -> Int
+pub fn SVGElement::scrollLeft(Self) -> Int32
+pub fn SVGElement::scrollTop(Self) -> Int32
+pub fn SVGElement::scrollWidth(Self) -> Int32
 pub fn SVGElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGElement::setClassName(Self, String) -> Unit
 pub fn SVGElement::setId(Self, String) -> Unit
 pub fn SVGElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGElement::setTextContent(Self, String) -> Unit
 pub fn SVGElement::tagName(Self) -> String
 pub fn SVGElement::textContent(Self) -> String
@@ -3095,15 +3095,15 @@ pub fn SVGGElement::cast_from_element(Element) -> Self
 pub fn SVGGElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGGElement::cast_from_node(Node) -> Self
 pub fn SVGGElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGGElement::childElementCount(Self) -> Int
+pub fn SVGGElement::childElementCount(Self) -> Int32
 pub fn SVGGElement::childNodes(Self) -> Array[Node]
 pub fn SVGGElement::children(Self) -> Array[Element]
 pub fn SVGGElement::className(Self) -> String
-pub fn SVGGElement::clientHeight(Self) -> Int
-pub fn SVGGElement::clientWidth(Self) -> Int
+pub fn SVGGElement::clientHeight(Self) -> Int32
+pub fn SVGGElement::clientWidth(Self) -> Int32
 pub fn SVGGElement::cloneNode(Self, Bool) -> Node
 pub fn SVGGElement::closest(Self, String) -> Element?
-pub fn SVGGElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGGElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGGElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGGElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3133,7 +3133,7 @@ pub fn SVGGElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGGElement::nextElementSibling(Self) -> Element?
 pub fn SVGGElement::nextSibling(Self) -> Node?
 pub fn SVGGElement::nodeName(Self) -> String
-pub fn SVGGElement::nodeType(Self) -> Int
+pub fn SVGGElement::nodeType(Self) -> Int32
 pub fn SVGGElement::nodeValue(Self) -> String?
 pub fn SVGGElement::normalize(Self) -> Unit
 pub fn SVGGElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3155,19 +3155,19 @@ pub fn SVGGElement::removeEventListener(Self, String, (@js_core.Any) -> Unit, ca
 pub fn SVGGElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGGElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGGElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGGElement::scrollHeight(Self) -> Int
+pub fn SVGGElement::scrollHeight(Self) -> Int32
 pub fn SVGGElement::scrollIntoView(Self) -> Unit
-pub fn SVGGElement::scrollLeft(Self) -> Int
-pub fn SVGGElement::scrollTop(Self) -> Int
-pub fn SVGGElement::scrollWidth(Self) -> Int
+pub fn SVGGElement::scrollLeft(Self) -> Int32
+pub fn SVGGElement::scrollTop(Self) -> Int32
+pub fn SVGGElement::scrollWidth(Self) -> Int32
 pub fn SVGGElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGGElement::setClassName(Self, String) -> Unit
 pub fn SVGGElement::setId(Self, String) -> Unit
 pub fn SVGGElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGGElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGGElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGGElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGGElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGGElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGGElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGGElement::setTextContent(Self, String) -> Unit
 pub fn SVGGElement::tagName(Self) -> String
 pub fn SVGGElement::textContent(Self) -> String
@@ -3218,15 +3218,15 @@ pub fn SVGLineElement::cast_from_element(Element) -> Self
 pub fn SVGLineElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGLineElement::cast_from_node(Node) -> Self
 pub fn SVGLineElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGLineElement::childElementCount(Self) -> Int
+pub fn SVGLineElement::childElementCount(Self) -> Int32
 pub fn SVGLineElement::childNodes(Self) -> Array[Node]
 pub fn SVGLineElement::children(Self) -> Array[Element]
 pub fn SVGLineElement::className(Self) -> String
-pub fn SVGLineElement::clientHeight(Self) -> Int
-pub fn SVGLineElement::clientWidth(Self) -> Int
+pub fn SVGLineElement::clientHeight(Self) -> Int32
+pub fn SVGLineElement::clientWidth(Self) -> Int32
 pub fn SVGLineElement::cloneNode(Self, Bool) -> Node
 pub fn SVGLineElement::closest(Self, String) -> Element?
-pub fn SVGLineElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGLineElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGLineElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGLineElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3256,7 +3256,7 @@ pub fn SVGLineElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGLineElement::nextElementSibling(Self) -> Element?
 pub fn SVGLineElement::nextSibling(Self) -> Node?
 pub fn SVGLineElement::nodeName(Self) -> String
-pub fn SVGLineElement::nodeType(Self) -> Int
+pub fn SVGLineElement::nodeType(Self) -> Int32
 pub fn SVGLineElement::nodeValue(Self) -> String?
 pub fn SVGLineElement::normalize(Self) -> Unit
 pub fn SVGLineElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3278,19 +3278,19 @@ pub fn SVGLineElement::removeEventListener(Self, String, (@js_core.Any) -> Unit,
 pub fn SVGLineElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGLineElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGLineElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGLineElement::scrollHeight(Self) -> Int
+pub fn SVGLineElement::scrollHeight(Self) -> Int32
 pub fn SVGLineElement::scrollIntoView(Self) -> Unit
-pub fn SVGLineElement::scrollLeft(Self) -> Int
-pub fn SVGLineElement::scrollTop(Self) -> Int
-pub fn SVGLineElement::scrollWidth(Self) -> Int
+pub fn SVGLineElement::scrollLeft(Self) -> Int32
+pub fn SVGLineElement::scrollTop(Self) -> Int32
+pub fn SVGLineElement::scrollWidth(Self) -> Int32
 pub fn SVGLineElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGLineElement::setClassName(Self, String) -> Unit
 pub fn SVGLineElement::setId(Self, String) -> Unit
 pub fn SVGLineElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGLineElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGLineElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGLineElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGLineElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGLineElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGLineElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGLineElement::setTextContent(Self, String) -> Unit
 pub fn SVGLineElement::tagName(Self) -> String
 pub fn SVGLineElement::textContent(Self) -> String
@@ -3344,15 +3344,15 @@ pub fn SVGPathElement::cast_from_element(Element) -> Self
 pub fn SVGPathElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGPathElement::cast_from_node(Node) -> Self
 pub fn SVGPathElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGPathElement::childElementCount(Self) -> Int
+pub fn SVGPathElement::childElementCount(Self) -> Int32
 pub fn SVGPathElement::childNodes(Self) -> Array[Node]
 pub fn SVGPathElement::children(Self) -> Array[Element]
 pub fn SVGPathElement::className(Self) -> String
-pub fn SVGPathElement::clientHeight(Self) -> Int
-pub fn SVGPathElement::clientWidth(Self) -> Int
+pub fn SVGPathElement::clientHeight(Self) -> Int32
+pub fn SVGPathElement::clientWidth(Self) -> Int32
 pub fn SVGPathElement::cloneNode(Self, Bool) -> Node
 pub fn SVGPathElement::closest(Self, String) -> Element?
-pub fn SVGPathElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGPathElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGPathElement::contains(Self, Node?) -> Bool
 pub fn SVGPathElement::d(Self) -> String
 #alias(dispatch_event)
@@ -3384,7 +3384,7 @@ pub fn SVGPathElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGPathElement::nextElementSibling(Self) -> Element?
 pub fn SVGPathElement::nextSibling(Self) -> Node?
 pub fn SVGPathElement::nodeName(Self) -> String
-pub fn SVGPathElement::nodeType(Self) -> Int
+pub fn SVGPathElement::nodeType(Self) -> Int32
 pub fn SVGPathElement::nodeValue(Self) -> String?
 pub fn SVGPathElement::normalize(Self) -> Unit
 pub fn SVGPathElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3406,19 +3406,19 @@ pub fn SVGPathElement::removeEventListener(Self, String, (@js_core.Any) -> Unit,
 pub fn SVGPathElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGPathElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGPathElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGPathElement::scrollHeight(Self) -> Int
+pub fn SVGPathElement::scrollHeight(Self) -> Int32
 pub fn SVGPathElement::scrollIntoView(Self) -> Unit
-pub fn SVGPathElement::scrollLeft(Self) -> Int
-pub fn SVGPathElement::scrollTop(Self) -> Int
-pub fn SVGPathElement::scrollWidth(Self) -> Int
+pub fn SVGPathElement::scrollLeft(Self) -> Int32
+pub fn SVGPathElement::scrollTop(Self) -> Int32
+pub fn SVGPathElement::scrollWidth(Self) -> Int32
 pub fn SVGPathElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGPathElement::setClassName(Self, String) -> Unit
 pub fn SVGPathElement::setId(Self, String) -> Unit
 pub fn SVGPathElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGPathElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGPathElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGPathElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGPathElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGPathElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGPathElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGPathElement::setTextContent(Self, String) -> Unit
 pub fn SVGPathElement::tagName(Self) -> String
 pub fn SVGPathElement::textContent(Self) -> String
@@ -3451,15 +3451,15 @@ pub fn SVGPolygonElement::cast_from_element(Element) -> Self
 pub fn SVGPolygonElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGPolygonElement::cast_from_node(Node) -> Self
 pub fn SVGPolygonElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGPolygonElement::childElementCount(Self) -> Int
+pub fn SVGPolygonElement::childElementCount(Self) -> Int32
 pub fn SVGPolygonElement::childNodes(Self) -> Array[Node]
 pub fn SVGPolygonElement::children(Self) -> Array[Element]
 pub fn SVGPolygonElement::className(Self) -> String
-pub fn SVGPolygonElement::clientHeight(Self) -> Int
-pub fn SVGPolygonElement::clientWidth(Self) -> Int
+pub fn SVGPolygonElement::clientHeight(Self) -> Int32
+pub fn SVGPolygonElement::clientWidth(Self) -> Int32
 pub fn SVGPolygonElement::cloneNode(Self, Bool) -> Node
 pub fn SVGPolygonElement::closest(Self, String) -> Element?
-pub fn SVGPolygonElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGPolygonElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGPolygonElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGPolygonElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3489,7 +3489,7 @@ pub fn SVGPolygonElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGPolygonElement::nextElementSibling(Self) -> Element?
 pub fn SVGPolygonElement::nextSibling(Self) -> Node?
 pub fn SVGPolygonElement::nodeName(Self) -> String
-pub fn SVGPolygonElement::nodeType(Self) -> Int
+pub fn SVGPolygonElement::nodeType(Self) -> Int32
 pub fn SVGPolygonElement::nodeValue(Self) -> String?
 pub fn SVGPolygonElement::normalize(Self) -> Unit
 pub fn SVGPolygonElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3511,19 +3511,19 @@ pub fn SVGPolygonElement::removeEventListener(Self, String, (@js_core.Any) -> Un
 pub fn SVGPolygonElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGPolygonElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGPolygonElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGPolygonElement::scrollHeight(Self) -> Int
+pub fn SVGPolygonElement::scrollHeight(Self) -> Int32
 pub fn SVGPolygonElement::scrollIntoView(Self) -> Unit
-pub fn SVGPolygonElement::scrollLeft(Self) -> Int
-pub fn SVGPolygonElement::scrollTop(Self) -> Int
-pub fn SVGPolygonElement::scrollWidth(Self) -> Int
+pub fn SVGPolygonElement::scrollLeft(Self) -> Int32
+pub fn SVGPolygonElement::scrollTop(Self) -> Int32
+pub fn SVGPolygonElement::scrollWidth(Self) -> Int32
 pub fn SVGPolygonElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGPolygonElement::setClassName(Self, String) -> Unit
 pub fn SVGPolygonElement::setId(Self, String) -> Unit
 pub fn SVGPolygonElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGPolygonElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGPolygonElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGPolygonElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGPolygonElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGPolygonElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGPolygonElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGPolygonElement::setTextContent(Self, String) -> Unit
 pub fn SVGPolygonElement::tagName(Self) -> String
 pub fn SVGPolygonElement::textContent(Self) -> String
@@ -3547,15 +3547,15 @@ pub fn SVGPolylineElement::cast_from_element(Element) -> Self
 pub fn SVGPolylineElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGPolylineElement::cast_from_node(Node) -> Self
 pub fn SVGPolylineElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGPolylineElement::childElementCount(Self) -> Int
+pub fn SVGPolylineElement::childElementCount(Self) -> Int32
 pub fn SVGPolylineElement::childNodes(Self) -> Array[Node]
 pub fn SVGPolylineElement::children(Self) -> Array[Element]
 pub fn SVGPolylineElement::className(Self) -> String
-pub fn SVGPolylineElement::clientHeight(Self) -> Int
-pub fn SVGPolylineElement::clientWidth(Self) -> Int
+pub fn SVGPolylineElement::clientHeight(Self) -> Int32
+pub fn SVGPolylineElement::clientWidth(Self) -> Int32
 pub fn SVGPolylineElement::cloneNode(Self, Bool) -> Node
 pub fn SVGPolylineElement::closest(Self, String) -> Element?
-pub fn SVGPolylineElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGPolylineElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGPolylineElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGPolylineElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3585,7 +3585,7 @@ pub fn SVGPolylineElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGPolylineElement::nextElementSibling(Self) -> Element?
 pub fn SVGPolylineElement::nextSibling(Self) -> Node?
 pub fn SVGPolylineElement::nodeName(Self) -> String
-pub fn SVGPolylineElement::nodeType(Self) -> Int
+pub fn SVGPolylineElement::nodeType(Self) -> Int32
 pub fn SVGPolylineElement::nodeValue(Self) -> String?
 pub fn SVGPolylineElement::normalize(Self) -> Unit
 pub fn SVGPolylineElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3607,19 +3607,19 @@ pub fn SVGPolylineElement::removeEventListener(Self, String, (@js_core.Any) -> U
 pub fn SVGPolylineElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGPolylineElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGPolylineElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGPolylineElement::scrollHeight(Self) -> Int
+pub fn SVGPolylineElement::scrollHeight(Self) -> Int32
 pub fn SVGPolylineElement::scrollIntoView(Self) -> Unit
-pub fn SVGPolylineElement::scrollLeft(Self) -> Int
-pub fn SVGPolylineElement::scrollTop(Self) -> Int
-pub fn SVGPolylineElement::scrollWidth(Self) -> Int
+pub fn SVGPolylineElement::scrollLeft(Self) -> Int32
+pub fn SVGPolylineElement::scrollTop(Self) -> Int32
+pub fn SVGPolylineElement::scrollWidth(Self) -> Int32
 pub fn SVGPolylineElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGPolylineElement::setClassName(Self, String) -> Unit
 pub fn SVGPolylineElement::setId(Self, String) -> Unit
 pub fn SVGPolylineElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGPolylineElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGPolylineElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGPolylineElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGPolylineElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGPolylineElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGPolylineElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGPolylineElement::setTextContent(Self, String) -> Unit
 pub fn SVGPolylineElement::tagName(Self) -> String
 pub fn SVGPolylineElement::textContent(Self) -> String
@@ -3655,15 +3655,15 @@ pub fn SVGRectElement::cast_from_element(Element) -> Self
 pub fn SVGRectElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGRectElement::cast_from_node(Node) -> Self
 pub fn SVGRectElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGRectElement::childElementCount(Self) -> Int
+pub fn SVGRectElement::childElementCount(Self) -> Int32
 pub fn SVGRectElement::childNodes(Self) -> Array[Node]
 pub fn SVGRectElement::children(Self) -> Array[Element]
 pub fn SVGRectElement::className(Self) -> String
-pub fn SVGRectElement::clientHeight(Self) -> Int
-pub fn SVGRectElement::clientWidth(Self) -> Int
+pub fn SVGRectElement::clientHeight(Self) -> Int32
+pub fn SVGRectElement::clientWidth(Self) -> Int32
 pub fn SVGRectElement::cloneNode(Self, Bool) -> Node
 pub fn SVGRectElement::closest(Self, String) -> Element?
-pub fn SVGRectElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGRectElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGRectElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGRectElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3694,7 +3694,7 @@ pub fn SVGRectElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGRectElement::nextElementSibling(Self) -> Element?
 pub fn SVGRectElement::nextSibling(Self) -> Node?
 pub fn SVGRectElement::nodeName(Self) -> String
-pub fn SVGRectElement::nodeType(Self) -> Int
+pub fn SVGRectElement::nodeType(Self) -> Int32
 pub fn SVGRectElement::nodeValue(Self) -> String?
 pub fn SVGRectElement::normalize(Self) -> Unit
 pub fn SVGRectElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3716,19 +3716,19 @@ pub fn SVGRectElement::removeEventListener(Self, String, (@js_core.Any) -> Unit,
 pub fn SVGRectElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGRectElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGRectElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGRectElement::scrollHeight(Self) -> Int
+pub fn SVGRectElement::scrollHeight(Self) -> Int32
 pub fn SVGRectElement::scrollIntoView(Self) -> Unit
-pub fn SVGRectElement::scrollLeft(Self) -> Int
-pub fn SVGRectElement::scrollTop(Self) -> Int
-pub fn SVGRectElement::scrollWidth(Self) -> Int
+pub fn SVGRectElement::scrollLeft(Self) -> Int32
+pub fn SVGRectElement::scrollTop(Self) -> Int32
+pub fn SVGRectElement::scrollWidth(Self) -> Int32
 pub fn SVGRectElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGRectElement::setClassName(Self, String) -> Unit
 pub fn SVGRectElement::setId(Self, String) -> Unit
 pub fn SVGRectElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGRectElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGRectElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGRectElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGRectElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGRectElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGRectElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGRectElement::setTextContent(Self, String) -> Unit
 pub fn SVGRectElement::tagName(Self) -> String
 pub fn SVGRectElement::textContent(Self) -> String
@@ -3754,15 +3754,15 @@ pub fn SVGSVGElement::cast_from_element(Element) -> Self
 pub fn SVGSVGElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGSVGElement::cast_from_node(Node) -> Self
 pub fn SVGSVGElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGSVGElement::childElementCount(Self) -> Int
+pub fn SVGSVGElement::childElementCount(Self) -> Int32
 pub fn SVGSVGElement::childNodes(Self) -> Array[Node]
 pub fn SVGSVGElement::children(Self) -> Array[Element]
 pub fn SVGSVGElement::className(Self) -> String
-pub fn SVGSVGElement::clientHeight(Self) -> Int
-pub fn SVGSVGElement::clientWidth(Self) -> Int
+pub fn SVGSVGElement::clientHeight(Self) -> Int32
+pub fn SVGSVGElement::clientWidth(Self) -> Int32
 pub fn SVGSVGElement::cloneNode(Self, Bool) -> Node
 pub fn SVGSVGElement::closest(Self, String) -> Element?
-pub fn SVGSVGElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGSVGElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGSVGElement::contains(Self, Node?) -> Bool
 pub fn SVGSVGElement::createSVGAngle(Self) -> @js_core.Any
 pub fn SVGSVGElement::createSVGLength(Self) -> @js_core.Any
@@ -3800,7 +3800,7 @@ pub fn SVGSVGElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGSVGElement::nextElementSibling(Self) -> Element?
 pub fn SVGSVGElement::nextSibling(Self) -> Node?
 pub fn SVGSVGElement::nodeName(Self) -> String
-pub fn SVGSVGElement::nodeType(Self) -> Int
+pub fn SVGSVGElement::nodeType(Self) -> Int32
 pub fn SVGSVGElement::nodeValue(Self) -> String?
 pub fn SVGSVGElement::normalize(Self) -> Unit
 pub fn SVGSVGElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3822,19 +3822,19 @@ pub fn SVGSVGElement::removeEventListener(Self, String, (@js_core.Any) -> Unit, 
 pub fn SVGSVGElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGSVGElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGSVGElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGSVGElement::scrollHeight(Self) -> Int
+pub fn SVGSVGElement::scrollHeight(Self) -> Int32
 pub fn SVGSVGElement::scrollIntoView(Self) -> Unit
-pub fn SVGSVGElement::scrollLeft(Self) -> Int
-pub fn SVGSVGElement::scrollTop(Self) -> Int
-pub fn SVGSVGElement::scrollWidth(Self) -> Int
+pub fn SVGSVGElement::scrollLeft(Self) -> Int32
+pub fn SVGSVGElement::scrollTop(Self) -> Int32
+pub fn SVGSVGElement::scrollWidth(Self) -> Int32
 pub fn SVGSVGElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGSVGElement::setClassName(Self, String) -> Unit
 pub fn SVGSVGElement::setId(Self, String) -> Unit
 pub fn SVGSVGElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGSVGElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGSVGElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGSVGElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGSVGElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGSVGElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGSVGElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGSVGElement::setTextContent(Self, String) -> Unit
 pub fn SVGSVGElement::tagName(Self) -> String
 pub fn SVGSVGElement::textContent(Self) -> String
@@ -3859,15 +3859,15 @@ pub fn SVGTextElement::cast_from_element(Element) -> Self
 pub fn SVGTextElement::cast_from_event_target(@event.EventTarget) -> Self
 pub fn SVGTextElement::cast_from_node(Node) -> Self
 pub fn SVGTextElement::cast_from_svg_element(SVGElement) -> Self
-pub fn SVGTextElement::childElementCount(Self) -> Int
+pub fn SVGTextElement::childElementCount(Self) -> Int32
 pub fn SVGTextElement::childNodes(Self) -> Array[Node]
 pub fn SVGTextElement::children(Self) -> Array[Element]
 pub fn SVGTextElement::className(Self) -> String
-pub fn SVGTextElement::clientHeight(Self) -> Int
-pub fn SVGTextElement::clientWidth(Self) -> Int
+pub fn SVGTextElement::clientHeight(Self) -> Int32
+pub fn SVGTextElement::clientWidth(Self) -> Int32
 pub fn SVGTextElement::cloneNode(Self, Bool) -> Node
 pub fn SVGTextElement::closest(Self, String) -> Element?
-pub fn SVGTextElement::compareDocumentPosition(Self, Node) -> Int
+pub fn SVGTextElement::compareDocumentPosition(Self, Node) -> Int32
 pub fn SVGTextElement::contains(Self, Node?) -> Bool
 #alias(dispatch_event)
 pub fn SVGTextElement::dispatchEvent(Self, @event.Event) -> Bool
@@ -3897,7 +3897,7 @@ pub fn SVGTextElement::moveBefore(Self, Node, Node?) -> Unit
 pub fn SVGTextElement::nextElementSibling(Self) -> Element?
 pub fn SVGTextElement::nextSibling(Self) -> Node?
 pub fn SVGTextElement::nodeName(Self) -> String
-pub fn SVGTextElement::nodeType(Self) -> Int
+pub fn SVGTextElement::nodeType(Self) -> Int32
 pub fn SVGTextElement::nodeValue(Self) -> String?
 pub fn SVGTextElement::normalize(Self) -> Unit
 pub fn SVGTextElement::off(Self, String, (@js_core.Any) -> Unit, capture? : Bool) -> Unit
@@ -3919,19 +3919,19 @@ pub fn SVGTextElement::removeEventListener(Self, String, (@js_core.Any) -> Unit,
 pub fn SVGTextElement::replaceChild(Self, Node, Node) -> Node
 pub fn SVGTextElement::replaceChildren(Self, FixedArray[Node]) -> Unit
 pub fn SVGTextElement::replaceWith(Self, FixedArray[Node]) -> Unit
-pub fn SVGTextElement::scrollHeight(Self) -> Int
+pub fn SVGTextElement::scrollHeight(Self) -> Int32
 pub fn SVGTextElement::scrollIntoView(Self) -> Unit
-pub fn SVGTextElement::scrollLeft(Self) -> Int
-pub fn SVGTextElement::scrollTop(Self) -> Int
-pub fn SVGTextElement::scrollWidth(Self) -> Int
+pub fn SVGTextElement::scrollLeft(Self) -> Int32
+pub fn SVGTextElement::scrollTop(Self) -> Int32
+pub fn SVGTextElement::scrollWidth(Self) -> Int32
 pub fn SVGTextElement::setAttribute(Self, String, String) -> Unit
 pub fn SVGTextElement::setClassName(Self, String) -> Unit
 pub fn SVGTextElement::setId(Self, String) -> Unit
 pub fn SVGTextElement::setInnerHTML(Self, String) -> Unit
 pub fn SVGTextElement::setNodeValue(Self, String?) -> Unit
 pub fn SVGTextElement::setOuterHTML(Self, String) -> Unit
-pub fn SVGTextElement::setScrollLeft(Self, Int) -> Unit
-pub fn SVGTextElement::setScrollTop(Self, Int) -> Unit
+pub fn SVGTextElement::setScrollLeft(Self, Int32) -> Unit
+pub fn SVGTextElement::setScrollTop(Self, Int32) -> Unit
 pub fn SVGTextElement::setTextContent(Self, String) -> Unit
 pub fn SVGTextElement::tagName(Self) -> String
 pub fn SVGTextElement::textContent(Self) -> String
@@ -3986,7 +3986,7 @@ pub fn Text::as_event_target(Self) -> @event.EventTarget
 pub fn Text::as_node(Self) -> Node
 
 pub(all) struct Touch {
-  identifier : Int
+  identifier : Int32
   clientX : Double
   clientY : Double
   screenX : Double
@@ -4044,7 +4044,7 @@ pub(all) struct WheelEvent {
   deltaX : Double
   deltaY : Double
   deltaZ : Double
-  deltaMode : Int
+  deltaMode : Int32
 }
 pub fn WheelEvent::as_any(Self) -> @js_core.Any
 pub fn WheelEvent::bubbles(Self) -> Bool
@@ -4069,11 +4069,11 @@ pub fn Window::alert(Self, String) -> Unit
 pub fn Window::as_any(Self) -> @js_core.Any
 pub fn Window::as_event_target(Self) -> @event.EventTarget
 #alias(cancel_animation_frame)
-pub fn Window::cancelAnimationFrame(Self, Int) -> Unit
+pub fn Window::cancelAnimationFrame(Self, Int32) -> Unit
 #alias(clear_interval)
-pub fn Window::clearInterval(Self, Int) -> Unit
+pub fn Window::clearInterval(Self, Int32) -> Unit
 #alias(clear_timeout)
-pub fn Window::clearTimeout(Self, Int) -> Unit
+pub fn Window::clearTimeout(Self, Int32) -> Unit
 pub fn Window::close(Self) -> Unit
 pub fn Window::confirm(Self, String) -> Bool
 pub fn Window::console(Self) -> @js_core.Any
@@ -4091,9 +4091,9 @@ pub fn Window::history(Self) -> @history.History
 #alias(html_element_class)
 pub fn Window::htmlElementClass(Self) -> @js_core.Any
 #alias(inner_height)
-pub fn Window::innerHeight(Self) -> Int
+pub fn Window::innerHeight(Self) -> Int32
 #alias(inner_width)
-pub fn Window::innerWidth(Self) -> Int
+pub fn Window::innerWidth(Self) -> Int32
 #alias(local_storage)
 pub fn Window::localStorage(Self) -> @js_core.Any
 pub fn Window::location(Self) -> @js_core.Any
@@ -4102,19 +4102,19 @@ pub fn Window::matchMedia(Self, String) -> @js_core.Any
 pub fn Window::navigator(Self) -> @js_core.Any
 pub fn Window::open(Self, url? : String, target? : String, features? : String) -> Self?
 #alias(outer_height)
-pub fn Window::outerHeight(Self) -> Int
+pub fn Window::outerHeight(Self) -> Int32
 #alias(outer_width)
-pub fn Window::outerWidth(Self) -> Int
+pub fn Window::outerWidth(Self) -> Int32
 #alias(post_message)
 pub fn Window::postMessage(Self, @js_core.Any, String, transfer? : Array[@js_core.Any]) -> Unit
 pub fn Window::prompt(Self, String, default? : String) -> String?
 #alias(request_animation_frame)
-pub fn Window::requestAnimationFrame(Self, (Double) -> Unit) -> Int
+pub fn Window::requestAnimationFrame(Self, (Double) -> Unit) -> Int32
 pub fn Window::screen(Self) -> @js_core.Any
 #alias(scroll_by)
-pub fn Window::scrollBy(Self, Int, Int) -> Unit
+pub fn Window::scrollBy(Self, Int32, Int32) -> Unit
 #alias(scroll_to)
-pub fn Window::scrollTo(Self, Int, Int) -> Unit
+pub fn Window::scrollTo(Self, Int32, Int32) -> Unit
 #alias(scroll_x)
 pub fn Window::scrollX(Self) -> Double
 #alias(scroll_y)
@@ -4122,9 +4122,9 @@ pub fn Window::scrollY(Self) -> Double
 #alias(session_storage)
 pub fn Window::sessionStorage(Self) -> @js_core.Any
 #alias(set_interval)
-pub fn Window::setInterval(Self, () -> Unit, Int) -> Int
+pub fn Window::setInterval(Self, () -> Unit, Int32) -> Int32
 #alias(set_timeout)
-pub fn Window::setTimeout(Self, () -> Unit, Int) -> Int
+pub fn Window::setTimeout(Self, () -> Unit, Int32) -> Int32
 
 // Type aliases
 pub type ChangeEventHandler = (ChangeEvent) -> Unit

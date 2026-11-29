@@ -84,7 +84,7 @@ pub fn TestContext::diagnostic(self : Self, message : String) -> Unit {
 }
 
 ///|
-pub fn TestContext::plan(self : Self, count : Int) -> Unit {
+pub fn TestContext::plan(self : Self, count : Int32) -> Unit {
   self.as_any()._call("plan", [@core.any(count)]) |> ignore
 }
 
@@ -324,7 +324,7 @@ pub fn test_(
   skip? : Bool,
   todo? : Bool,
   only? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   f : async (TestContext) -> Unit,
 ) -> Unit {
   let options = @core.new_object()
@@ -350,7 +350,7 @@ pub fn it(
   skip? : String,
   todo? : String,
   only? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   f : async (TestContext) -> Unit,
 ) -> Unit {
   let options = @core.new_object()
@@ -376,7 +376,7 @@ pub fn describe(
   skip? : Bool,
   todo? : Bool,
   only? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   f : async (SuiteContext) -> Unit,
 ) -> Unit {
   let options = @core.new_object()
@@ -399,7 +399,7 @@ pub fn describe(
 
 ///|
 /// before(fn) - Run once before suite tests
-pub fn before(f : async () -> Unit, timeout? : Int) -> Unit {
+pub fn before(f : async () -> Unit, timeout? : Int32) -> Unit {
   let options = @core.new_object()
   if timeout is Some(t) {
     options._set("timeout", t |> @core.any)
@@ -409,7 +409,7 @@ pub fn before(f : async () -> Unit, timeout? : Int) -> Unit {
 
 ///|
 /// after(fn) - Run once after suite completion
-pub fn after(f : async () -> Unit, timeout? : Int) -> Unit {
+pub fn after(f : async () -> Unit, timeout? : Int32) -> Unit {
   let options = @core.new_object()
   if timeout is Some(t) {
     options._set("timeout", t |> @core.any)
@@ -419,7 +419,7 @@ pub fn after(f : async () -> Unit, timeout? : Int) -> Unit {
 
 ///|
 /// beforeEach(fn) - Run before each test
-pub fn beforeEach(f : async () -> Unit, timeout? : Int) -> Unit {
+pub fn beforeEach(f : async () -> Unit, timeout? : Int32) -> Unit {
   let options = @core.new_object()
   if timeout is Some(t) {
     options._set("timeout", t |> @core.any)
@@ -429,7 +429,7 @@ pub fn beforeEach(f : async () -> Unit, timeout? : Int) -> Unit {
 
 ///|
 /// afterEach(fn) - Run after each test
-pub fn afterEach(f : async () -> Unit, timeout? : Int) -> Unit {
+pub fn afterEach(f : async () -> Unit, timeout? : Int32) -> Unit {
   let options = @core.new_object()
   if timeout is Some(t) {
     options._set("timeout", t |> @core.any)

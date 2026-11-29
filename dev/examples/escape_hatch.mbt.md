@@ -133,7 +133,7 @@ test "create instances of unsupported classes" {
   map._call("set", ["key" |> @core.any, "value" |> @core.any]) |> ignore
   let value = map._call("get", ["key" |> @core.any])
   inspect(value, content="value")
-  let size : Int = @js.identity(map._get("size"))
+  let size : Int32 = @js.identity(map._get("size"))
   assert_eq(size, 1)
 }
 ```

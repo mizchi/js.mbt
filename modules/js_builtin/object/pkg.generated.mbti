@@ -23,7 +23,7 @@ pub fn Object::getOwnPropertyDescriptor(@js_core.Any, String) -> PropertyDescrip
 pub fn Object::getOwnPropertyDescriptors(@js_core.Any) -> @js_core.Any
 pub fn Object::getOwnPropertyNames(@js_core.Any) -> Array[String]
 pub fn Object::getOwnPropertySymbols(@js_core.Any) -> Array[@symbol.Symbol]
-pub fn[T] Object::groupBy(Array[T], (T, Int) -> String) -> @js_core.Any
+pub fn[T] Object::groupBy(Array[T], (T, Int32) -> String) -> @js_core.Any
 pub fn Object::hasOwnProperty(Self, String) -> Bool
 pub fn Object::isExtensible(Self) -> Bool
 pub fn Object::isExtensible_static(@js_core.Any) -> Bool

@@ -5,7 +5,7 @@
 
 ///|
 test "arch returns valid architecture" {
-  let architecture = arch()
+  let architecture = @os.arch()
   // Should be one of the valid architectures
   let valid = architecture == "arm" ||
     architecture == "arm64" ||
@@ -20,43 +20,43 @@ test "arch returns valid architecture" {
 
 ///|
 test "cpus returns array of CPU info" {
-  let cpus_array = cpus()
+  let cpus_array = @os.cpus()
   assert_true(cpus_array.length() > 0)
 }
 
 ///|
 test "endianness returns BE or LE" {
-  let end = endianness()
+  let end = @os.endianness()
   assert_true(end == "BE" || end == "LE")
 }
 
 ///|
 test "freemem returns positive number" {
-  let free = freemem()
+  let free = @os.freemem()
   assert_true(free > 0.0)
 }
 
 ///|
 test "homedir returns non-empty string" {
-  let home = homedir()
+  let home = @os.homedir()
   assert_true(home.length() > 0)
 }
 
 ///|
 test "hostname returns non-empty string" {
-  let host = hostname()
+  let host = @os.hostname()
   assert_true(host.length() > 0)
 }
 
 ///|
 test "loadavg returns array of 3 numbers" {
-  let avg = loadavg()
+  let avg = @os.loadavg()
   assert_true(avg.length() == 3)
 }
 
 ///|
 test "platform returns valid platform" {
-  let plat = platform()
+  let plat = @os.platform()
   let valid = plat == "aix" ||
     plat == "darwin" ||
     plat == "freebsd" ||
@@ -69,31 +69,31 @@ test "platform returns valid platform" {
 
 ///|
 test "release returns non-empty string" {
-  let rel = release()
+  let rel = @os.release()
   assert_true(rel.length() > 0)
 }
 
 ///|
 test "tmpdir returns non-empty string" {
-  let tmp = tmpdir()
+  let tmp = @os.tmpdir()
   assert_true(tmp.length() > 0)
 }
 
 ///|
 test "totalmem returns positive number" {
-  let total = totalmem()
+  let total = @os.totalmem()
   assert_true(total > 0.0)
 }
 
 ///|
 test "type returns non-empty string" {
-  let os_type = type_()
+  let os_type = @os.type_()
   assert_true(os_type.length() > 0)
 }
 
 ///|
 test "uptime returns positive number" {
-  let up = uptime()
+  let up = @os.uptime()
   assert_true(up > 0.0)
 }
 
@@ -105,13 +105,13 @@ test "userinfo returns object" {
 
 ///|
 test "version returns non-empty string" {
-  let ver = version()
+  let ver = @os.version()
   assert_true(ver.length() > 0)
 }
 
 ///|
 test "eol returns valid line ending" {
-  let line_end = eol()
+  let line_end = @os.eol()
   assert_true(line_end == "\n" || line_end == "\r\n")
 }
 
@@ -123,7 +123,7 @@ test "available_parallelism returns positive number" {
 
 ///|
 test "machine returns non-empty string" {
-  let mach = machine()
+  let mach = @os.machine()
   assert_true(mach.length() > 0)
 }
 

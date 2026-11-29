@@ -1,6 +1,6 @@
 ///|
 test "sqlite exec and prepare" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   let query =
     #|CREATE TABLE t3(x, y);
     #|INSERT INTO t3 VALUES ('a', 4), ('b', 5);
@@ -26,7 +26,7 @@ test "sqlite exec and prepare" {
 
 ///|
 test "node:sqlite aggregate" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   let query =
     #|CREATE TABLE t3(x, y);
     #|INSERT INTO t3 VALUES ('a', 4), ('b', 5);
@@ -46,7 +46,7 @@ test "node:sqlite aggregate" {
 
 ///|
 test "sqlite prepared statement with parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, age INTEGER)",
   )
@@ -68,7 +68,7 @@ test "sqlite prepared statement with parameters" {
 
 ///|
 test "sqlite named parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT, price REAL)",
   )
@@ -94,7 +94,7 @@ test "sqlite named parameters" {
 
 ///|
 test "sqlite get single row" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT)")
   database.exec("INSERT INTO settings VALUES ('theme', 'dark'), ('lang', 'en')")
   let stmt = database.prepare("SELECT value FROM settings WHERE key = ?")
@@ -107,7 +107,7 @@ test "sqlite get single row" {
 
 ///|
 test "sqlite iterate rows" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE numbers(value INTEGER)")
   database.exec("INSERT INTO numbers VALUES (1), (2), (3), (4), (5)")
   let stmt = database.prepare("SELECT value FROM numbers ORDER BY value")
@@ -115,7 +115,7 @@ test "sqlite iterate rows" {
   let mut sum = 0
   let mut count = 0
   for row in iter.iter() {
-    let value : Int = row["value"].cast()
+    let value : Int32 = row["value"].cast()
     sum += value
     count += 1
   }
@@ -126,14 +126,14 @@ test "sqlite iterate rows" {
 ///|
 #skip("custom function requires proper varargs handling")
 test "sqlite custom function" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.function(
     "double",
     fn(args) {
       if args.length() == 0 {
         return @core.any(0)
       }
-      let value : Int = args[0].cast()
+      let value : Int32 = args[0].cast()
       @core.any(value * 2)
     },
     varargs=true,
@@ -143,13 +143,13 @@ test "sqlite custom function" {
   let stmt = database.prepare("SELECT double(x) as doubled FROM nums")
   let results = stmt.all()
   assert_eq(results.length(), 3)
-  let first : Int = results[0]["doubled"].cast()
+  let first : Int32 = results[0]["doubled"].cast()
   assert_eq(first, 10)
 }
 
 ///|
 test "sqlite statement metadata" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE test(id INTEGER, name TEXT)")
   let stmt = database.prepare("SELECT id, name FROM test")
   let sql = stmt.sourceSQL()
@@ -160,7 +160,7 @@ test "sqlite statement metadata" {
 
 ///|
 test "sqlite isOpen and isTransaction" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   assert_true(database.isOpen())
   assert_false(database.isTransaction())
   database.exec("BEGIN TRANSACTION")
@@ -173,8 +173,8 @@ test "sqlite isOpen and isTransaction" {
 
 ///|
 test "sqlite session and changeset" {
-  let source_db = DatabaseSync(":memory:")
-  let target_db = DatabaseSync(":memory:")
+  let source_db = @sqlite.DatabaseSync(":memory:")
+  let target_db = @sqlite.DatabaseSync(":memory:")
   source_db.exec("CREATE TABLE data(key INTEGER PRIMARY KEY, value TEXT)")
   target_db.exec("CREATE TABLE data(key INTEGER PRIMARY KEY, value TEXT)")
   let session = source_db.createSession()
@@ -192,7 +192,7 @@ test "sqlite session and changeset" {
 
 ///|
 test "sqlite aggregate with window function" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     (
       #|CREATE TABLE sales(product TEXT, amount INTEGER);
@@ -214,7 +214,7 @@ test "sqlite aggregate with window function" {
 
 ///|
 test "sqlite type-safe anonymous parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT, price REAL, stock INT)",
   )
@@ -268,14 +268,14 @@ test "sqlite type-safe anonymous parameters" {
 
 ///|
 test "sqlite location" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   let location = database.location()
   assert_eq(location, None)
 }
 
 ///|
 test "sqlite with readBigInts option" {
-  let database = DatabaseSync(":memory:", readBigInts=true)
+  let database = @sqlite.DatabaseSync(":memory:", readBigInts=true)
   database.exec("CREATE TABLE big_numbers(value INTEGER)")
   database.exec("INSERT INTO big_numbers VALUES (9007199254740991)")
   let stmt = database.prepare("SELECT value FROM big_numbers")
@@ -292,7 +292,7 @@ test "sqlite constants" {
 
 ///|
 test "sqlite mixed type parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE mixed(id INTEGER, str TEXT, num REAL, flag INTEGER)",
   )
@@ -324,7 +324,7 @@ test "sqlite mixed type parameters" {
 
 ///|
 test "sqlite named and anonymous parameters together" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE events(id INTEGER, name TEXT, date TEXT, priority INTEGER)",
   )
@@ -360,7 +360,7 @@ test "sqlite named and anonymous parameters together" {
 
 ///|
 test "sqlite iterate with type-safe parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE scores(player TEXT, score INTEGER)")
   database.exec(
     "INSERT INTO scores VALUES ('Alice', 100), ('Bob', 150), ('Charlie', 120)",
@@ -388,7 +388,7 @@ test "sqlite iterate with type-safe parameters" {
 
 ///|
 test "sqlite get with complex named parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE employees(id INTEGER, name TEXT, salary REAL, department TEXT)",
   )
@@ -427,7 +427,7 @@ test "sqlite get with complex named parameters" {
 
 ///|
 test "sqlite empty parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE simple(id INTEGER PRIMARY KEY, value TEXT)")
   database.exec("INSERT INTO simple VALUES (1, 'test')")
   let stmt = database.prepare("SELECT * FROM simple")
@@ -440,11 +440,11 @@ test "sqlite empty parameters" {
 
 ///|
 test "sqlite DatabaseSync options - readOnly" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE test(id INTEGER)")
   db.exec("INSERT INTO test VALUES (1)")
   db.close()
-  let db2 = DatabaseSync(":memory:", readOnly=false)
+  let db2 = @sqlite.DatabaseSync(":memory:", readOnly=false)
   db2.exec("CREATE TABLE test2(id INTEGER)")
   assert_true(db2.isOpen())
   db2.close()
@@ -452,7 +452,7 @@ test "sqlite DatabaseSync options - readOnly" {
 
 ///|
 test "sqlite DatabaseSync options - timeout" {
-  let db = DatabaseSync(":memory:", timeout=5000)
+  let db = @sqlite.DatabaseSync(":memory:", timeout=5000)
   db.exec("CREATE TABLE test(id INTEGER)")
   assert_true(db.isOpen())
   db.close()
@@ -460,7 +460,7 @@ test "sqlite DatabaseSync options - timeout" {
 
 ///|
 test "sqlite DatabaseSync options - returnArrays" {
-  let db = DatabaseSync(":memory:", returnArrays=true)
+  let db = @sqlite.DatabaseSync(":memory:", returnArrays=true)
   db.exec("CREATE TABLE test(a INTEGER, b INTEGER)")
   db.exec("INSERT INTO test VALUES (1, 2)")
   let stmt = db.prepare("SELECT * FROM test")
@@ -471,7 +471,7 @@ test "sqlite DatabaseSync options - returnArrays" {
 
 ///|
 test "sqlite DatabaseSync options - enableForeignKeyConstraints" {
-  let db = DatabaseSync(":memory:", enableForeignKeyConstraints=true)
+  let db = @sqlite.DatabaseSync(":memory:", enableForeignKeyConstraints=true)
   db.exec(
     (
       #|CREATE TABLE parent(id INTEGER PRIMARY KEY);
@@ -486,7 +486,7 @@ test "sqlite DatabaseSync options - enableForeignKeyConstraints" {
 
 ///|
 test "sqlite DatabaseSync options - defensive" {
-  let db = DatabaseSync(":memory:", defensive=true)
+  let db = @sqlite.DatabaseSync(":memory:", defensive=true)
   db.exec("CREATE TABLE test(id INTEGER)")
   assert_true(db.isOpen())
   db.close()
@@ -494,7 +494,7 @@ test "sqlite DatabaseSync options - defensive" {
 
 ///|
 test "sqlite DatabaseSync options - allowBareNamedParameters" {
-  let db = DatabaseSync(":memory:", allowBareNamedParameters=true)
+  let db = @sqlite.DatabaseSync(":memory:", allowBareNamedParameters=true)
   db.exec("CREATE TABLE test(id INTEGER, name TEXT)")
   let stmt = db.prepare("INSERT INTO test VALUES (:id, :name)")
   stmt.run(named_parameters={ "id": @core.any(1), "name": @core.any("test") })
@@ -504,7 +504,7 @@ test "sqlite DatabaseSync options - allowBareNamedParameters" {
 
 ///|
 test "sqlite DatabaseSync options - allowUnknownNamedParameters" {
-  let db = DatabaseSync(":memory:", allowUnknownNamedParameters=true)
+  let db = @sqlite.DatabaseSync(":memory:", allowUnknownNamedParameters=true)
   db.exec("CREATE TABLE test(id INTEGER)")
   assert_true(db.isOpen())
   db.close()
@@ -512,7 +512,7 @@ test "sqlite DatabaseSync options - allowUnknownNamedParameters" {
 
 ///|
 test "sqlite DatabaseSync options - allowExtension" {
-  let db = DatabaseSync(":memory:", allowExtension=false)
+  let db = @sqlite.DatabaseSync(":memory:", allowExtension=false)
   db.exec("CREATE TABLE test(id INTEGER)")
   assert_true(db.isOpen())
   db.close()
@@ -520,7 +520,7 @@ test "sqlite DatabaseSync options - allowExtension" {
 
 ///|
 test "sqlite StatementSync setReturnArrays" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE test(a INTEGER, b INTEGER)")
   db.exec("INSERT INTO test VALUES (1, 2)")
   let stmt = db.prepare("SELECT * FROM test")
@@ -532,7 +532,7 @@ test "sqlite StatementSync setReturnArrays" {
 
 ///|
 test "sqlite StatementSync setReadBigInts" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE test(value INTEGER)")
   db.exec("INSERT INTO test VALUES (9007199254740991)")
   let stmt = db.prepare("SELECT value FROM test")
@@ -545,7 +545,7 @@ test "sqlite StatementSync setReadBigInts" {
 
 ///|
 test "sqlite StatementSync setAllowBareNamedParameters" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE test(id INTEGER, name TEXT)")
   let stmt = db.prepare("INSERT INTO test VALUES (:id, :name)")
   stmt.setAllowBareNamedParameters(true)
@@ -556,7 +556,7 @@ test "sqlite StatementSync setAllowBareNamedParameters" {
 
 ///|
 test "sqlite StatementSync setAllowUnknownNamedParameters" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE test(id INTEGER)")
   let stmt = db.prepare("SELECT * FROM test WHERE id = :id")
   stmt.setAllowUnknownNamedParameters(true)
@@ -569,7 +569,7 @@ test "sqlite StatementSync setAllowUnknownNamedParameters" {
 
 ///|
 test "sqlite Session patchset" {
-  let source_db = DatabaseSync(":memory:")
+  let source_db = @sqlite.DatabaseSync(":memory:")
   source_db.exec("CREATE TABLE data(key INTEGER PRIMARY KEY, value TEXT)")
   let session = source_db.createSession()
   let insert = source_db.prepare("INSERT INTO data (key, value) VALUES (?, ?)")
@@ -583,7 +583,7 @@ test "sqlite Session patchset" {
 
 ///|
 test "sqlite Session with table option" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE data(id INTEGER PRIMARY KEY, value TEXT)")
   let session = db.createSession(table="data")
   let insert = db.prepare("INSERT INTO data (value) VALUES (?)")
@@ -597,122 +597,122 @@ test "sqlite Session with table option" {
 ///|
 #skip("constants may not be available in all Node.js versions")
 test "sqlite constants access" {
-  let ok = sqlite_ok()
+  let ok = @sqlite.sqlite_ok()
   assert_true(ok >= 0)
-  let deny = sqlite_deny()
+  let deny = @sqlite.sqlite_deny()
   assert_true(deny >= 0)
-  let ignore = sqlite_ignore()
+  let ignore = @sqlite.sqlite_ignore()
   assert_true(ignore >= 0)
 }
 
 ///|
 #skip("constants may not be available in all Node.js versions")
 test "sqlite changeset constants" {
-  let data = sqlite_changeset_data()
+  let data = @sqlite.sqlite_changeset_data()
   assert_true(data >= 0)
-  let notfound = sqlite_changeset_notfound()
+  let notfound = @sqlite.sqlite_changeset_notfound()
   assert_true(notfound >= 0)
-  let conflict = sqlite_changeset_conflict()
+  let conflict = @sqlite.sqlite_changeset_conflict()
   assert_true(conflict >= 0)
-  let foreign_key = sqlite_changeset_foreign_key()
+  let foreign_key = @sqlite.sqlite_changeset_foreign_key()
   assert_true(foreign_key >= 0)
-  let omit = sqlite_changeset_omit()
+  let omit = @sqlite.sqlite_changeset_omit()
   assert_true(omit >= 0)
-  let replace = sqlite_changeset_replace()
+  let replace = @sqlite.sqlite_changeset_replace()
   assert_true(replace >= 0)
-  let abort = sqlite_changeset_abort()
+  let abort = @sqlite.sqlite_changeset_abort()
   assert_true(abort >= 0)
 }
 
 ///|
 #skip("constants may not be available in all Node.js versions")
 test "sqlite authorization constants" {
-  let create_index = sqlite_create_index()
+  let create_index = @sqlite.sqlite_create_index()
   assert_true(create_index >= 0)
-  let create_table = sqlite_create_table()
+  let create_table = @sqlite.sqlite_create_table()
   assert_true(create_table >= 0)
-  let create_temp_index = sqlite_create_temp_index()
+  let create_temp_index = @sqlite.sqlite_create_temp_index()
   assert_true(create_temp_index >= 0)
-  let create_temp_table = sqlite_create_temp_table()
+  let create_temp_table = @sqlite.sqlite_create_temp_table()
   assert_true(create_temp_table >= 0)
-  let create_temp_trigger = sqlite_create_temp_trigger()
+  let create_temp_trigger = @sqlite.sqlite_create_temp_trigger()
   assert_true(create_temp_trigger >= 0)
-  let create_temp_view = sqlite_create_temp_view()
+  let create_temp_view = @sqlite.sqlite_create_temp_view()
   assert_true(create_temp_view >= 0)
-  let create_trigger = sqlite_create_trigger()
+  let create_trigger = @sqlite.sqlite_create_trigger()
   assert_true(create_trigger >= 0)
-  let create_view = sqlite_create_view()
+  let create_view = @sqlite.sqlite_create_view()
   assert_true(create_view >= 0)
 }
 
 ///|
 #skip("constants may not be available in all Node.js versions")
 test "sqlite operation constants" {
-  let delete = sqlite_delete()
+  let delete = @sqlite.sqlite_delete()
   assert_true(delete >= 0)
-  let drop_index = sqlite_drop_index()
+  let drop_index = @sqlite.sqlite_drop_index()
   assert_true(drop_index >= 0)
-  let drop_table = sqlite_drop_table()
+  let drop_table = @sqlite.sqlite_drop_table()
   assert_true(drop_table >= 0)
-  let drop_temp_index = sqlite_drop_temp_index()
+  let drop_temp_index = @sqlite.sqlite_drop_temp_index()
   assert_true(drop_temp_index >= 0)
-  let drop_temp_table = sqlite_drop_temp_table()
+  let drop_temp_table = @sqlite.sqlite_drop_temp_table()
   assert_true(drop_temp_table >= 0)
-  let drop_temp_trigger = sqlite_drop_temp_trigger()
+  let drop_temp_trigger = @sqlite.sqlite_drop_temp_trigger()
   assert_true(drop_temp_trigger >= 0)
-  let drop_temp_view = sqlite_drop_temp_view()
+  let drop_temp_view = @sqlite.sqlite_drop_temp_view()
   assert_true(drop_temp_view >= 0)
-  let drop_trigger = sqlite_drop_trigger()
+  let drop_trigger = @sqlite.sqlite_drop_trigger()
   assert_true(drop_trigger >= 0)
-  let drop_view = sqlite_drop_view()
+  let drop_view = @sqlite.sqlite_drop_view()
   assert_true(drop_view >= 0)
 }
 
 ///|
 #skip("constants may not be available in all Node.js versions")
 test "sqlite more operation constants" {
-  let insert = sqlite_insert()
+  let insert = @sqlite.sqlite_insert()
   assert_true(insert >= 0)
-  let pragma = sqlite_pragma()
+  let pragma = @sqlite.sqlite_pragma()
   assert_true(pragma >= 0)
-  let read = sqlite_read()
+  let read = @sqlite.sqlite_read()
   assert_true(read >= 0)
-  let select = sqlite_select()
+  let select = @sqlite.sqlite_select()
   assert_true(select >= 0)
-  let transaction = sqlite_transaction()
+  let transaction = @sqlite.sqlite_transaction()
   assert_true(transaction >= 0)
-  let update = sqlite_update()
+  let update = @sqlite.sqlite_update()
   assert_true(update >= 0)
-  let attach = sqlite_attach()
+  let attach = @sqlite.sqlite_attach()
   assert_true(attach >= 0)
-  let detach = sqlite_detach()
+  let detach = @sqlite.sqlite_detach()
   assert_true(detach >= 0)
 }
 
 ///|
 #skip("constants may not be available in all Node.js versions")
 test "sqlite advanced operation constants" {
-  let alter_table = sqlite_alter_table()
+  let alter_table = @sqlite.sqlite_alter_table()
   assert_true(alter_table >= 0)
-  let reindex = sqlite_reindex()
+  let reindex = @sqlite.sqlite_reindex()
   assert_true(reindex >= 0)
-  let analyze = sqlite_analyze()
+  let analyze = @sqlite.sqlite_analyze()
   assert_true(analyze >= 0)
-  let create_vtable = sqlite_create_vtable()
+  let create_vtable = @sqlite.sqlite_create_vtable()
   assert_true(create_vtable >= 0)
-  let drop_vtable = sqlite_drop_vtable()
+  let drop_vtable = @sqlite.sqlite_drop_vtable()
   assert_true(drop_vtable >= 0)
-  let function = sqlite_function()
+  let function = @sqlite.sqlite_function()
   assert_true(function >= 0)
-  let savepoint = sqlite_savepoint()
+  let savepoint = @sqlite.sqlite_savepoint()
   assert_true(savepoint >= 0)
-  let recursive = sqlite_recursive()
+  let recursive = @sqlite.sqlite_recursive()
   assert_true(recursive >= 0)
 }
 
 ///|
 test "sqlite aggregate with all options" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.exec("CREATE TABLE test(x INTEGER)")
   db.exec("INSERT INTO test VALUES (1), (2), (3)")
   db.aggregate(
@@ -734,14 +734,14 @@ test "sqlite aggregate with all options" {
 ///|
 #skip("function registration with options needs fixing")
 test "sqlite function with options" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.function(
     "add_one",
     fn(args) {
       if args.length() == 0 {
         return @core.any(0)
       }
-      let value : Int = args[0].cast()
+      let value : Int32 = args[0].cast()
       @core.any(value + 1)
     },
     deterministic=true,
@@ -759,7 +759,7 @@ test "sqlite function with options" {
 
 ///|
 test "sqlite enableLoadExtension" {
-  let db = DatabaseSync(":memory:")
+  let db = @sqlite.DatabaseSync(":memory:")
   db.enableLoadExtension(false)
   db.exec("CREATE TABLE test(id INTEGER)")
   assert_true(db.isOpen())
@@ -768,7 +768,7 @@ test "sqlite enableLoadExtension" {
 
 ///|
 test "sqlite integer types" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE integers(small INT, medium INT, large INT)")
   let insert = database.prepare("INSERT INTO integers VALUES (?, ?, ?)")
   insert.run(anonymous_parameters=[
@@ -792,7 +792,7 @@ test "sqlite integer types" {
 
 ///|
 test "sqlite float types" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE floats(val REAL)")
   let insert = database.prepare("INSERT INTO floats VALUES (?)")
   insert.run(anonymous_parameters=[@core.any(3.14159)]) |> ignore
@@ -807,7 +807,7 @@ test "sqlite float types" {
 
 ///|
 test "sqlite string escaping" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE texts(content TEXT)")
   let insert = database.prepare("INSERT INTO texts VALUES (?)")
   insert.run(anonymous_parameters=[@core.any("It's a test")]) |> ignore
@@ -820,7 +820,7 @@ test "sqlite string escaping" {
 
 ///|
 test "sqlite multiple queries with same statement" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE counter(id INTEGER PRIMARY KEY, count INTEGER)")
   let insert = database.prepare("INSERT INTO counter (count) VALUES (?)")
   for i = 1; i <= 5; i = i + 1 {
@@ -834,7 +834,7 @@ test "sqlite multiple queries with same statement" {
 
 ///|
 test "sqlite update with type-safe parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE inventory(item TEXT PRIMARY KEY, quantity INTEGER)",
   )
@@ -855,7 +855,7 @@ test "sqlite update with type-safe parameters" {
 
 ///|
 test "sqlite delete with named parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec(
     "CREATE TABLE todos(id INTEGER PRIMARY KEY, task TEXT, done INTEGER)",
   )
@@ -872,7 +872,7 @@ test "sqlite delete with named parameters" {
 
 ///|
 test "sqlite null handling" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE nullable(id INTEGER, value TEXT)")
   let insert = database.prepare("INSERT INTO nullable (id) VALUES (?)")
   insert.run(anonymous_parameters=[@core.any(1)]) |> ignore
@@ -884,7 +884,7 @@ test "sqlite null handling" {
 
 ///|
 test "sqlite transaction with type-safe parameters" {
-  let database = DatabaseSync(":memory:")
+  let database = @sqlite.DatabaseSync(":memory:")
   database.exec("CREATE TABLE accounts(id INTEGER PRIMARY KEY, balance REAL)")
   database.exec("INSERT INTO accounts VALUES (1, 100.0), (2, 50.0)")
   database.exec("BEGIN TRANSACTION")

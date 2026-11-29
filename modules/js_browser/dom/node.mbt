@@ -9,7 +9,7 @@ pub fn Node::as_any(self : Node) -> @core.Any = "%identity"
 pub fn Node::as_event_target(self : Node) -> @event.EventTarget = "%identity"
 
 ///|
-pub fn Node::nodeType(self : Node) -> Int {
+pub fn Node::nodeType(self : Node) -> Int32 {
   self.as_any()._get("nodeType").cast()
 }
 
@@ -146,7 +146,7 @@ pub fn Node::moveBefore(
 
 ///|
 /// Compares the position of the current node against another node in any document.
-pub fn Node::compareDocumentPosition(self : Node, other : Node) -> Int {
+pub fn Node::compareDocumentPosition(self : Node, other : Node) -> Int32 {
   self.as_any()._call("compareDocumentPosition", [other.as_any()]).cast()
 }
 

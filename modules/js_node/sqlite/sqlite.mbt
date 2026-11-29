@@ -71,7 +71,7 @@ pub fn DatabaseSync::DatabaseSync(
   readOnly? : Bool,
   enableForeignKeyConstraints? : Bool,
   allowExtension? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   readBigInts? : Bool,
   returnArrays? : Bool,
   allowBareNamedParameters? : Bool,
@@ -185,7 +185,7 @@ pub fn DatabaseSync::function(
 #alias(set_authorizer)
 pub fn DatabaseSync::setAuthorizer(
   self : DatabaseSync,
-  callback : (Int, String?, String?, String?, String?) -> Int,
+  callback : (Int32, String?, String?, String?, String?) -> Int32,
 ) -> Unit {
   @core.any(self)._call("setAuthorizer", [@core.any(callback)]) |> ignore
 }
@@ -249,7 +249,7 @@ pub fn DatabaseSync::close(self : DatabaseSync) -> Unit {
 #alias(create_tag_store)
 pub fn DatabaseSync::createTagStore(
   self : DatabaseSync,
-  max_size? : Int,
+  max_size? : Int32,
 ) -> SQLTagStore {
   let args : FixedArray[@core.Any] = if max_size is Some(size) {
     [@core.any(size)]
@@ -464,8 +464,8 @@ pub fn StatementSync::setReadBigInts(
 
 ///|
 pub(all) struct StatementResultingChanges {
-  changes : Int
-  lastInsertRowid : Int
+  changes : Int32
+  lastInsertRowid : Int32
 }
 
 ///|
@@ -501,12 +501,12 @@ pub fn Session::close(self : Session) -> Unit {
 pub type SQLTagStore
 
 ///|
-pub fn SQLTagStore::capacity(self : SQLTagStore) -> Int {
+pub fn SQLTagStore::capacity(self : SQLTagStore) -> Int32 {
   @core.any(self)["capacity"].cast()
 }
 
 ///|
-pub fn SQLTagStore::size(self : SQLTagStore) -> Int {
+pub fn SQLTagStore::size(self : SQLTagStore) -> Int32 {
   @core.any(self)._call("size", []).cast()
 }
 
@@ -522,15 +522,15 @@ pub fn SQLTagStore::db(self : SQLTagStore) -> DatabaseSync {
 
 ///|
 pub(all) struct BackupProgress {
-  remainingPages : Int
-  totalPages : Int
+  remainingPages : Int32
+  totalPages : Int32
 }
 
 ///|
 pub fn backup(
   source_db : DatabaseSync,
   db_path : String,
-  rate? : Int,
+  rate? : Int32,
   source? : String,
   target? : String,
   progress? : (BackupProgress) -> Unit,
@@ -559,221 +559,221 @@ fn get_constants() -> @core.Any {
 }
 
 ///|
-pub fn sqlite_changeset_data() -> Int {
+pub fn sqlite_changeset_data() -> Int32 {
   get_constants()["SQLITE_CHANGESET_DATA"].cast()
 }
 
 ///|
-pub fn sqlite_changeset_notfound() -> Int {
+pub fn sqlite_changeset_notfound() -> Int32 {
   get_constants()["SQLITE_CHANGESET_NOTFOUND"].cast()
 }
 
 ///|
-pub fn sqlite_changeset_conflict() -> Int {
+pub fn sqlite_changeset_conflict() -> Int32 {
   get_constants()["SQLITE_CHANGESET_CONFLICT"].cast()
 }
 
 ///|
-pub fn sqlite_changeset_foreign_key() -> Int {
+pub fn sqlite_changeset_foreign_key() -> Int32 {
   get_constants()["SQLITE_CHANGESET_FOREIGN_KEY"].cast()
 }
 
 ///|
-pub fn sqlite_changeset_omit() -> Int {
+pub fn sqlite_changeset_omit() -> Int32 {
   get_constants()["SQLITE_CHANGESET_OMIT"].cast()
 }
 
 ///|
-pub fn sqlite_changeset_replace() -> Int {
+pub fn sqlite_changeset_replace() -> Int32 {
   get_constants()["SQLITE_CHANGESET_REPLACE"].cast()
 }
 
 ///|
-pub fn sqlite_changeset_abort() -> Int {
+pub fn sqlite_changeset_abort() -> Int32 {
   get_constants()["SQLITE_CHANGESET_ABORT"].cast()
 }
 
 ///|
-pub fn sqlite_deny() -> Int {
+pub fn sqlite_deny() -> Int32 {
   get_constants()["SQLITE_DENY"].cast()
 }
 
 ///|
-pub fn sqlite_ignore() -> Int {
+pub fn sqlite_ignore() -> Int32 {
   get_constants()["SQLITE_IGNORE"].cast()
 }
 
 ///|
-pub fn sqlite_ok() -> Int {
+pub fn sqlite_ok() -> Int32 {
   get_constants()["SQLITE_OK"].cast()
 }
 
 ///|
-pub fn sqlite_create_index() -> Int {
+pub fn sqlite_create_index() -> Int32 {
   get_constants()["SQLITE_CREATE_INDEX"].cast()
 }
 
 ///|
-pub fn sqlite_create_table() -> Int {
+pub fn sqlite_create_table() -> Int32 {
   get_constants()["SQLITE_CREATE_TABLE"].cast()
 }
 
 ///|
-pub fn sqlite_create_temp_index() -> Int {
+pub fn sqlite_create_temp_index() -> Int32 {
   get_constants()["SQLITE_CREATE_TEMP_INDEX"].cast()
 }
 
 ///|
-pub fn sqlite_create_temp_table() -> Int {
+pub fn sqlite_create_temp_table() -> Int32 {
   get_constants()["SQLITE_CREATE_TEMP_TABLE"].cast()
 }
 
 ///|
-pub fn sqlite_create_temp_trigger() -> Int {
+pub fn sqlite_create_temp_trigger() -> Int32 {
   get_constants()["SQLITE_CREATE_TEMP_TRIGGER"].cast()
 }
 
 ///|
-pub fn sqlite_create_temp_view() -> Int {
+pub fn sqlite_create_temp_view() -> Int32 {
   get_constants()["SQLITE_CREATE_TEMP_VIEW"].cast()
 }
 
 ///|
-pub fn sqlite_create_trigger() -> Int {
+pub fn sqlite_create_trigger() -> Int32 {
   get_constants()["SQLITE_CREATE_TRIGGER"].cast()
 }
 
 ///|
-pub fn sqlite_create_view() -> Int {
+pub fn sqlite_create_view() -> Int32 {
   get_constants()["SQLITE_CREATE_VIEW"].cast()
 }
 
 ///|
-pub fn sqlite_delete() -> Int {
+pub fn sqlite_delete() -> Int32 {
   get_constants()["SQLITE_DELETE"].cast()
 }
 
 ///|
-pub fn sqlite_drop_index() -> Int {
+pub fn sqlite_drop_index() -> Int32 {
   get_constants()["SQLITE_DROP_INDEX"].cast()
 }
 
 ///|
-pub fn sqlite_drop_table() -> Int {
+pub fn sqlite_drop_table() -> Int32 {
   get_constants()["SQLITE_DROP_TABLE"].cast()
 }
 
 ///|
-pub fn sqlite_drop_temp_index() -> Int {
+pub fn sqlite_drop_temp_index() -> Int32 {
   get_constants()["SQLITE_DROP_TEMP_INDEX"].cast()
 }
 
 ///|
-pub fn sqlite_drop_temp_table() -> Int {
+pub fn sqlite_drop_temp_table() -> Int32 {
   get_constants()["SQLITE_DROP_TEMP_TABLE"].cast()
 }
 
 ///|
-pub fn sqlite_drop_temp_trigger() -> Int {
+pub fn sqlite_drop_temp_trigger() -> Int32 {
   get_constants()["SQLITE_DROP_TEMP_TRIGGER"].cast()
 }
 
 ///|
-pub fn sqlite_drop_temp_view() -> Int {
+pub fn sqlite_drop_temp_view() -> Int32 {
   get_constants()["SQLITE_DROP_TEMP_VIEW"].cast()
 }
 
 ///|
-pub fn sqlite_drop_trigger() -> Int {
+pub fn sqlite_drop_trigger() -> Int32 {
   get_constants()["SQLITE_DROP_TRIGGER"].cast()
 }
 
 ///|
-pub fn sqlite_drop_view() -> Int {
+pub fn sqlite_drop_view() -> Int32 {
   get_constants()["SQLITE_DROP_VIEW"].cast()
 }
 
 ///|
-pub fn sqlite_insert() -> Int {
+pub fn sqlite_insert() -> Int32 {
   get_constants()["SQLITE_INSERT"].cast()
 }
 
 ///|
-pub fn sqlite_pragma() -> Int {
+pub fn sqlite_pragma() -> Int32 {
   get_constants()["SQLITE_PRAGMA"].cast()
 }
 
 ///|
-pub fn sqlite_read() -> Int {
+pub fn sqlite_read() -> Int32 {
   get_constants()["SQLITE_READ"].cast()
 }
 
 ///|
-pub fn sqlite_select() -> Int {
+pub fn sqlite_select() -> Int32 {
   get_constants()["SQLITE_SELECT"].cast()
 }
 
 ///|
-pub fn sqlite_transaction() -> Int {
+pub fn sqlite_transaction() -> Int32 {
   get_constants()["SQLITE_TRANSACTION"].cast()
 }
 
 ///|
-pub fn sqlite_update() -> Int {
+pub fn sqlite_update() -> Int32 {
   get_constants()["SQLITE_UPDATE"].cast()
 }
 
 ///|
-pub fn sqlite_attach() -> Int {
+pub fn sqlite_attach() -> Int32 {
   get_constants()["SQLITE_ATTACH"].cast()
 }
 
 ///|
-pub fn sqlite_detach() -> Int {
+pub fn sqlite_detach() -> Int32 {
   get_constants()["SQLITE_DETACH"].cast()
 }
 
 ///|
-pub fn sqlite_alter_table() -> Int {
+pub fn sqlite_alter_table() -> Int32 {
   get_constants()["SQLITE_ALTER_TABLE"].cast()
 }
 
 ///|
-pub fn sqlite_reindex() -> Int {
+pub fn sqlite_reindex() -> Int32 {
   get_constants()["SQLITE_REINDEX"].cast()
 }
 
 ///|
-pub fn sqlite_analyze() -> Int {
+pub fn sqlite_analyze() -> Int32 {
   get_constants()["SQLITE_ANALYZE"].cast()
 }
 
 ///|
-pub fn sqlite_create_vtable() -> Int {
+pub fn sqlite_create_vtable() -> Int32 {
   get_constants()["SQLITE_CREATE_VTABLE"].cast()
 }
 
 ///|
-pub fn sqlite_drop_vtable() -> Int {
+pub fn sqlite_drop_vtable() -> Int32 {
   get_constants()["SQLITE_DROP_VTABLE"].cast()
 }
 
 ///|
-pub fn sqlite_function() -> Int {
+pub fn sqlite_function() -> Int32 {
   get_constants()["SQLITE_FUNCTION"].cast()
 }
 
 ///|
-pub fn sqlite_savepoint() -> Int {
+pub fn sqlite_savepoint() -> Int32 {
   get_constants()["SQLITE_SAVEPOINT"].cast()
 }
 
 ///|
-pub fn sqlite_copy() -> Int {
+pub fn sqlite_copy() -> Int32 {
   get_constants()["SQLITE_COPY"].cast()
 }
 
 ///|
-pub fn sqlite_recursive() -> Int {
+pub fn sqlite_recursive() -> Int32 {
   get_constants()["SQLITE_RECURSIVE"].cast()
 }

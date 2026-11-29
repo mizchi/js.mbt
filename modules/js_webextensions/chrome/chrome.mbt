@@ -168,7 +168,7 @@ fn Tabs::Tabs() -> Tabs {
 /// Query tabs
 pub async fn Tabs::query(
   self : Tabs,
-  options? : @tabs.QueryOptions = @tabs.QueryOptions::default(),
+  options~ : @tabs.QueryOptions = @tabs.QueryOptions::default(),
 ) -> Array[@tabs.Tab] {
   ignore(self)
   @tabs.query(options~)
@@ -193,7 +193,7 @@ pub async fn Tabs::get_current(self : Tabs) -> @tabs.Tab? {
 /// Create a new tab
 pub async fn Tabs::create(
   self : Tabs,
-  options? : @tabs.CreateOptions = @tabs.CreateOptions::default(),
+  options~ : @tabs.CreateOptions = @tabs.CreateOptions::default(),
 ) -> @tabs.Tab {
   ignore(self)
   @tabs.create(options~)
@@ -203,7 +203,7 @@ pub async fn Tabs::create(
 /// Update a tab
 pub async fn Tabs::update(
   self : Tabs,
-  tab_id : Int,
+  tab_id : Int32,
   options : @tabs.UpdateOptions,
 ) -> @tabs.Tab {
   ignore(self)
@@ -212,14 +212,14 @@ pub async fn Tabs::update(
 
 ///|
 /// Remove tabs
-pub async fn Tabs::remove(self : Tabs, tab_ids : Array[Int]) -> Unit {
+pub async fn Tabs::remove(self : Tabs, tab_ids : Array[Int32]) -> Unit {
   ignore(self)
   @tabs.remove(tab_ids)
 }
 
 ///|
 /// Remove a single tab
-pub async fn Tabs::remove_tab(self : Tabs, tab_id : Int) -> Unit {
+pub async fn Tabs::remove_tab(self : Tabs, tab_id : Int32) -> Unit {
   ignore(self)
   @tabs.remove_tab(tab_id)
 }
@@ -228,8 +228,8 @@ pub async fn Tabs::remove_tab(self : Tabs, tab_id : Int) -> Unit {
 /// Reload a tab
 pub async fn Tabs::reload(
   self : Tabs,
-  tab_id : Int,
-  bypass_cache? : Bool = false,
+  tab_id : Int32,
+  bypass_cache~ : Bool = false,
 ) -> Unit {
   ignore(self)
   @tabs.reload(tab_id, bypass_cache~)
@@ -237,7 +237,7 @@ pub async fn Tabs::reload(
 
 ///|
 /// Duplicate a tab
-pub async fn Tabs::duplicate(self : Tabs, tab_id : Int) -> @tabs.Tab {
+pub async fn Tabs::duplicate(self : Tabs, tab_id : Int32) -> @tabs.Tab {
   ignore(self)
   @tabs.duplicate(tab_id)
 }
@@ -246,7 +246,7 @@ pub async fn Tabs::duplicate(self : Tabs, tab_id : Int) -> @tabs.Tab {
 /// Send message to content script in tab
 pub async fn Tabs::send_message(
   self : Tabs,
-  tab_id : Int,
+  tab_id : Int32,
   message : @core.Any,
 ) -> @core.Any {
   ignore(self)
@@ -264,7 +264,7 @@ pub fn Tabs::on_created(self : Tabs, callback : (@tabs.Tab) -> Unit) -> Unit {
 /// Listen for tab removal
 pub fn Tabs::on_removed(
   self : Tabs,
-  callback : (Int, @core.Any) -> Unit,
+  callback : (Int32, @core.Any) -> Unit,
 ) -> Unit {
   ignore(self)
   @tabs.on_removed(callback)
@@ -274,7 +274,7 @@ pub fn Tabs::on_removed(
 /// Listen for tab updates
 pub fn Tabs::on_updated(
   self : Tabs,
-  callback : (Int, @core.Any, @tabs.Tab) -> Unit,
+  callback : (Int32, @core.Any, @tabs.Tab) -> Unit,
 ) -> Unit {
   ignore(self)
   @tabs.on_updated(callback)

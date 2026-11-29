@@ -1,6 +1,7 @@
 import {
   "mizchi/js_convert" @convert,
   "mizchi/js_core" @core,
+  "moonbitlang/core/bench",
 }
 
 warnings = "-71"

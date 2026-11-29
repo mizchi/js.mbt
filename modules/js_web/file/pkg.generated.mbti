@@ -14,10 +14,10 @@ import {
 // Types and methods
 pub(all) struct File {
   name : String
-  lastModified : Int
-  size : Int
+  lastModified : Int32
+  size : Int32
 }
-pub fn File::File(Array[String], String, content_type? : String, last_modified? : Int) -> Self
+pub fn File::File(Array[String], String, content_type? : String, last_modified? : Int32) -> Self
 #alias(array_buffer)
 pub async fn File::arrayBuffer(Self) -> @arraybuffer.ArrayBuffer
 pub fn File::as_any(Self) -> @js_core.Any
@@ -25,12 +25,12 @@ pub fn File::as_blob(Self) -> @blob.Blob
 #alias(content_type)
 pub fn File::contentType(Self) -> String
 #deprecated
-pub fn File::new(Array[String], String, content_type? : String, last_modified? : Int) -> Self
-pub fn File::slice(Self, start? : Int, end? : Int) -> @blob.Blob
+pub fn File::new(Array[String], String, content_type? : String, last_modified? : Int32) -> Self
+pub fn File::slice(Self, start? : Int32, end? : Int32) -> @blob.Blob
 pub async fn File::text(Self) -> String
 
 pub(all) struct FileReader {
-  readyState : Int
+  readyState : Int32
   result : @js_core.Nullable[@js_core.Any]
   error : @js_core.Nullable[@js_core.Any]
 }

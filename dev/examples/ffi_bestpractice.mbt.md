@@ -80,7 +80,7 @@ test "type conversion" {
   let bool = @core.any(true)
 
   // Convert back
-  let num_back : Int = num.cast()
+  let num_back : Int32 = num.cast()
   let str_back : String = str.cast()
   let bool_back : Bool = bool.cast()
   assert_eq(num_back, 42)
@@ -102,7 +102,7 @@ Use `Nullable[T]` or `Nullish[T]` for struct fields:
 
 ///|
 pub(all) struct FileReader {
-  readyState : Int
+  readyState : Int32
   result : @js.Nullable[@core.Any]
   error : @js.Nullable[@core.Any]
 }
@@ -111,7 +111,7 @@ pub(all) struct FileReader {
 
 ///|
 pub(all) struct Config {
-  timeout : @js.Nullish[Int]
+  timeout : @js.Nullish[Int32]
 }
 ```
 

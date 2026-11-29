@@ -16,7 +16,7 @@ pub fn Stat::isDirectory(self : Self) -> Bool {
 }
 
 ///|
-pub fn Stat::size(self : Self) -> Int {
+pub fn Stat::size(self : Self) -> Int32 {
   self.as_any()["size"].cast()
 }
 

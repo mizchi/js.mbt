@@ -22,7 +22,7 @@ pub fn NavigationHistoryEntry::id(self : NavigationHistoryEntry) -> String {
 
 ///|
 /// Returns the index of the history entry in the entries list.
-pub fn NavigationHistoryEntry::index(self : NavigationHistoryEntry) -> Int {
+pub fn NavigationHistoryEntry::index(self : NavigationHistoryEntry) -> Int32 {
   self.as_any()._get("index").cast()
 }
 
@@ -88,7 +88,7 @@ pub fn NavigationDestination::id(self : NavigationDestination) -> String {
 
 ///|
 /// Returns the index of the destination history entry (for traverse navigations).
-pub fn NavigationDestination::index(self : NavigationDestination) -> Int {
+pub fn NavigationDestination::index(self : NavigationDestination) -> Int32 {
   self.as_any()._get("index").cast()
 }
 
@@ -289,7 +289,7 @@ pub fn Navigation::activation(self : Navigation) -> NavigationActivation? {
 /// Returns an array of all history entries.
 pub fn Navigation::entries(self : Navigation) -> Array[NavigationHistoryEntry] {
   let arr = self.as_any()._call("entries", [])
-  let len : Int = arr._get("length").cast()
+  let len : Int32 = arr._get("length").cast()
   let result : Array[NavigationHistoryEntry] = []
   for i = 0; i < len; i = i + 1 {
     result.push(arr._get_by_index(i).cast())
