@@ -1,10 +1,10 @@
 name = "mizchi/js_web"
 
-version = "0.13.1"
+version = "0.13.2"
 
 import {
-  "mizchi/js_builtin@0.13.0",
-  "mizchi/js_core@0.13.0",
+  "mizchi/js_builtin@0.13.1",
+  "mizchi/js_core@0.13.1",
 }
 
 readme = "README.md"

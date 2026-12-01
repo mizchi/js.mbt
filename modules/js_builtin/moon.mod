@@ -1,9 +1,9 @@
 name = "mizchi/js_builtin"
 
-version = "0.13.0"
+version = "0.13.1"
 
 import {
-  "mizchi/js_core@0.13.0",
+  "mizchi/js_core@0.13.1",
 }
 
 repository = "https://github.com/mizchi/js.mbt"
