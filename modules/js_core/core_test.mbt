@@ -338,8 +338,8 @@ test "from_entries" {
 }
 
 ///|
-test "from_array" {
-  let arr = [1, 2, 3, 4, 5]
+test "FixedArray interops with JavaScript arrays" {
+  let arr : FixedArray[Int32] = [1, 2, 3, 4, 5]
   let val = @core.any(arr)
   assert_true(@core.is_array(val))
   assert_eq(@core.identity(val._get("0")), 1)

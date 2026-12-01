@@ -52,7 +52,7 @@ pub fn[T] JsIterator::take(self : Self[T], limit : Int32) -> Self[T] {
 /// JS: iterator.toArray()
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator/toArray
 pub fn[T] JsIterator::toArray(self : Self[T]) -> Array[T] {
-  self.to_any()._call("toArray", []) |> @core.identity
+  Array::from_fixed_array(self.to_any()._call("toArray", []).cast())
 }
 
 ///|

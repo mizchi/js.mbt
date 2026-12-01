@@ -134,7 +134,7 @@ pub fn TypedArray::set(
   array : Array[Int32],
   offset~ : Int32 = 0,
 ) -> Unit {
-  let arr : @core.Any = @core.any(array) |> @core.any
+  let arr = @core.any(FixedArray::from_array(array[:]))
   let self_any : @core.Any = self.as_any() |> @core.any
   self_any._call("set", [arr, @core.any(offset)]) |> ignore
 }

@@ -160,7 +160,7 @@ test "structured_clone clones nested objects" {
 
 ///|
 test "structured_clone clones arrays" {
-  let arr : Array[@core.Any] = [@core.any(1), @core.any(2), @core.any(3)]
+  let arr : FixedArray[@core.Any] = [@core.any(1), @core.any(2), @core.any(3)]
   let cloned = @global.structuredClone(@core.any(arr))
   assert_eq(@core.identity(cloned._get_by_index(0)), 1)
   assert_eq(@core.identity(cloned._get_by_index(1)), 2)

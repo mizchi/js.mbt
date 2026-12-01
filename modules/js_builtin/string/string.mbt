@@ -17,7 +17,7 @@ pub fn JsString::fromCharCode(values : Array[Int32]) -> String {
   let from_char_code = string_class.to_any()["fromCharCode"]
   from_char_code._call("apply", [
     string_class.to_any(),
-    @core.any(@core.any(values)),
+    @core.any(FixedArray::from_array(values[:])),
   ])
   |> @core.identity
 }
@@ -29,7 +29,7 @@ pub fn JsString::fromCodePoint(values : Array[Int32]) -> String {
   let from_code_point = string_class.to_any()["fromCodePoint"]
   from_code_point._call("apply", [
     string_class.to_any(),
-    @core.any(@core.any(values)),
+    @core.any(FixedArray::from_array(values[:])),
   ])
   |> @core.identity
 }

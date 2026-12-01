@@ -42,7 +42,7 @@ test "Proxy::revocable creates revocable proxy" {
 
 ///|
 test "Proxy with target array" {
-  let target = @core.any([1, 2, 3])
+  let target = @core.any(([1, 2, 3] : FixedArray[Int32]))
   let proxy = @proxy.Proxy(@core.any(target))
 
   // Transparent proxy works with arrays
@@ -205,7 +205,7 @@ test "Proxy with ownKeys trap" {
     ownKeys=fn(_target) {
       ownkeys_called = true
       // Return custom keys
-      @core.any(@core.any(["x", "y", "z"]))
+      @core.any((["x", "y", "z"] : FixedArray[String]))
     },
     getOwnPropertyDescriptor=fn(_target, _prop) {
       // Need to return valid descriptor for Object.keys() to work

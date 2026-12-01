@@ -343,7 +343,7 @@ pub fn StatementSync::get(
 ///
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn StatementSync::columns(self : StatementSync) -> Array[@core.Any] {
-  @core.any(self)._call("columns", []).cast()
+  @core.array_from(@core.any(self)._call("columns", []))
 }
 
 ///|
@@ -387,7 +387,9 @@ pub fn StatementSync::all(
       args.push(param)
     }
   }
-  @core.any(self)._call("all", FixedArray::from_array(args[:])).cast()
+  @core.array_from(
+    @core.any(self)._call("all", FixedArray::from_array(args[:])),
+  )
 }
 
 ///|

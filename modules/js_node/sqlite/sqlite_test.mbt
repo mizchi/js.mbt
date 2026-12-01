@@ -8,7 +8,7 @@ test "sqlite exec and prepare" {
   let prepared = database.prepare("SELECT * from t3;")
   let result = prepared.all()
   inspect(
-    @core.json_stringify_pretty(@core.any(result), 2),
+    @core.json_stringify_pretty(@core.any(FixedArray::from_array(result[:])), 2),
     content=(
       #|[
       #|  {

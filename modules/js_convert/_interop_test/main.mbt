@@ -148,7 +148,7 @@ fn serialize_color(color : Color) -> @core.Any {
     Rgb(r, g, b) => {
       obj["_tag"] = @core.any(3)
       obj["_name"] = @core.any("Rgb")
-      obj["_args"] = @core.any([r, g, b])
+      obj["_args"] = @core.any(([r, g, b] : FixedArray[Int32]))
     }
   }
   obj

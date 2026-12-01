@@ -22,12 +22,14 @@ pub fn Uint8Array::from_size(length : Int32) -> Uint8Array {
 }
 
 ///|
-extern "js" fn ffi_uint8array_from_array(array : @core.Any) -> @core.Any =
+extern "js" fn ffi_uint8array_from_array(
+  array : FixedArray[Int32],
+) -> @core.Any =
   #| (arr) => new Uint8Array(arr)
 
 ///|
 pub fn Uint8Array::from_array(array : Array[Int32]) -> Uint8Array {
-  @core.identity(ffi_uint8array_from_array(@core.any(array)))
+  @core.identity(ffi_uint8array_from_array(FixedArray::from_array(array[:])))
 }
 
 ///|

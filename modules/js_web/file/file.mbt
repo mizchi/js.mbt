@@ -44,7 +44,7 @@ pub fn File::File(
     entries.push(("lastModified", @core.any(v)))
   }
   ffi_new_file(
-    @core.any(data),
+    @core.any(FixedArray::from_array(data[:])),
     filename |> @core.any,
     @core.from_entries(entries),
   )

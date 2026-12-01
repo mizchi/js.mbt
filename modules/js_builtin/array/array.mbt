@@ -30,5 +30,5 @@ pub fn JsArray::to_string(self : Self) -> String {
 ///|
 /// cast to builtin Array
 pub fn[T] JsArray::as_builtin_array(self : Self) -> Array[T] {
-  self |> @core.identity
+  Array::from_fixed_array(@core.identity(self))
 }
