@@ -51,7 +51,10 @@ pub fn GPUDevice::createRenderBundleEncoder(
   label? : String,
 ) -> GPURenderBundleEncoder {
   let descriptor = @core.new_object()
-  descriptor._set("colorFormats", @core.any(color_formats))
+  descriptor._set(
+    "colorFormats",
+    @core.any(FixedArray::from_array(color_formats[:])),
+  )
   match depth_stencil_format {
     Some(f) => descriptor._set("depthStencilFormat", @core.any(f))
     None => ()
@@ -116,7 +119,7 @@ pub fn GPURenderBundleEncoder::setBindGroup(
       ._call("setBindGroup", [
         @core.any(index),
         bind_group.as_any(),
-        @core.any(offsets),
+        @core.any(FixedArray::from_array(offsets[:])),
       ])
       |> ignore
     None =>
@@ -254,5 +257,8 @@ pub fn GPURenderPassEncoder::executeBundles(
   self : GPURenderPassEncoder,
   bundles : Array[GPURenderBundle],
 ) -> Unit {
-  self.as_any()._call("executeBundles", [@core.any(bundles)]) |> ignore
+  self
+  .as_any()
+  ._call("executeBundles", [@core.any(FixedArray::from_array(bundles[:]))])
+  |> ignore
 }

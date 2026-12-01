@@ -260,7 +260,13 @@ pub fn MLGraphBuilder::reshape(
   input : MLOperand,
   shape : Array[Int32],
 ) -> MLOperand {
-  self.as_any()._call("reshape", [input.as_any(), @core.any(shape)]).cast()
+  self
+  .as_any()
+  ._call("reshape", [
+    input.as_any(),
+    @core.any(FixedArray::from_array(shape[:])),
+  ])
+  .cast()
 }
 
 ///|
@@ -290,7 +296,7 @@ pub fn MLGraphBuilder::concat(
   inputs : Array[MLOperand],
   axis : Int32,
 ) -> MLOperand {
-  let operands = inputs.map(fn(input) { input.as_any() })
+  let operands = FixedArray::from_array(inputs[:])
   self.as_any()._call("concat", [@core.any(operands), @core.any(axis)]).cast()
 }
 
@@ -303,7 +309,11 @@ pub fn MLGraphBuilder::slice(
 ) -> MLOperand {
   self
   .as_any()
-  ._call("slice", [input.as_any(), @core.any(starts), @core.any(sizes)])
+  ._call("slice", [
+    input.as_any(),
+    @core.any(FixedArray::from_array(starts[:])),
+    @core.any(FixedArray::from_array(sizes[:])),
+  ])
   .cast()
 }
 
