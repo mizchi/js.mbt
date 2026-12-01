@@ -82,7 +82,22 @@ async test "Promise: @core.Promise::new with reject" {
     reject(Failure::Failure("test error"))
   })
   try p.wait() catch {
-    _ => ()
+    Failure::Failure(message) => assert_eq(message, "test error")
+    e => raise e
+  } noraise {
+    _ => fail("expected the promise to reject")
+  }
+}
+
+///|
+extern "js" fn reject_with_js_error() -> @core.Promise[Unit] =
+  #| () => Promise.reject(new TypeError("invalid input"))
+
+///|
+async test "Promise: wait reports a JavaScript rejection as a MoonBit error" {
+  try reject_with_js_error().wait() catch {
+    @core.JsError(message) => assert_eq(message, "invalid input")
+    e => raise e
   } noraise {
     _ => fail("expected the promise to reject")
   }

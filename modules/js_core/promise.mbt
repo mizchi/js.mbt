@@ -157,12 +157,30 @@ pub fn[A] Promise::finally_(self : Self[A], f : () -> Unit) -> Self[A] {
 }
 
 ///|
+extern "js" fn ffi_is_moonbit_error(reason : Any) -> Bool =
+  #| (reason) => typeof reason?.$tag === "number"
+
+///|
+extern "js" fn ffi_rejection_message(reason : Any) -> String =
+  #| (reason) => {
+  #|   try { return typeof reason?.message === "string" ? reason.message : String(reason); }
+  #|   catch { return "JavaScript promise rejected"; }
+  #| }
+
+///|
 /// JS: await promise
 /// Waits for the Promise to be resolved or rejected.
 pub async fn[T] Promise::wait(self : Self[T]) -> T {
   suspend((ok, err) => {
-    self.to_any()._call("then", [any(from_fn1(ok)), any(from_fn1(err))])
-    |> ignore
+    let reject = from_fn1(reason => {
+      let error : Error = if ffi_is_moonbit_error(reason) {
+        identity(reason)
+      } else {
+        JsError(ffi_rejection_message(reason))
+      }
+      err(error)
+    })
+    self.to_any()._call("then", [any(from_fn1(ok)), any(reject)]) |> ignore
   })
 }
 

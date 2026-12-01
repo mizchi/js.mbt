@@ -370,7 +370,7 @@ pub fn PassThrough::as_any(self : PassThrough) -> @core.Any = "%identity"
 
 ///|
 extern "js" fn ffi_pipeline(
-  streams : @core.Any,
+  streams : FixedArray[@core.Any],
   callback : @core.Any?,
 ) -> @core.Any =
   #| (streams, callback) => {
@@ -386,7 +386,7 @@ extern "js" fn ffi_pipeline(
 ///|
 /// Utility functions
 pub fn pipeline(streams : Array[@core.Any], callback? : @core.Any) -> @core.Any {
-  ffi_pipeline(@core.any(streams), callback)
+  ffi_pipeline(FixedArray::from_array(streams[:]), callback)
 }
 
 ///|
@@ -410,7 +410,7 @@ pub fn finished(stream : @core.Any, callback? : @core.Any) -> @core.Any {
 }
 
 ///|
-extern "js" fn ffi_compose(streams : @core.Any) -> @core.Any =
+extern "js" fn ffi_compose(streams : FixedArray[@core.Any]) -> @core.Any =
   #| (streams) => {
   #|   const stream = require('node:stream');
   #|   return stream.compose(...streams);
@@ -418,7 +418,7 @@ extern "js" fn ffi_compose(streams : @core.Any) -> @core.Any =
 
 ///|
 pub fn compose(streams : Array[@core.Any]) -> @core.Any {
-  ffi_compose(@core.any(streams))
+  ffi_compose(FixedArray::from_array(streams[:]))
 }
 
 ///|

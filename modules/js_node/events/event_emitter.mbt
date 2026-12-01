@@ -59,7 +59,8 @@ pub fn EventEmitter::once(
 
 ///|
 pub fn EventEmitter::eventNames(self : Self) -> Array[String] {
-  self.to_any()._call("eventNames", []).cast()
+  let names : FixedArray[String] = self.to_any()._call("eventNames", []).cast()
+  names.iter().to_array()
 }
 
 ///|
