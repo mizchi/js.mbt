@@ -25,7 +25,7 @@ pub fn MockTimers::enable(
 ) -> Unit {
   let options = @core.new_object()
   if apis is Some(apis) {
-    options._set("apis", @core.any(apis))
+    options._set("apis", @core.any(FixedArray::from_array(apis[:])))
   }
   if now is Some(now) {
     options._set("now", now |> @core.any)

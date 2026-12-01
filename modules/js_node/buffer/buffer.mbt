@@ -23,7 +23,7 @@ pub fn BufferJSON::type_(self : BufferJSON) -> String {
 ///|
 /// Get the data as an array of bytes
 pub fn BufferJSON::data(self : BufferJSON) -> Array[Int32] {
-  self.as_any()["data"].cast()
+  Array::from_fixed_array(self.as_any()["data"].cast())
 }
 
 ///|
@@ -50,7 +50,7 @@ pub fn Buffer::from_string(
 /// Create a Buffer from an array of bytes
 pub fn Buffer::from_array(arr : Array[Int32]) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
-  ctor._call("from", [@core.any(@core.any(arr))]).cast()
+  ctor._call("from", [@core.any(FixedArray::from_array(arr[:]))]).cast()
 }
 
 ///|
@@ -132,7 +132,7 @@ pub fn Buffer::compare(buf1 : Buffer, buf2 : Buffer) -> Int32 {
 /// Concatenate an array of buffers
 pub fn Buffer::concat(list : Array[Buffer], total_length? : Int32) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
-  let list_js = @core.any(list)
+  let list_js = @core.any(FixedArray::from_array(list[:]))
   match total_length {
     Some(len) =>
       ctor._call("concat", [@core.any(list_js), @core.any(len)]).cast()

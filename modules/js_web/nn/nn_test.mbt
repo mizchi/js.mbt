@@ -472,7 +472,11 @@ test "op_with_options appends the options object" {
   let x : @nn.MLOperand = obj([]).cast()
   let _ = builder.op_with_options(
     "pad",
-    [x.as_any(), @core.any([1, 1]), @core.any([1, 1])],
+    [
+      x.as_any(),
+      @core.any(([1, 1] : FixedArray[Int32])),
+      @core.any(([1, 1] : FixedArray[Int32])),
+    ],
     obj([("mode", @core.any("constant"))]),
   )
   inspect(

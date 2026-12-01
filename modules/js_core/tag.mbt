@@ -55,7 +55,7 @@ pub fn TemplateStringsArray::raw_get(
 /// Get the raw array
 pub fn TemplateStringsArray::raw(self : TemplateStringsArray) -> Array[String] {
   let arr : Any = identity(self)
-  arr["raw"].cast()
+  Array::from_fixed_array(arr["raw"].cast())
 }
 
 ///|
@@ -133,8 +133,12 @@ pub fn[T] tag(
   template : String,
   args : Array[Any],
 ) -> T {
+  let call_tag : (TemplateStringsArray, FixedArray[Any]) -> T = (
+    strings,
+    values,
+  ) => tag_fn(strings, Array::from_fixed_array(values))
   let result = ffi_call_tagged_template(
-    any(tag_fn),
+    any(call_tag),
     template,
     FixedArray::from_array(args[:]),
   )

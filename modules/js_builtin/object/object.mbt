@@ -56,7 +56,7 @@ extern "js" fn object_class() -> @core.Any =
 /// Returns an array of a given object's own enumerable property names.
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Object::keys(v : @core.Any) -> Array[String] {
-  @core.any(object_class())._call("keys", [v]) |> @core.identity
+  @core.object_keys(v)
 }
 
 ///|
@@ -65,7 +65,7 @@ pub fn Object::keys(v : @core.Any) -> Array[String] {
 /// Returns an array of a given object's own enumerable property values.
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Object::values(v : @core.Any) -> Array[@core.Any] {
-  @core.any(object_class())._call("values", [v]) |> @core.identity
+  @core.object_values(v)
 }
 
 ///|
@@ -318,8 +318,9 @@ pub fn Object::getOwnPropertyDescriptors(obj : @core.Any) -> @core.Any {
 /// Returns an array of all own property names (including non-enumerable)
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames
 pub fn Object::getOwnPropertyNames(obj : @core.Any) -> Array[String] {
-  @core.any(object_class())._call("getOwnPropertyNames", [obj])
-  |> @core.identity
+  Array::from_fixed_array(
+    object_class()._call("getOwnPropertyNames", [obj]).cast(),
+  )
 }
 
 ///|
@@ -327,8 +328,9 @@ pub fn Object::getOwnPropertyNames(obj : @core.Any) -> Array[String] {
 /// Returns an array of all own symbol properties
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertySymbols
 pub fn Object::getOwnPropertySymbols(obj : @core.Any) -> Array[@symbol.Symbol] {
-  @core.any(object_class())._call("getOwnPropertySymbols", [obj])
-  |> @core.identity
+  Array::from_fixed_array(
+    object_class()._call("getOwnPropertySymbols", [obj]).cast(),
+  )
 }
 
 ///|
@@ -343,7 +345,7 @@ pub fn[T] Object::groupBy(
     callback(item |> @core.identity, index)
   }
   @core.any(object_class())._call("groupBy", [
-    @core.any(items),
+    @core.any(FixedArray::from_array(items[:])),
     @core.any(@core.from_fn2(js_callback)),
   ])
   |> @core.identity

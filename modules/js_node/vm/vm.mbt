@@ -398,17 +398,19 @@ pub fn compileFunction(
     entries.push(("parsingContext", @core.any(v)))
   }
   if contextExtensions is Some(v) {
-    entries.push(("contextExtensions", @core.any(v)))
+    entries.push(("contextExtensions", @core.any(FixedArray::from_array(v[:]))))
   }
   let options = @core.from_entries(entries)
   match params {
     Some(p) => {
-      let params_js = @core.any(p.map(fn(s) { s }))
+      let params_js = @core.any(FixedArray::from_array(p[:]))
       @core.any(vm)
       ._call("compileFunction", [@core.any(code), @core.any(params_js), options])
       .cast()
     }
     None =>
-      @core.any(vm)._call("compileFunction", [@core.any(code), options]).cast()
+      @core.any(vm)
+      ._call("compileFunction", [@core.any(code), @core.undefined(), options])
+      .cast()
   }
 }

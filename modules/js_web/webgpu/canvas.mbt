@@ -62,7 +62,8 @@ pub fn GPUCanvasContext::configure(
     None => ()
   }
   match view_formats {
-    Some(f) => config._set("viewFormats", @core.any(f))
+    Some(f) =>
+      config._set("viewFormats", @core.any(FixedArray::from_array(f[:])))
     None => ()
   }
   match color_space {

@@ -62,7 +62,8 @@ pub fn Deno::exit(self : Deno, code? : Int32) -> Unit {
 ///
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Deno::args(self : Deno) -> Array[String] {
-  self.as_any()["args"].cast()
+  let args : FixedArray[String] = self.as_any()["args"].cast()
+  args.iter().to_array()
 }
 
 ///|
@@ -358,7 +359,8 @@ pub fn Deno::osUptime(self : Deno) -> Int32 {
 ///
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Deno::loadavg(self : Deno) -> Array[Double] {
-  self.as_any()._call("loadavg", []).cast()
+  let averages : FixedArray[Double] = self.as_any()._call("loadavg", []).cast()
+  averages.iter().to_array()
 }
 
 ///|
@@ -630,7 +632,7 @@ pub fn Command::Command(
   ffi_new_command(
     program,
     args
-    .map(fn(a) { @core.any(a.map(fn(s) { @core.any(s) })) })
+    .map(fn(a) { @core.any(FixedArray::from_array(a[:])) })
     .unwrap_or(@global.undefined()),
     cwd.map(fn(c) { @core.any(c) }).unwrap_or(@global.undefined()),
     env.unwrap_or(@global.undefined()),

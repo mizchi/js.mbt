@@ -82,7 +82,22 @@ async test "Promise: @core.Promise::new with reject" {
     reject(Failure::Failure("test error"))
   })
   try p.wait() catch {
-    _ => ()
+    Failure::Failure(message) => assert_eq(message, "test error")
+    e => raise e
+  } noraise {
+    _ => fail("expected the promise to reject")
+  }
+}
+
+///|
+extern "js" fn reject_with_js_error() -> @core.Promise[Unit] =
+  #| () => Promise.reject(new TypeError("invalid input"))
+
+///|
+async test "Promise: wait reports a JavaScript rejection as a MoonBit error" {
+  try reject_with_js_error().wait() catch {
+    @core.JsError(message) => assert_eq(message, "invalid input")
+    e => raise e
   } noraise {
     _ => fail("expected the promise to reject")
   }
@@ -134,13 +149,18 @@ async test "Promise: @core.Promise::allSettled handles both fulfilled and reject
     @core.sleep(16)
     42
   })
-  let p2 = @core.from_async(async fn() {
+  let p2 : @core.Promise[Int32] = @core.from_async(async fn() {
     @core.sleep(16)
-    100
+    fail("rejected")
   })
   let settled = @core.Promise::allSettled([p1, p2])
   let results = settled.wait()
-  inspect(results.length(), content="2")
+  assert_eq(results.length(), 2)
+  assert_eq(results[0].status, "fulfilled")
+  assert_true(results[0].value is Some(42))
+  assert_eq(results[1].status, "rejected")
+  assert_true(results[1].value is None)
+  assert_false(results[1].reason.is_null())
 }
 
 ///| Advanced operations and error handling

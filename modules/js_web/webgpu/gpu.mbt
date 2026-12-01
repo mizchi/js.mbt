@@ -261,10 +261,8 @@ pub fn GPUDevice::createTexture(
     None => ()
   }
   match view_formats {
-    Some(vf) => {
-      let arr = @core.any(vf)
-      descriptor._set("viewFormats", @core.any(arr))
-    }
+    Some(vf) =>
+      descriptor._set("viewFormats", @core.any(FixedArray::from_array(vf[:])))
     None => ()
   }
   self.as_any()._call("createTexture", [descriptor]).cast()
@@ -1029,7 +1027,7 @@ pub fn GPURenderPassEncoder::setBindGroup(
       ._call("setBindGroup", [
         @core.any(index),
         bind_group.as_any(),
-        @core.any(offsets),
+        @core.any(FixedArray::from_array(offsets[:])),
       ])
       |> ignore
     None =>
@@ -1355,7 +1353,7 @@ pub fn GPUComputePassEncoder::setBindGroup(
       ._call("setBindGroup", [
         @core.any(index),
         bind_group.as_any(),
-        @core.any(offsets),
+        @core.any(FixedArray::from_array(offsets[:])),
       ])
       |> ignore
     None =>
@@ -1753,5 +1751,5 @@ pub fn GPUExtent3D::GPUExtent3D(
 ///|
 /// Create GPUExtent3D from an array [width, height?, depthOrArrayLayers?]
 pub fn GPUExtent3D::from_array(arr : Array[Int32]) -> GPUExtent3D {
-  @core.any(arr).cast()
+  @core.any(FixedArray::from_array(arr[:])).cast()
 }

@@ -98,7 +98,10 @@ pub fn IDBDatabase::transaction(
   let mode_str = mode.unwrap_or("readonly")
   self
   .as_any()
-  ._call("transaction", [@core.any(store_names), @core.any(mode_str)])
+  ._call("transaction", [
+    @core.any(FixedArray::from_array(store_names[:])),
+    @core.any(mode_str),
+  ])
   .cast()
 }
 

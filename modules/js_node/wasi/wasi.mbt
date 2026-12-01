@@ -86,7 +86,7 @@ pub fn WASI::WASI(
   let entries : Array[(String, @core.Any)] = []
   entries.push(("version", @core.any(version)))
   if args is Some(v) {
-    entries.push(("args", @core.any(v)))
+    entries.push(("args", @core.any(FixedArray::from_array(v[:]))))
   }
   if env_obj is Some(v) {
     entries.push(("env", @core.any(v)))

@@ -177,8 +177,8 @@ test "JsArray creation and type checking" {
   assert_true(@core.is_array(arr))
   assert_true(@core.is_object(arr))
 
-  // Native array is also js array
-  assert_true(@core.is_array([1] |> @core.any))
+  // FixedArray uses the native JavaScript array representation.
+  assert_true(@core.is_array(([1] : FixedArray[Int32]) |> @core.any))
 }
 
 ///| Type conversion and casting tests
@@ -265,7 +265,7 @@ test "Conditional property setting with Option" {
 
 ///|
 test "instanceof_" {
-  let arr = @core.any([1, 2, 3])
+  let arr = @core.any(([1, 2, 3] : FixedArray[Int32]))
   let array_class = @global.global_this()._get("Array")
   assert_true(@core.instanceof_(arr, array_class))
   let obj = @core.new_object()
@@ -408,10 +408,10 @@ test "Object::groupBy basic" {
       "odd"
     }
   })
-  let odd : Array[Int32] = result._get("odd") |> @core.identity
-  let even : Array[Int32] = result._get("even") |> @core.identity
-  assert_eq(odd, [1, 3, 5])
-  assert_eq(even, [2, 4])
+  let odd : FixedArray[Int32] = result._get("odd").cast()
+  let even : FixedArray[Int32] = result._get("even").cast()
+  assert_eq(Array::from_fixed_array(odd), [1, 3, 5])
+  assert_eq(Array::from_fixed_array(even), [2, 4])
 }
 
 ///|
@@ -429,8 +429,8 @@ test "Object::groupBy with objects" {
   let result = @object.Object::groupBy(items, fn(item, _index) {
     item._get("type") |> @core.identity
   })
-  let fruits : Array[@core.Any] = result._get("fruit") |> @core.identity
-  let meats : Array[@core.Any] = result._get("meat") |> @core.identity
+  let fruits : FixedArray[@core.Any] = result._get("fruit").cast()
+  let meats : FixedArray[@core.Any] = result._get("meat").cast()
   assert_eq(fruits.length(), 2)
   assert_eq(meats.length(), 1)
 }

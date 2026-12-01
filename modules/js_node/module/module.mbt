@@ -37,7 +37,7 @@ extern "js" fn internal_get_compile_cache_dir() -> @core.Any = "getCompileCacheD
 #alias(builtin_modules)
 pub fn builtinModules() -> Array[String] {
   let mod : @core.Any = ffi_require_module() |> @core.any
-  mod["builtinModules"] |> @core.identity
+  Array::from_fixed_array(mod["builtinModules"].cast())
 }
 
 ///|
