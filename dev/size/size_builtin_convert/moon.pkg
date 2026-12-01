@@ -1,5 +1,8 @@
 import {
   "mizchi/js_core" @core,
+  "moonbitlang/core/hashset",
+  "moonbitlang/core/immut/hashmap" @immut/hashmap,
+  "moonbitlang/core/immut/vector" @immut/vector,
 }
 
 warnings = "-71"

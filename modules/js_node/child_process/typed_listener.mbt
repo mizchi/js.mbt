@@ -5,7 +5,7 @@
 /// Callback receives: code (Int?), signal (String?)
 pub fn ChildProcess::on_exit(
   self : Self,
-  callback : (Int?, String?) -> Unit noraise,
+  callback : (Int32?, String?) -> Unit noraise,
 ) -> Unit {
   @core.any(self)._call("on", [
     @core.any("exit"),
@@ -26,7 +26,7 @@ pub fn ChildProcess::on_exit(
 /// Callback receives: code (Int?), signal (String?)
 pub fn ChildProcess::on_close(
   self : Self,
-  callback : (Int?, String?) -> Unit noraise,
+  callback : (Int32?, String?) -> Unit noraise,
 ) -> Unit {
   @core.any(self)._call("on", [
     @core.any("close"),

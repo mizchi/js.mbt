@@ -12,21 +12,24 @@ test "WebAssembly module from bytes" {
   let bytes = @arraybuffer.Uint8Array::from_bytes(add_wasm)
 
   // Validate the bytes
-  let is_valid = validate(bytes)
+  let is_valid = @webassembly.validate(bytes)
   inspect(is_valid, content="true")
 
   // Compile module
-  let wasm_module = WebAssemblyModule::from_bytes(bytes)
+  let wasm_module = @webassembly.WebAssemblyModule::from_bytes(bytes)
   inspect(@core.typeof_(wasm_module.as_any()), content="object")
 
   // Instantiate
-  let instance = WebAssemblyInstance::from_module(wasm_module, None)
+  let instance = @webassembly.WebAssemblyInstance::from_module(
+    wasm_module,
+    None,
+  )
   inspect(@core.typeof_(instance.as_any()), content="object")
 
   // Get exports and call add function
   let exports = instance.exports()
   let add_func = exports._get("add")
-  let result : Int = add_func._invoke([@core.any(5), @core.any(3)]).cast()
+  let result : Int32 = add_func._invoke([@core.any(5), @core.any(3)]).cast()
   inspect(result, content="8")
 }
 
@@ -34,7 +37,7 @@ test "WebAssembly module from bytes" {
 /// Test WebAssembly Memory
 test "WebAssembly Memory" {
   // Create a memory with 1 page (64KB)
-  let memory = WebAssemblyMemory({
+  let memory = @webassembly.WebAssemblyMemory({
     initial: 1,
     maximum: Some(10),
     shared: false,
@@ -60,7 +63,7 @@ test "WebAssembly Memory" {
 /// Test WebAssembly Table
 test "WebAssembly Table" {
   // Create a table for function references
-  let table = WebAssemblyTable({
+  let table = @webassembly.WebAssemblyTable({
     element: "anyfunc",
     initial: 2,
     maximum: Some(10),
@@ -76,19 +79,19 @@ test "WebAssembly Table" {
 /// Test WebAssembly Global
 test "WebAssembly Global" {
   // Create a mutable i32 global
-  let global = WebAssemblyGlobal(
+  let global = @webassembly.WebAssemblyGlobal(
     { value: "i32", mutable: true, },
     @core.any(42),
   )
   inspect(@core.typeof_(global.as_any()), content="object")
 
   // Get the value
-  let value : Int = global.value().cast()
+  let value : Int32 = global.value().cast()
   inspect(value, content="42")
 
   // Set a new value
   global.set_value(100 |> @core.any())
-  let new_value : Int = global.value().cast()
+  let new_value : Int32 = global.value().cast()
   inspect(new_value, content="100")
 }
 
@@ -96,7 +99,7 @@ test "WebAssembly Global" {
 /// Test WebAssembly Global immutable
 test "WebAssembly Global immutable" {
   // Create an immutable f64 global
-  let global = WebAssemblyGlobal(
+  let global = @webassembly.WebAssemblyGlobal(
     { value: "f64", mutable: false, },
     @core.any(3.14),
   )

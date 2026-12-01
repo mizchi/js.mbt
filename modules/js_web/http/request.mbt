@@ -30,7 +30,7 @@ pub struct RequestInit {
 
 ///|
 pub fn RequestInit::RequestInit(
-  http_method? : String = "GET",
+  http_method~ : String = "GET",
   headers? : Headers,
   body? : @core.Any,
   mode? : String,

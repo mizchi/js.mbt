@@ -6,8 +6,8 @@
 ///|
 pub(all) struct WebSocket {
   url : String
-  readyState : Int
-  bufferedAmount : Int
+  readyState : Int32
+  bufferedAmount : Int32
   extensions : String
   protocol : String
   mut binaryType : String
@@ -22,12 +22,13 @@ pub fn WebSocket::as_event_target(self : WebSocket) -> @event.EventTarget = "%id
 
 ///|
 /// WebSocket ready states
+#derive(Eq)
 pub enum WebSocketReadyState {
   Connecting
   Open
   Closing
   Closed
-} derive(Eq)
+}
 
 ///|
 pub impl Show for WebSocketReadyState with fn output(self, logger) {
@@ -43,7 +44,7 @@ pub impl Show for WebSocketReadyState with fn output(self, logger) {
 
 ///|
 /// Convert WebSocketReadyState to Int
-pub fn WebSocketReadyState::to_int(self : WebSocketReadyState) -> Int {
+pub fn WebSocketReadyState::to_int(self : WebSocketReadyState) -> Int32 {
   match self {
     Connecting => 0
     Open => 1
@@ -54,7 +55,7 @@ pub fn WebSocketReadyState::to_int(self : WebSocketReadyState) -> Int {
 
 ///|
 /// Create WebSocketReadyState from Int
-pub fn WebSocketReadyState::from_int(value : Int) -> WebSocketReadyState? {
+pub fn WebSocketReadyState::from_int(value : Int32) -> WebSocketReadyState? {
   match value {
     0 => Some(Connecting)
     1 => Some(Open)
@@ -81,7 +82,7 @@ pub extern "js" fn WebSocket::WebSocket(
 ///|
 /// Close the connection
 /// JS: webSocket.close(code?, reason?)
-pub fn WebSocket::close(self : Self, code? : Int, reason? : String) -> Unit {
+pub fn WebSocket::close(self : Self, code? : Int32, reason? : String) -> Unit {
   match (code, reason) {
     (Some(c), Some(r)) =>
       self.as_any()._call("close", [@core.any(c), @core.any(r)]) |> ignore
@@ -174,7 +175,7 @@ pub fn get_message_data(event : @core.Any) -> String {
 ///|
 /// CloseEvent helper to get code
 /// JS: event.code
-pub fn get_close_code(event : @core.Any) -> Int {
+pub fn get_close_code(event : @core.Any) -> Int32 {
   event._get("code").cast()
 }
 

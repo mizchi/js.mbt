@@ -59,11 +59,12 @@ pub fn EventEmitter::once(
 
 ///|
 pub fn EventEmitter::eventNames(self : Self) -> Array[String] {
-  self.to_any()._call("eventNames", []).cast()
+  let names : FixedArray[String] = self.to_any()._call("eventNames", []).cast()
+  names.iter().to_array()
 }
 
 ///|
-pub fn EventEmitter::listenerCount(self : Self, eventName : String) -> Int {
+pub fn EventEmitter::listenerCount(self : Self, eventName : String) -> Int32 {
   self.to_any()._call("listenerCount", [@core.any(eventName)]).cast()
 }
 

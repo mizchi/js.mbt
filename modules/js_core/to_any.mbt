@@ -39,10 +39,10 @@ pub trait ToAny {
 // Primitive type implementations - all zero-cost via %identity
 
 ///|
-pub impl ToAny for Int with fn to_any(self) -> Any = "%identity"
+pub impl ToAny for Int32 with fn to_any(self) -> Any = "%identity"
 
 ///|
-pub impl ToAny for UInt with fn to_any(self) -> Any = "%identity"
+pub impl ToAny for UInt32 with fn to_any(self) -> Any = "%identity"
 
 ///|
 pub impl ToAny for Int64 with fn to_any(self) -> Any = "%identity"

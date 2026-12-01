@@ -55,7 +55,7 @@ test "array operations" {
   // Higher-order methods
   let filtered = arr._call("filter", [
     @js.from_fn1(fn(x : @core.Any) -> Bool {
-      let n : Int = @js.identity(x)
+      let n : Int32 = @js.identity(x)
       n > 2
     }),
   ])
@@ -73,7 +73,7 @@ test "type conversion" {
   let str_js = @core.any("hello")
 
   // JS -> MoonBit
-  let num : Int = @js.identity(num_js)
+  let num : Int32 = @js.identity(num_js)
   let str : String = @js.identity(str_js)
   assert_eq(num, 42)
   assert_eq(str, "hello")
@@ -127,13 +127,13 @@ test "method calls" {
 ///|
 test "function conversion" {
   // MoonBit function -> JS function
-  let fn1 = @js.from_fn1(fn(x : Int) -> Int { x * 2 })
-  let result : Int = @js.identity(fn1._invoke([10 |> @core.any]))
+  let fn1 = @js.from_fn1(fn(x : Int32) -> Int32 { x * 2 })
+  let result : Int32 = @js.identity(fn1._invoke([10 |> @core.any]))
   assert_eq(result, 20)
 
   // Calling JS functions
   let parseInt = @core.global_this()._get("parseInt")
-  let parsed : Int = @js.identity(parseInt._invoke(["123" |> @core.any]))
+  let parsed : Int32 = @js.identity(parseInt._invoke(["123" |> @core.any]))
   assert_eq(parsed, 123)
 }
 ```
@@ -186,8 +186,8 @@ async fn fetch_example() -> Unit {
 ///|
 async fn promise_combinators() -> Unit {
   // Create promises from async functions
-  let p1 = @js.from_async(async fn() -> Int { 1 })
-  let p2 = @js.from_async(async fn() -> Int { 2 })
+  let p1 = @js.from_async(async fn() -> Int32 { 1 })
+  let p2 = @js.from_async(async fn() -> Int32 { 2 })
 
   // Wait for all (async fn, no .wait() needed)
   let results = @js.Promise::all([p1, p2])

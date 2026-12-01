@@ -43,7 +43,7 @@ test {
 
   // Get properties
   let name : String = obj["name"].cast()
-  let age : Int = obj["age"].cast()
+  let age : Int32 = obj["age"].cast()
   inspect(name, content="Alice")
   inspect(age, content="25")
 
@@ -53,7 +53,7 @@ test {
 
   // Create from entries
   let obj2 = @core.from_entries([("x", @core.any(10)), ("y", @core.any(20))])
-  let x : Int = obj2["x"].cast()
+  let x : Int32 = obj2["x"].cast()
   inspect(x, content="10")
 }
 ```
@@ -65,17 +65,17 @@ test {
 test {
   // Using cast() method (recommended)
   let js_value : @core.Any = @core.any(42)
-  let value : Int = js_value.cast()
+  let value : Int32 = js_value.cast()
   inspect(value, content="42")
 
   // Using identity() for low-level FFI
-  let value2 : Int = @core.identity(js_value)
+  let value2 : Int32 = @core.identity(js_value)
   inspect(value2, content="42")
 
   // Optional types
-  let nullable : Int? = @core.identity_option(@core.null())
+  let nullable : Int32? = @core.identity_option(@core.null())
   debug_inspect(nullable, content="None")
-  let some_value : Int? = @core.identity_option(@core.any(100))
+  let some_value : Int32? = @core.identity_option(@core.any(100))
   debug_inspect(some_value, content="Some(100)")
 }
 ```
@@ -111,12 +111,12 @@ test {
   inspect(@core.is_nullish(@core.any(42)), content="false")
 
   // identity_option for safe conversion
-  let maybe_null : Int? = @core.identity_option(null_val)
+  let maybe_null : Int32? = @core.identity_option(null_val)
   debug_inspect(maybe_null, content="None")
 
   // from_option for MoonBit Option -> JS
   let js_some = @core.from_option(Some(42))
-  let js_none = @core.from_option((None : Int?))
+  let js_none = @core.from_option((None : Int32?))
   inspect(@core.is_nullish(js_some), content="false")
   inspect(@core.is_nullish(js_none), content="true")
 }
@@ -152,7 +152,7 @@ test {
   let js_int = @core.any(42)
   let js_str = @core.any("hello")
   let js_bool = @core.any(true)
-  let int_val : Int = js_int.cast()
+  let int_val : Int32 = js_int.cast()
   let str_val : String = js_str.cast()
   let bool_val : Bool = js_bool.cast()
   inspect(int_val, content="42")
@@ -175,7 +175,7 @@ test {
 
   // Using cast()
   let name : String = obj["name"].cast()
-  let age : Int = obj["age"].cast()
+  let age : Int32 = obj["age"].cast()
   inspect(name, content="Alice")
   inspect(age, content="30")
 }
@@ -208,14 +208,15 @@ test {
 ```mbt check
 ///|
 test {
-  let arr = @core.any([1, 2, 3])
+  let arr : FixedArray[Int32] = [1, 2, 3]
+  let js_arr = @core.any(arr)
 
   // Call method with arguments
-  let joined : String = arr._call("join", [@core.any("-")]).cast()
+  let joined : String = js_arr._call("join", [@core.any("-")]).cast()
   inspect(joined, content="1-2-3")
 
   // Get property
-  let length : Int = arr["length"].cast()
+  let length : Int32 = js_arr["length"].cast()
   inspect(length, content="3")
 }
 ```
@@ -226,7 +227,7 @@ test {
 
 ```mbt check
 ///|
-extern "js" fn get_array_constructor() -> @core.TypeOf[Array[Int]] =
+extern "js" fn get_array_constructor() -> @core.TypeOf[FixedArray[Int32]] =
   #| () => Array
 
 ///|
@@ -234,11 +235,11 @@ test "TypeOf usage" {
   let arr_ctor = get_array_constructor()
 
   // Create instance using constructor
-  let arr : Array[Int] = @core.new_instance(arr_ctor, [])
+  let arr : FixedArray[Int32] = @core.new_instance(arr_ctor, [])
   inspect(arr.length(), content="0")
 
   // instanceof check
-  let js_arr = @core.any([1, 2, 3])
+  let js_arr = @core.any(([1, 2, 3] : FixedArray[Int32]))
   inspect(arr_ctor.is_instanceof(js_arr), content="true")
   inspect(arr_ctor.is_instanceof(@core.any("not array")), content="false")
 }

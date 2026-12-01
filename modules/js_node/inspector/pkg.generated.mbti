@@ -11,7 +11,7 @@ pub fn close() -> Unit
 
 pub fn console() -> Console
 
-pub fn open(Int?, String?, Bool?) -> @js_core.Any
+pub fn open(Int32?, String?, Bool?) -> @js_core.Any
 
 pub fn url() -> String?
 

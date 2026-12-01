@@ -11,7 +11,7 @@ pub fn DatabaseSync::new(
   readOnly? : Bool,
   enableForeignKeyConstraints? : Bool,
   allowExtension? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   readBigInts? : Bool,
   returnArrays? : Bool,
   allowBareNamedParameters? : Bool,

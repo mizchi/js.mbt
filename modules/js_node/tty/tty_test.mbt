@@ -1,7 +1,7 @@
 ///|
 /// Test isatty function returns boolean
 test "isatty returns boolean value" {
-  let result = isatty(0)
+  let result = @tty.isatty(0)
   // Result depends on execution environment (may be true or false)
   // Just verify it returns a boolean by using it in a boolean context
   if result {
@@ -14,6 +14,6 @@ test "isatty returns boolean value" {
 ///|
 /// Test isatty with invalid fd returns false
 test "isatty with invalid fd returns false" {
-  let result = isatty(999)
+  let result = @tty.isatty(999)
   inspect(result, content="false")
 }

@@ -18,8 +18,8 @@ extern "js" fn ffi_new_offscreen_canvas(
 
 ///|
 pub fn OffscreenCanvas::OffscreenCanvas(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> OffscreenCanvas {
   @core.identity(
     ffi_new_offscreen_canvas(width |> @core.any, height |> @core.any),
@@ -27,22 +27,22 @@ pub fn OffscreenCanvas::OffscreenCanvas(
 }
 
 ///|
-pub fn OffscreenCanvas::width(self : Self) -> Int {
+pub fn OffscreenCanvas::width(self : Self) -> Int32 {
   self.as_any()._get("width").cast()
 }
 
 ///|
-pub fn OffscreenCanvas::setWidth(self : Self, value : Int) -> Unit {
+pub fn OffscreenCanvas::setWidth(self : Self, value : Int32) -> Unit {
   self.as_any()._set("width", value |> @core.any)
 }
 
 ///|
-pub fn OffscreenCanvas::height(self : Self) -> Int {
+pub fn OffscreenCanvas::height(self : Self) -> Int32 {
   self.as_any()._get("height").cast()
 }
 
 ///|
-pub fn OffscreenCanvas::setHeight(self : Self, value : Int) -> Unit {
+pub fn OffscreenCanvas::setHeight(self : Self, value : Int32) -> Unit {
   self.as_any()._set("height", value |> @core.any)
 }
 

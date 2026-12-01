@@ -50,7 +50,7 @@ pub fn Deno::cwd(self : Deno) -> String {
 
 ///|
 /// Exit the process
-pub fn Deno::exit(self : Deno, code? : Int) -> Unit {
+pub fn Deno::exit(self : Deno, code? : Int32) -> Unit {
   match code {
     Some(c) => self.as_any()._call("exit", [@core.any(c)]) |> ignore
     None => self.as_any()._call("exit", []) |> ignore
@@ -62,18 +62,19 @@ pub fn Deno::exit(self : Deno, code? : Int) -> Unit {
 ///
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Deno::args(self : Deno) -> Array[String] {
-  self.as_any()["args"].cast()
+  let args : FixedArray[String] = self.as_any()["args"].cast()
+  args.iter().to_array()
 }
 
 ///|
 /// Get process ID
-pub fn Deno::pid(self : Deno) -> Int {
+pub fn Deno::pid(self : Deno) -> Int32 {
   self.as_any()["pid"].cast()
 }
 
 ///|
 /// Get parent process ID
-pub fn Deno::ppid(self : Deno) -> Int {
+pub fn Deno::ppid(self : Deno) -> Int32 {
   self.as_any()["ppid"].cast()
 }
 
@@ -100,9 +101,9 @@ pub async fn Deno::stdin_read(self : Deno) -> @core.Any {
 
 ///|
 /// Write to stdout
-pub async fn Deno::stdout_write(self : Deno, data : @core.Any) -> Int {
+pub async fn Deno::stdout_write(self : Deno, data : @core.Any) -> Int32 {
   let data_any : @core.Any = data.cast()
-  let promise : @core.Promise[Int] = self.as_any()["stdout"]
+  let promise : @core.Promise[Int32] = self.as_any()["stdout"]
     ._call("write", [data_any])
     .cast()
   promise.wait()
@@ -110,9 +111,9 @@ pub async fn Deno::stdout_write(self : Deno, data : @core.Any) -> Int {
 
 ///|
 /// Write to stderr
-pub async fn Deno::stderr_write(self : Deno, data : @core.Any) -> Int {
+pub async fn Deno::stderr_write(self : Deno, data : @core.Any) -> Int32 {
   let data_any : @core.Any = data.cast()
-  let promise : @core.Promise[Int] = self.as_any()["stderr"]
+  let promise : @core.Promise[Int32] = self.as_any()["stderr"]
     ._call("write", [data_any])
     .cast()
   promise.wait()
@@ -277,7 +278,7 @@ pub async fn Deno::symlink(self : Deno, target : String, path : String) -> Unit 
 
 ///|
 /// Change file permissions (Unix only)
-pub async fn Deno::chmod(self : Deno, path : String, mode : Int) -> Unit {
+pub async fn Deno::chmod(self : Deno, path : String, mode : Int32) -> Unit {
   let promise : @core.Promise[Unit] = self
     .as_any()
     ._call("chmod", [@core.any(path), @core.any(mode)])
@@ -297,7 +298,7 @@ pub async fn Deno::realPath(self : Deno, path : String) -> String {
 
 ///|
 /// Truncate or extend a file to specified length
-pub async fn Deno::truncate(self : Deno, name : String, len : Int) -> Unit {
+pub async fn Deno::truncate(self : Deno, name : String, len : Int32) -> Unit {
   let promise : @core.Promise[Unit] = self
     .as_any()
     ._call("truncate", [@core.any(name), @core.any(len)])
@@ -349,7 +350,7 @@ pub fn Deno::osRelease(self : Deno) -> String {
 
 ///|
 /// Get OS uptime in seconds
-pub fn Deno::osUptime(self : Deno) -> Int {
+pub fn Deno::osUptime(self : Deno) -> Int32 {
   self.as_any()._call("osUptime", []).cast()
 }
 
@@ -358,7 +359,8 @@ pub fn Deno::osUptime(self : Deno) -> Int {
 ///
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Deno::loadavg(self : Deno) -> Array[Double] {
-  self.as_any()._call("loadavg", []).cast()
+  let averages : FixedArray[Double] = self.as_any()._call("loadavg", []).cast()
+  averages.iter().to_array()
 }
 
 ///|
@@ -375,13 +377,13 @@ pub fn Deno::systemMemoryInfo(self : Deno) -> @core.Any {
 
 ///|
 /// Get user ID (Unix only)
-pub fn Deno::uid(self : Deno) -> Int? {
+pub fn Deno::uid(self : Deno) -> Int32? {
   self.as_any()._call("uid", []).cast() |> @core.identity_option
 }
 
 ///|
 /// Get group ID (Unix only)
-pub fn Deno::gid(self : Deno) -> Int? {
+pub fn Deno::gid(self : Deno) -> Int32? {
   self.as_any()._call("gid", []).cast() |> @core.identity_option
 }
 
@@ -392,7 +394,7 @@ pub fn Deno::gid(self : Deno) -> Int? {
 pub async fn Deno::connect(
   self : Self,
   hostname : String,
-  port : Int,
+  port : Int32,
 ) -> @core.Any {
   let opts : @core.Any = @core.from_entries([
     ("hostname", @core.any(hostname)),
@@ -407,7 +409,7 @@ pub async fn Deno::connect(
 
 ///|
 /// Listen on a network address (TCP server)
-pub fn Deno::listen(self : Deno, hostname : String, port : Int) -> @core.Any {
+pub fn Deno::listen(self : Deno, hostname : String, port : Int32) -> @core.Any {
   let opts : @core.Any = @core.from_entries([
     ("hostname", @core.any(hostname)),
     ("port", @core.any(port)),
@@ -433,7 +435,7 @@ pub async fn Deno::resolveDns(
 
 ///|
 /// Serve HTTP requests (simplified version)
-pub fn Deno::serve(self : Deno, port : Int, handler : @core.Any) -> @core.Any {
+pub fn Deno::serve(self : Deno, port : Int32, handler : @core.Any) -> @core.Any {
   let opts : @core.Any = @core.from_entries([
     ("port", @core.any(port)),
     ("handler", handler.cast()),
@@ -502,9 +504,9 @@ pub fn FsFile::close(self : FsFile) -> Unit {
 
 ///|
 /// Read from file
-pub async fn FsFile::read(self : FsFile, buffer : @core.Any) -> Int {
+pub async fn FsFile::read(self : FsFile, buffer : @core.Any) -> Int32 {
   let buffer_any : @core.Any = buffer.cast()
-  let promise : @core.Promise[Int] = self
+  let promise : @core.Promise[Int32] = self
     .as_any()
     ._call("read", [buffer_any])
     .cast()
@@ -513,9 +515,9 @@ pub async fn FsFile::read(self : FsFile, buffer : @core.Any) -> Int {
 
 ///|
 /// Write to file
-pub async fn FsFile::write(self : FsFile, data : @core.Any) -> Int {
+pub async fn FsFile::write(self : FsFile, data : @core.Any) -> Int32 {
   let data_any : @core.Any = data.cast()
-  let promise : @core.Promise[Int] = self
+  let promise : @core.Promise[Int32] = self
     .as_any()
     ._call("write", [data_any])
     .cast()
@@ -524,8 +526,12 @@ pub async fn FsFile::write(self : FsFile, data : @core.Any) -> Int {
 
 ///|
 /// Seek file position
-pub async fn FsFile::seek(self : FsFile, offset : Int, whence : Int) -> Int {
-  let promise : @core.Promise[Int] = self
+pub async fn FsFile::seek(
+  self : FsFile,
+  offset : Int32,
+  whence : Int32,
+) -> Int32 {
+  let promise : @core.Promise[Int32] = self
     .as_any()
     ._call("seek", [@core.any(offset), @core.any(whence)])
     .cast()
@@ -626,7 +632,7 @@ pub fn Command::Command(
   ffi_new_command(
     program,
     args
-    .map(fn(a) { @core.any(a.map(fn(s) { @core.any(s) })) })
+    .map(fn(a) { @core.any(FixedArray::from_array(a[:])) })
     .unwrap_or(@global.undefined()),
     cwd.map(fn(c) { @core.any(c) }).unwrap_or(@global.undefined()),
     env.unwrap_or(@global.undefined()),
@@ -646,7 +652,7 @@ pub fn CommandOutput::as_any(self : CommandOutput) -> @core.Any = "%identity"
 
 ///|
 /// Get exit code from CommandOutput
-pub fn CommandOutput::code(self : CommandOutput) -> Int {
+pub fn CommandOutput::code(self : CommandOutput) -> Int32 {
   self.as_any()["code"].cast()
 }
 
@@ -704,7 +710,7 @@ pub fn ChildProcess::as_any(self : ChildProcess) -> @core.Any = "%identity"
 
 ///|
 /// Get process ID
-pub fn ChildProcess::pid(self : ChildProcess) -> Int {
+pub fn ChildProcess::pid(self : ChildProcess) -> Int32 {
   self.as_any()["pid"].cast()
 }
 
@@ -736,7 +742,7 @@ pub fn CommandStatus::as_any(self : CommandStatus) -> @core.Any = "%identity"
 
 ///|
 /// Get exit code from CommandStatus
-pub fn CommandStatus::code(self : CommandStatus) -> Int {
+pub fn CommandStatus::code(self : CommandStatus) -> Int32 {
   self.as_any()["code"].cast()
 }
 

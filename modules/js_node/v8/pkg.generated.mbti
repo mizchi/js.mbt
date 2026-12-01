@@ -9,7 +9,7 @@ import {
 
 // Values
 #alias(cached_data_version_tag)
-pub fn cachedDataVersionTag() -> Int
+pub fn cachedDataVersionTag() -> Int32
 
 pub fn deserialize(@buffer.Buffer) -> @js_core.Any
 
@@ -31,7 +31,7 @@ pub fn serialize(@js_core.Any) -> @buffer.Buffer
 pub fn setFlagsFromString(String) -> Unit
 
 #alias(set_heap_snapshot_near_heap_limit)
-pub fn setHeapSnapshotNearHeapLimit(Int) -> Unit
+pub fn setHeapSnapshotNearHeapLimit(Int32) -> Unit
 
 #alias(stop_coverage)
 pub fn stopCoverage() -> Unit
@@ -50,7 +50,7 @@ pub type Deserializer
 pub fn Deserializer::Deserializer(@buffer.Buffer) -> Self
 pub fn Deserializer::as_any(Self) -> @js_core.Any
 #alias(get_wire_format_version)
-pub fn Deserializer::getWireFormatVersion(Self) -> Int
+pub fn Deserializer::getWireFormatVersion(Self) -> Int32
 #deprecated
 pub fn Deserializer::new(@buffer.Buffer) -> Self
 #alias(read_double)
@@ -58,46 +58,46 @@ pub fn Deserializer::readDouble(Self) -> Double
 #alias(read_header)
 pub fn Deserializer::readHeader(Self) -> Bool
 #alias(read_raw_bytes)
-pub fn Deserializer::readRawBytes(Self, Int) -> @buffer.Buffer
+pub fn Deserializer::readRawBytes(Self, Int32) -> @buffer.Buffer
 #alias(read_uint32)
-pub fn Deserializer::readUint32(Self) -> Int
+pub fn Deserializer::readUint32(Self) -> Int32
 #alias(read_value)
 pub fn Deserializer::readValue(Self) -> @js_core.Any
 #alias(transferArrayBuffer)
-pub fn Deserializer::transfer_array_buffer(Self, Int, @arraybuffer.ArrayBuffer) -> Unit
+pub fn Deserializer::transfer_array_buffer(Self, Int32, @arraybuffer.ArrayBuffer) -> Unit
 
 #external
 pub type HeapCodeStatistics
 pub fn HeapCodeStatistics::as_any(Self) -> @js_core.Any
-pub fn HeapCodeStatistics::bytecode_and_metadata_size(Self) -> Int
-pub fn HeapCodeStatistics::code_and_metadata_size(Self) -> Int
-pub fn HeapCodeStatistics::cpu_profiler_metadata_size(Self) -> Int
-pub fn HeapCodeStatistics::external_script_source_size(Self) -> Int
+pub fn HeapCodeStatistics::bytecode_and_metadata_size(Self) -> Int32
+pub fn HeapCodeStatistics::code_and_metadata_size(Self) -> Int32
+pub fn HeapCodeStatistics::cpu_profiler_metadata_size(Self) -> Int32
+pub fn HeapCodeStatistics::external_script_source_size(Self) -> Int32
 
 #external
 pub type HeapSpaceStatistics
 pub fn HeapSpaceStatistics::as_any(Self) -> @js_core.Any
-pub fn HeapSpaceStatistics::physical_space_size(Self) -> Int
-pub fn HeapSpaceStatistics::space_available_size(Self) -> Int
+pub fn HeapSpaceStatistics::physical_space_size(Self) -> Int32
+pub fn HeapSpaceStatistics::space_available_size(Self) -> Int32
 pub fn HeapSpaceStatistics::space_name(Self) -> String
-pub fn HeapSpaceStatistics::space_size(Self) -> Int
-pub fn HeapSpaceStatistics::space_used_size(Self) -> Int
+pub fn HeapSpaceStatistics::space_size(Self) -> Int32
+pub fn HeapSpaceStatistics::space_used_size(Self) -> Int32
 
 #external
 pub type HeapStatistics
 pub fn HeapStatistics::as_any(Self) -> @js_core.Any
-pub fn HeapStatistics::does_zap_garbage(Self) -> Int
-pub fn HeapStatistics::external_memory(Self) -> Int
-pub fn HeapStatistics::heap_size_limit(Self) -> Int
-pub fn HeapStatistics::malloced_memory(Self) -> Int
-pub fn HeapStatistics::number_of_detached_contexts(Self) -> Int
-pub fn HeapStatistics::number_of_native_contexts(Self) -> Int
-pub fn HeapStatistics::peak_malloced_memory(Self) -> Int
-pub fn HeapStatistics::total_available_size(Self) -> Int
-pub fn HeapStatistics::total_heap_size(Self) -> Int
-pub fn HeapStatistics::total_heap_size_executable(Self) -> Int
-pub fn HeapStatistics::total_physical_size(Self) -> Int
-pub fn HeapStatistics::used_heap_size(Self) -> Int
+pub fn HeapStatistics::does_zap_garbage(Self) -> Int32
+pub fn HeapStatistics::external_memory(Self) -> Int32
+pub fn HeapStatistics::heap_size_limit(Self) -> Int32
+pub fn HeapStatistics::malloced_memory(Self) -> Int32
+pub fn HeapStatistics::number_of_detached_contexts(Self) -> Int32
+pub fn HeapStatistics::number_of_native_contexts(Self) -> Int32
+pub fn HeapStatistics::peak_malloced_memory(Self) -> Int32
+pub fn HeapStatistics::total_available_size(Self) -> Int32
+pub fn HeapStatistics::total_heap_size(Self) -> Int32
+pub fn HeapStatistics::total_heap_size_executable(Self) -> Int32
+pub fn HeapStatistics::total_physical_size(Self) -> Int32
+pub fn HeapStatistics::used_heap_size(Self) -> Int32
 
 #external
 pub type Serializer
@@ -108,7 +108,7 @@ pub fn Serializer::new() -> Self
 #alias(release_buffer)
 pub fn Serializer::releaseBuffer(Self) -> @buffer.Buffer
 #alias(transfer_array_buffer)
-pub fn Serializer::transferArrayBuffer(Self, Int, @arraybuffer.ArrayBuffer) -> Unit
+pub fn Serializer::transferArrayBuffer(Self, Int32, @arraybuffer.ArrayBuffer) -> Unit
 #alias(write_header)
 pub fn Serializer::writeHeader(Self) -> Unit
 #alias(write_value)
@@ -118,7 +118,7 @@ pub fn Serializer::write_double(Self, Double) -> Unit
 #alias(writeRawBytes)
 pub fn Serializer::write_raw_bytes(Self, @js_core.Any) -> Unit
 #alias(writeUint32)
-pub fn Serializer::write_uint32(Self, Int) -> Unit
+pub fn Serializer::write_uint32(Self, Int32) -> Unit
 
 // Type aliases
 

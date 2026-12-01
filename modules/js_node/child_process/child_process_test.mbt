@@ -4,39 +4,46 @@
 ///|
 /// Test execSync executes command and returns output
 test "execSync returns command output" {
-  let output = execSync("echo hello")
+  let output = @child_process.execSync("echo hello")
   inspect(output.contains("hello"), content="true")
 }
 
 ///|
 /// Test execSync with cwd option
 test "execSync with cwd option" {
-  let output = execSync("pwd", cwd="/tmp")
+  let output = @child_process.execSync("pwd", cwd="/tmp")
   inspect(output.contains("tmp"), content="true")
 }
 
 ///|
 test "execSync with input string" {
-  let output = execSync("cat", input="test input")
+  let output = @child_process.execSync("cat", input="test input")
   assert_true(output.contains("test input"))
 }
 
 ///|
 test "execSync with env option" {
   let env_obj = @core.from_entries([("TEST_VAR", @core.any("custom_value"))]).cast()
-  let output = execSync("echo $TEST_VAR", shell="/bin/sh", env=env_obj)
+  let output = @child_process.execSync(
+    "echo $TEST_VAR",
+    shell="/bin/sh",
+    env=env_obj,
+  )
   assert_true(output.contains("custom_value"))
 }
 
 ///|
 test "execSync with timeout option" {
-  let output = execSync("echo quick", timeout=5000)
+  let output = @child_process.execSync("echo quick", timeout=5000)
   assert_true(output.contains("quick"))
 }
 
 ///|
 test "execSync captures stdout correctly" {
-  let output = execSync("echo 'line1' && echo 'line2'", shell="/bin/sh")
+  let output = @child_process.execSync(
+    "echo 'line1' && echo 'line2'",
+    shell="/bin/sh",
+  )
   assert_true(output.contains("line1"))
   assert_true(output.contains("line2"))
 }
@@ -47,7 +54,10 @@ test "execSync throws error for non-existent command" {
   let mut error_caught = false
   try {
     // Use stdio="pipe" to suppress error output to console
-    let _ = execSync("/nonexistent/command/that/does/not/exist", stdio="pipe")
+    let _ = @child_process.execSync(
+      "/nonexistent/command/that/does/not/exist",
+      stdio="pipe",
+    )
   } catch {
     _ => error_caught = true // Catch any error type
   }
@@ -59,7 +69,7 @@ test "execSync throws error for non-existent command" {
 test "execSync throws error for failing command" {
   let mut error_caught = false
   try {
-    let _ = execSync("exit 1", shell="/bin/sh")
+    let _ = @child_process.execSync("exit 1", shell="/bin/sh")
   } catch {
     _ => error_caught = true // Catch any error type
   }
@@ -71,7 +81,7 @@ test "execSync throws error for failing command" {
 test "execFileSync throws error for non-existent file" {
   let mut error_caught = false
   try {
-    let _ = execFileSync("/nonexistent/file")
+    let _ = @child_process.execFileSync("/nonexistent/file")
   } catch {
     _ => error_caught = true // Catch any error type
   }
@@ -90,14 +100,14 @@ test "execFileSync throws error for non-existent file" {
 ///|
 /// Test spawnSync executes command synchronously
 test "spawnSync returns SpawnSyncResult" {
-  let result = spawnSync("echo", args=["test"])
+  let result = @child_process.spawnSync("echo", args=["test"])
   let pid = result.pid()
   inspect(pid > 0, content="true")
 }
 
 ///|
 test "spawnSync executes command and returns result" {
-  let result = spawnSync("echo", args=["hello", "world"])
+  let result = @child_process.spawnSync("echo", args=["hello", "world"])
   assert_true(result.pid() > 0)
   let status = result.status()
   assert_eq(status, Some(0))
@@ -105,14 +115,19 @@ test "spawnSync executes command and returns result" {
 
 ///|
 test "spawnSync with shell option" {
-  let result = spawnSync("echo $HOME", shell=true)
+  let result = @child_process.spawnSync("echo $HOME", shell=true)
   assert_true(result.pid() > 0)
 }
 
 ///|
 test "spawnSync with env option" {
   let env_obj = @core.from_entries([("TEST_VAR", @core.any("test_value"))]).cast()
-  let result = spawnSync("echo", args=["$TEST_VAR"], shell=true, env=env_obj)
+  let result = @child_process.spawnSync(
+    "echo",
+    args=["$TEST_VAR"],
+    shell=true,
+    env=env_obj,
+  )
   let stdout = result.stdout()
   let buffer : @buffer.Buffer = @core.identity(stdout)
   let stdout_str = buffer.toString()
@@ -121,14 +136,14 @@ test "spawnSync with env option" {
 
 ///|
 test "spawnSync with timeout option" {
-  let result = spawnSync("echo", args=["test"], timeout=5000)
+  let result = @child_process.spawnSync("echo", args=["test"], timeout=5000)
   assert_true(result.pid() > 0)
 }
 
 ///|
 test "spawnSync handles non-existent command with error" {
   // Use stdio="pipe" to suppress error output to console
-  let result = spawnSync("/nonexistent/command", stdio="pipe")
+  let result = @child_process.spawnSync("/nonexistent/command", stdio="pipe")
   // Error is a Js object (not nullish) when command is not found
   let error : @core.Any = result.error().cast()
   inspect(@core.is_nullish(error), content="false")
@@ -139,7 +154,7 @@ test "spawnSync handles non-existent command with error" {
 ///|
 test "spawnSync handles command not found" {
   // Use stdio="pipe" to suppress error output to console
-  let result = spawnSync("/nonexistent/command", stdio="pipe")
+  let result = @child_process.spawnSync("/nonexistent/command", stdio="pipe")
   let error : @core.Any = result.error().cast()
   // Error field exists as a Js object
   assert_true(@core.is_object(error))
@@ -147,7 +162,7 @@ test "spawnSync handles command not found" {
 
 ///|
 test "spawnSync captures output in result" {
-  let result = spawnSync("echo", args=["captured"])
+  let result = @child_process.spawnSync("echo", args=["captured"])
   let stdout = result.stdout()
   let buffer : @buffer.Buffer = @core.identity(stdout)
   let stdout_str = buffer.toString()
@@ -157,33 +172,37 @@ test "spawnSync captures output in result" {
 ///|
 /// Test execFileSync executes file
 test "execFileSync returns output" {
-  let output = execFileSync("echo", args=["hello"])
+  let output = @child_process.execFileSync("echo", args=["hello"])
   inspect(output.contains("hello"), content="true")
 }
 
 ///|
 test "execFileSync executes file and returns output" {
-  let output = execFileSync("echo", args=["test", "message"])
+  let output = @child_process.execFileSync("echo", args=["test", "message"])
   assert_true(output.contains("test"))
   assert_true(output.contains("message"))
 }
 
 ///|
 test "execFileSync with working directory" {
-  let output = execFileSync("pwd", cwd="/tmp")
+  let output = @child_process.execFileSync("pwd", cwd="/tmp")
   assert_true(output.contains("tmp"))
 }
 
 ///|
 test "execFileSync with env option" {
   let env_obj = @core.from_entries([("MY_VAR", @core.any("file_value"))]).cast()
-  let output = execFileSync("sh", args=["-c", "echo $MY_VAR"], env=env_obj)
+  let output = @child_process.execFileSync(
+    "sh",
+    args=["-c", "echo $MY_VAR"],
+    env=env_obj,
+  )
   assert_true(output.contains("file_value"))
 }
 
 ///|
 test "execFileSync with timeout option" {
-  let output = execFileSync("echo", args=["fast"], timeout=5000)
+  let output = @child_process.execFileSync("echo", args=["fast"], timeout=5000)
   assert_true(output.contains("fast"))
 }
 
@@ -192,7 +211,7 @@ test "execFileSync with timeout option" {
 ///|
 /// Test spawn returns ChildProcess
 test "spawn returns ChildProcess" {
-  let proc = spawn("echo", args=["test"])
+  let proc = @child_process.spawn("echo", args=["test"])
   let pid = proc.pid()
   inspect(pid > 0, content="true")
 }
@@ -210,7 +229,7 @@ test "fork returns ChildProcess" {
 ///|
 /// Test ChildProcess has pid property
 test "ChildProcess has pid property" {
-  let proc = spawn("echo", args=["test"])
+  let proc = @child_process.spawn("echo", args=["test"])
   let pid = proc.pid()
   inspect(pid > 0, content="true")
 }
@@ -218,7 +237,7 @@ test "ChildProcess has pid property" {
 ///|
 /// Test ChildProcess has killed property
 test "ChildProcess has killed property" {
-  let proc = spawn("echo", args=["test"])
+  let proc = @child_process.spawn("echo", args=["test"])
   let killed = proc.killed()
   inspect(killed == false, content="true")
 }
@@ -226,7 +245,7 @@ test "ChildProcess has killed property" {
 ///|
 /// Test ChildProcess implements EventEmitter trait
 test "ChildProcess implements EventEmitter trait" {
-  let proc = spawn("echo", args=["test"]).as_event_emitter()
+  let proc = @child_process.spawn("echo", args=["test"]).as_event_emitter()
 
   // Test that we can use EventEmitter trait methods via explicit trait call
   proc.on("close", fn(_) { () })
@@ -237,7 +256,7 @@ test "ChildProcess implements EventEmitter trait" {
 ///|
 /// Test ChildProcess kill method
 test "ChildProcess kill method exists" {
-  let proc = spawn("sleep", args=["10"])
+  let proc = @child_process.spawn("sleep", args=["10"])
   let killed = proc.kill()
   inspect(killed || !killed, content="true")
 }
@@ -245,7 +264,7 @@ test "ChildProcess kill method exists" {
 ///|
 /// Test ChildProcess kill with signal
 test "ChildProcess kill with signal" {
-  let proc = spawn("sleep", args=["10"])
+  let proc = @child_process.spawn("sleep", args=["10"])
   let killed = proc.kill(signal="SIGTERM")
   inspect(killed || !killed, content="true")
 }
@@ -253,7 +272,7 @@ test "ChildProcess kill with signal" {
 ///|
 /// Test ChildProcess on_stderr_data
 test "ChildProcess on_stderr_data captures error output" {
-  let proc = spawn("sh", args=["-c", "echo error >&2"])
+  let proc = @child_process.spawn("sh", args=["-c", "echo error >&2"])
   proc.on_stderr_data(fn(_) {
     // Callback registered successfully
     ()
@@ -266,7 +285,7 @@ test "ChildProcess on_stderr_data captures error output" {
 ///|
 /// Test ChildProcess unref method
 test "ChildProcess unref method exists" {
-  let proc = spawn("echo", args=["test"])
+  let proc = @child_process.spawn("echo", args=["test"])
   proc.unref()
   inspect(true, content="true")
 }
@@ -274,7 +293,7 @@ test "ChildProcess unref method exists" {
 ///|
 /// Test ChildProcess ref_ method
 test "ChildProcess ref_ method exists" {
-  let proc = spawn("echo", args=["test"])
+  let proc = @child_process.spawn("echo", args=["test"])
   proc.ref_()
   inspect(true, content="true")
 }
@@ -284,7 +303,7 @@ test "ChildProcess ref_ method exists" {
 ///|
 /// Test SpawnSyncResult has status property
 test "SpawnSyncResult has status property" {
-  let result = spawnSync("echo", args=["test"])
+  let result = @child_process.spawnSync("echo", args=["test"])
   let _status = result.status()
   inspect(true, content="true")
 }
@@ -292,7 +311,7 @@ test "SpawnSyncResult has status property" {
 ///|
 /// Test SpawnSyncResult has stdout/stderr
 test "SpawnSyncResult has stdout and stderr" {
-  let result = spawnSync("echo", args=["test"])
+  let result = @child_process.spawnSync("echo", args=["test"])
   let _stdout = result.stdout()
   let _stderr = result.stderr()
   inspect(true, content="true")

@@ -9,19 +9,19 @@ import {
 
 // Values
 #alias(access_sync)
-pub fn accessSync(String, mode? : Int) -> Unit raise @js_core.ThrowError
+pub fn accessSync(String, mode? : Int32) -> Unit raise @js_core.ThrowError
 
 #alias(appendFileSync)
 pub fn append_file_sync(String, @js_core.Any) -> Unit raise @js_core.ThrowError
 
 #alias(chmod_sync)
-pub fn chmodSync(String, Int) -> Unit raise @js_core.ThrowError
+pub fn chmodSync(String, Int32) -> Unit raise @js_core.ThrowError
 
 #alias(chown_sync)
-pub fn chownSync(String, Int, Int) -> Unit raise @js_core.ThrowError
+pub fn chownSync(String, Int32, Int32) -> Unit raise @js_core.ThrowError
 
 #alias(close_sync)
-pub fn closeSync(Int) -> Unit raise @js_core.ThrowError
+pub fn closeSync(Int32) -> Unit raise @js_core.ThrowError
 
 pub fn copyFileSync(String, String) -> Unit raise @js_core.ThrowError
 
@@ -35,22 +35,22 @@ pub fn createWriteStream(String) -> @stream.Writable
 #alias(exists_sync)
 pub fn existsSync(String) -> Bool
 
-pub fn fs_F_OK() -> Int
+pub fn fs_F_OK() -> Int32
 
-pub fn fs_R_OK() -> Int
+pub fn fs_R_OK() -> Int32
 
-pub fn fs_W_OK() -> Int
+pub fn fs_W_OK() -> Int32
 
-pub fn fs_X_OK() -> Int
+pub fn fs_X_OK() -> Int32
 
 #alias(mkdir_sync)
 pub fn mkdirSync(String, recursive? : Bool) -> Unit raise @js_core.ThrowError
 
 #alias(open_sync)
-pub fn openSync(String, String, mode? : Int) -> Int raise @js_core.ThrowError
+pub fn openSync(String, String, mode? : Int32) -> Int32 raise @js_core.ThrowError
 
 #alias(read_sync)
-pub fn readSync(Int, @buffer.Buffer, Int, Int, Int?) -> Int raise @js_core.ThrowError
+pub fn readSync(Int32, @buffer.Buffer, Int32, Int32, Int32?) -> Int32 raise @js_core.ThrowError
 
 pub fn read_file_as_buffer(String) -> @buffer.Buffer raise @js_core.ThrowError
 
@@ -86,7 +86,7 @@ pub fn statSync(String) -> Stat raise @js_core.ThrowError
 pub fn symlinkSync(String, String, type_? : String) -> Unit raise @js_core.ThrowError
 
 #alias(truncate_sync)
-pub fn truncateSync(String, len? : Int) -> Unit raise @js_core.ThrowError
+pub fn truncateSync(String, len? : Int32) -> Unit raise @js_core.ThrowError
 
 #alias(unlink_sync)
 pub fn unlinkSync(String) -> Unit raise @js_core.ThrowError
@@ -97,7 +97,7 @@ pub fn watch(String, persistent? : Bool, recursive? : Bool, encoding? : String, 
 pub fn writeFileSync(String, @js_core.Any) -> Unit raise @js_core.ThrowError
 
 #alias(write_sync)
-pub fn writeSync(Int, @buffer.Buffer, Int, Int, Int?) -> Int raise @js_core.ThrowError
+pub fn writeSync(Int32, @buffer.Buffer, Int32, Int32, Int32?) -> Int32 raise @js_core.ThrowError
 
 // Errors
 
@@ -114,7 +114,7 @@ pub fn Stat::as_any(Self) -> @js_core.Any
 pub fn Stat::isDirectory(Self) -> Bool
 pub fn Stat::isFile(Self) -> Bool
 pub fn Stat::mtime_ms(Self) -> Float
-pub fn Stat::size(Self) -> Int
+pub fn Stat::size(Self) -> Int32
 
 // Type aliases
 

@@ -8,9 +8,9 @@ import {
 // Values
 pub async fn create(options? : CreateOptions) -> Tab
 
-pub async fn duplicate(Int) -> Tab
+pub async fn duplicate(Int32) -> Tab
 
-pub async fn get(Int) -> Tab
+pub async fn get(Int32) -> Tab
 
 pub async fn get_current() -> Tab?
 
@@ -18,21 +18,21 @@ pub fn on_activated((@js_core.Any) -> Unit) -> Unit
 
 pub fn on_created((Tab) -> Unit) -> Unit
 
-pub fn on_removed((Int, @js_core.Any) -> Unit) -> Unit
+pub fn on_removed((Int32, @js_core.Any) -> Unit) -> Unit
 
-pub fn on_updated((Int, @js_core.Any, Tab) -> Unit) -> Unit
+pub fn on_updated((Int32, @js_core.Any, Tab) -> Unit) -> Unit
 
 pub async fn query(options? : QueryOptions) -> Array[Tab]
 
-pub async fn reload(Int, bypass_cache? : Bool) -> Unit
+pub async fn reload(Int32, bypass_cache? : Bool) -> Unit
 
-pub async fn remove(Array[Int]) -> Unit
+pub async fn remove(Array[Int32]) -> Unit
 
-pub async fn remove_tab(Int) -> Unit
+pub async fn remove_tab(Int32) -> Unit
 
-pub async fn send_message(Int, @js_core.Any) -> @js_core.Any
+pub async fn send_message(Int32, @js_core.Any) -> @js_core.Any
 
-pub async fn update(Int, UpdateOptions) -> Tab
+pub async fn update(Int32, UpdateOptions) -> Tab
 
 // Errors
 
@@ -41,9 +41,9 @@ pub(all) struct CreateOptions {
   url : String?
   active : Bool?
   pinned : Bool?
-  window_id : Int?
-  index : Int?
-  opener_tab_id : Int?
+  window_id : Int32?
+  index : Int32?
+  opener_tab_id : Int32?
 }
 pub fn CreateOptions::default() -> Self
 
@@ -53,16 +53,16 @@ pub(all) struct QueryOptions {
   highlighted : Bool?
   pinned : Bool?
   url : String?
-  window_id : Int?
-  index : Int?
+  window_id : Int32?
+  index : Int32?
   status : String?
 }
 pub fn QueryOptions::default() -> Self
 
 pub struct Tab {
-  id : Int?
-  index : Int
-  window_id : Int
+  id : Int32?
+  index : Int32
+  window_id : Int32
   highlighted : Bool
   active : Bool
   pinned : Bool
@@ -71,8 +71,8 @@ pub struct Tab {
   fav_icon_url : String?
   status : String?
   incognito : Bool
-  width : Int?
-  height : Int?
+  width : Int32?
+  height : Int32?
 }
 pub fn Tab::as_any(Self) -> @js_core.Any
 pub fn Tab::from_any(@js_core.Any) -> Self

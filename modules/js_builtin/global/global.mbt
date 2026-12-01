@@ -35,7 +35,7 @@ pub extern "js" fn isFinite(v : Double) -> Bool =
 ///| Number Parsing
 
 ///|
-extern "js" fn ffi_parse_int(string : String, radix : Int) -> @core.Any =
+extern "js" fn ffi_parse_int(string : String, radix : Int32) -> @core.Any =
   #| (string, radix) => parseInt(string, radix)
 
 ///|
@@ -48,7 +48,7 @@ extern "js" fn ffi_parse_float(string : String) -> @core.Any =
 /// Parse a string and return an integer.
 /// If radix is not provided, it defaults to 10 (or 16 if string starts with "0x").
 #alias(parse_int)
-pub fn parseInt(string : String, radix? : Int = 10) -> Int? {
+pub fn parseInt(string : String, radix~ : Int32 = 10) -> Int32? {
   let result = ffi_parse_int(string, radix)
   if isNaN(result) {
     None

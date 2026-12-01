@@ -22,8 +22,8 @@ pub fn BufferJSON::type_(self : BufferJSON) -> String {
 
 ///|
 /// Get the data as an array of bytes
-pub fn BufferJSON::data(self : BufferJSON) -> Array[Int] {
-  self.as_any()["data"].cast()
+pub fn BufferJSON::data(self : BufferJSON) -> Array[Int32] {
+  Array::from_fixed_array(self.as_any()["data"].cast())
 }
 
 ///|
@@ -40,7 +40,7 @@ extern "js" fn buffer_to_js_any(buf : Buffer) -> @core.Any =
 /// Create a Buffer from a string with optional encoding
 pub fn Buffer::from_string(
   str : String,
-  encoding? : String = "utf-8",
+  encoding~ : String = "utf-8",
 ) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
   ctor._call("from", [@core.any(str), @core.any(encoding)]).cast()
@@ -48,17 +48,17 @@ pub fn Buffer::from_string(
 
 ///|
 /// Create a Buffer from an array of bytes
-pub fn Buffer::from_array(arr : Array[Int]) -> Buffer {
+pub fn Buffer::from_array(arr : Array[Int32]) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
-  ctor._call("from", [@core.any(@core.any(arr))]).cast()
+  ctor._call("from", [@core.any(FixedArray::from_array(arr[:]))]).cast()
 }
 
 ///|
 /// Create a Buffer from an ArrayBuffer
 pub fn Buffer::from_arraybuffer(
   ab : @arraybuffer.ArrayBuffer,
-  byte_offset? : Int = 0,
-  length? : Int,
+  byte_offset~ : Int32 = 0,
+  length? : Int32,
 ) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
   match length {
@@ -80,9 +80,9 @@ pub fn Buffer::from_buffer(buf : Buffer) -> Buffer {
 ///|
 /// Allocate a new zero-filled buffer
 pub fn Buffer::alloc(
-  size : Int,
+  size : Int32,
   fill? : @core.Any,
-  encoding? : String = "utf-8",
+  encoding~ : String = "utf-8",
 ) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
   match fill {
@@ -95,7 +95,7 @@ pub fn Buffer::alloc(
 ///|
 /// Allocate an uninitialized buffer (faster but potentially insecure)
 #alias(alloc_unsafe)
-pub fn Buffer::allocUnsafe(size : Int) -> Buffer {
+pub fn Buffer::allocUnsafe(size : Int32) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
   ctor._call("allocUnsafe", [@core.any(size)]).cast()
 }
@@ -118,7 +118,7 @@ pub fn Buffer::isEncoding(encoding : String) -> Bool {
 
 ///|
 /// Compare two buffers
-pub fn Buffer::compare(buf1 : Buffer, buf2 : Buffer) -> Int {
+pub fn Buffer::compare(buf1 : Buffer, buf2 : Buffer) -> Int32 {
   let ctor : @core.Any = buffer_constructor() |> @core.any
   ctor
   ._call("compare", [
@@ -130,9 +130,9 @@ pub fn Buffer::compare(buf1 : Buffer, buf2 : Buffer) -> Int {
 
 ///|
 /// Concatenate an array of buffers
-pub fn Buffer::concat(list : Array[Buffer], total_length? : Int) -> Buffer {
+pub fn Buffer::concat(list : Array[Buffer], total_length? : Int32) -> Buffer {
   let ctor : @core.Any = buffer_constructor() |> @core.any
-  let list_js = @core.any(list)
+  let list_js = @core.any(FixedArray::from_array(list[:]))
   match total_length {
     Some(len) =>
       ctor._call("concat", [@core.any(list_js), @core.any(len)]).cast()
@@ -143,14 +143,14 @@ pub fn Buffer::concat(list : Array[Buffer], total_length? : Int) -> Buffer {
 ///|
 /// Get the byte length of a string when encoded
 #alias(byte_length)
-pub fn Buffer::byteLength(str : String, encoding? : String = "utf-8") -> Int {
+pub fn Buffer::byteLength(str : String, encoding~ : String = "utf-8") -> Int32 {
   let ctor : @core.Any = buffer_constructor() |> @core.any
   ctor._call("byteLength", [@core.any(str), @core.any(encoding)]).cast()
 }
 
 ///|
 /// Get the length of the buffer in bytes
-pub fn Buffer::length(self : Self) -> Int {
+pub fn Buffer::length(self : Self) -> Int32 {
   self.as_any()["length"].cast()
 }
 
@@ -159,9 +159,9 @@ pub fn Buffer::length(self : Self) -> Int {
 #alias(to_string)
 pub fn Buffer::toString(
   self : Self,
-  encoding? : String = "utf-8",
-  start? : Int = 0,
-  end? : Int,
+  encoding~ : String = "utf-8",
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> String {
   let self_any = self.as_any()
   match end {
@@ -179,10 +179,10 @@ pub fn Buffer::toString(
 pub fn Buffer::write(
   self : Self,
   str : String,
-  offset? : Int = 0,
-  length? : Int,
-  encoding? : String = "utf-8",
-) -> Int {
+  offset~ : Int32 = 0,
+  length? : Int32,
+  encoding~ : String = "utf-8",
+) -> Int32 {
   let buf_js = self.as_any()
   match length {
     Some(len) =>
@@ -203,7 +203,7 @@ pub fn Buffer::write(
 
 ///|
 /// Create a view of a portion of the buffer
-pub fn Buffer::slice(self : Self, start? : Int = 0, end? : Int) -> Buffer {
+pub fn Buffer::slice(self : Self, start~ : Int32 = 0, end? : Int32) -> Buffer {
   let buf_js = self.as_any()
   match end {
     Some(e) => buf_js._call("slice", [@core.any(start), @core.any(e)]).cast()
@@ -213,7 +213,11 @@ pub fn Buffer::slice(self : Self, start? : Int = 0, end? : Int) -> Buffer {
 
 ///|
 /// Create a subarray (TypedArray-compatible view)
-pub fn Buffer::subarray(self : Self, start? : Int = 0, end? : Int) -> Buffer {
+pub fn Buffer::subarray(
+  self : Self,
+  start~ : Int32 = 0,
+  end? : Int32,
+) -> Buffer {
   let buf_js = self.as_any()
   match end {
     Some(e) => buf_js._call("subarray", [@core.any(start), @core.any(e)]).cast()
@@ -226,10 +230,10 @@ pub fn Buffer::subarray(self : Self, start? : Int = 0, end? : Int) -> Buffer {
 pub fn Buffer::copy(
   self : Self,
   target : Buffer,
-  target_start? : Int = 0,
-  source_start? : Int = 0,
-  source_end? : Int,
-) -> Int {
+  target_start~ : Int32 = 0,
+  source_start~ : Int32 = 0,
+  source_end? : Int32,
+) -> Int32 {
   let buf_js = self.as_any()
   match source_end {
     Some(se) =>
@@ -257,9 +261,9 @@ pub fn Buffer::copy(
 pub fn Buffer::fill(
   self : Self,
   value : @core.Any,
-  offset? : Int = 0,
-  end? : Int,
-  encoding? : String = "utf-8",
+  offset~ : Int32 = 0,
+  end? : Int32,
+  encoding~ : String = "utf-8",
 ) -> Buffer {
   let buf_js = self.as_any()
   match end {
@@ -287,11 +291,11 @@ pub fn Buffer::equals(self : Self, other : Buffer) -> Bool {
 pub fn Buffer::compare_with(
   self : Self,
   target : Buffer,
-  target_start? : Int = 0,
-  target_end? : Int,
-  source_start? : Int = 0,
-  source_end? : Int,
-) -> Int {
+  target_start~ : Int32 = 0,
+  target_end? : Int32,
+  source_start~ : Int32 = 0,
+  source_end? : Int32,
+) -> Int32 {
   let buf_js = self.as_any()
   // Build args as @core.Any array for @core.any compatibility
   let args : Array[@core.Any] = [
@@ -315,8 +319,8 @@ pub fn Buffer::compare_with(
 pub fn Buffer::includes(
   self : Self,
   value : @core.Any,
-  byte_offset? : Int = 0,
-  encoding? : String = "utf-8",
+  byte_offset~ : Int32 = 0,
+  encoding~ : String = "utf-8",
 ) -> Bool {
   self
   .as_any()
@@ -330,9 +334,9 @@ pub fn Buffer::includes(
 pub fn Buffer::indexOf(
   self : Self,
   value : @core.Any,
-  byte_offset? : Int = 0,
-  encoding? : String = "utf-8",
-) -> Int {
+  byte_offset~ : Int32 = 0,
+  encoding~ : String = "utf-8",
+) -> Int32 {
   self
   .as_any()
   ._call("indexOf", [value, @core.any(byte_offset), @core.any(encoding)])
@@ -345,9 +349,9 @@ pub fn Buffer::indexOf(
 pub fn Buffer::lastIndexOf(
   self : Self,
   value : @core.Any,
-  byte_offset? : Int,
-  encoding? : String = "utf-8",
-) -> Int {
+  byte_offset? : Int32,
+  encoding~ : String = "utf-8",
+) -> Int32 {
   let buf_js = self.as_any()
   match byte_offset {
     Some(offset) =>
@@ -387,7 +391,7 @@ pub fn Buffer::buffer(self : Self) -> @arraybuffer.ArrayBuffer {
 ///|
 /// Get the byte offset in the underlying ArrayBuffer
 #alias(byte_offset)
-pub fn Buffer::byteOffset(self : Self) -> Int {
+pub fn Buffer::byteOffset(self : Self) -> Int32 {
   self.as_any()["byteOffset"].cast()
 }
 

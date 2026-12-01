@@ -9,13 +9,17 @@
 extern "wasm" fn wasm_get(obj : Any, key : String) -> Any = "jscore" "get"
 
 ///|
-extern "wasm" fn wasm_get_by_index(obj : Any, index : Int) -> Any = "jscore" "get_by_index"
+extern "wasm" fn wasm_get_by_index(obj : Any, index : Int32) -> Any = "jscore" "get_by_index"
 
 ///|
 extern "wasm" fn wasm_set(obj : Any, key : String, value : Any) -> Unit = "jscore" "set"
 
 ///|
-extern "wasm" fn wasm_set_by_index(obj : Any, index : Int, value : Any) -> Unit = "jscore" "set_by_index"
+extern "wasm" fn wasm_set_by_index(
+  obj : Any,
+  index : Int32,
+  value : Any,
+) -> Unit = "jscore" "set_by_index"
 
 // Fixed-arity call functions (WASM can't use Array in extern)
 
@@ -154,7 +158,7 @@ extern "wasm" fn wasm_object_values_any(obj : Any) -> Any = "jscore" "object_val
 extern "wasm" fn wasm_array_from_any(v : Any) -> Any = "jscore" "array_from"
 
 ///|
-extern "wasm" fn wasm_array_length(arr : Any) -> Int = "jscore" "array_length"
+extern "wasm" fn wasm_array_length(arr : Any) -> Int32 = "jscore" "array_length"
 
 ///|
 extern "wasm" fn wasm_object_assign(target : Any, source : Any) -> Any = "jscore" "object_assign"
@@ -166,7 +170,10 @@ extern "wasm" fn wasm_object_has_own(obj : Any, key : String) -> Bool = "jscore"
 extern "wasm" fn wasm_json_stringify(value : Any) -> String = "jscore" "json_stringify"
 
 ///|
-extern "wasm" fn wasm_json_stringify_pretty(value : Any, space : Int) -> String = "jscore" "json_stringify_pretty"
+extern "wasm" fn wasm_json_stringify_pretty(
+  value : Any,
+  space : Int32,
+) -> String = "jscore" "json_stringify_pretty"
 
 ///|
 extern "wasm" fn wasm_json_parse(text : String) -> Any = "jscore" "json_parse"
@@ -190,7 +197,7 @@ pub fn Any::_get(self : Any, key : String) -> Any {
 
 ///|
 /// Get by index: obj[index]
-pub fn Any::_get_by_index(self : Any, key : Int) -> Any {
+pub fn Any::_get_by_index(self : Any, key : Int32) -> Any {
   wasm_get_by_index(self, key)
 }
 
@@ -399,7 +406,7 @@ pub fn json_stringify(value : Any) -> String {
 }
 
 ///|
-pub fn json_stringify_pretty(value : Any, space : Int) -> String {
+pub fn json_stringify_pretty(value : Any, space : Int32) -> String {
   wasm_json_stringify_pretty(value, space)
 }
 
@@ -433,10 +440,10 @@ pub fn throw_(value : Any) -> Unit {
 // ============================================
 
 ///|
-pub extern "wasm" fn wasm_from_int(v : Int) -> Any = "jscore" "from_int"
+pub extern "wasm" fn wasm_from_int(v : Int32) -> Any = "jscore" "from_int"
 
 ///|
-pub extern "wasm" fn wasm_from_uint(v : UInt) -> Any = "jscore" "from_uint"
+pub extern "wasm" fn wasm_from_uint(v : UInt32) -> Any = "jscore" "from_uint"
 
 ///|
 pub extern "wasm" fn wasm_from_int64(v : Int64) -> Any = "jscore" "from_int64"

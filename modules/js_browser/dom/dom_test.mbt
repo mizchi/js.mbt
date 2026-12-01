@@ -431,21 +431,23 @@ test "cast_from - upcast Node to specific Element types" {
   let first_child_node = parent.as_node().firstChild().unwrap()
 
   // Upcast Node to Element using cast_from_node
-  let first_child_element = Element::cast_from_node(first_child_node)
+  let first_child_element = @dom.Element::cast_from_node(first_child_node)
   first_child_element.tagName() |> inspect(content="SPAN")
 
   // Upcast Node to HTMLElement using cast_from_node
-  let first_child_html = HTMLElement::cast_from_node(first_child_node)
+  let first_child_html = @dom.HTMLElement::cast_from_node(first_child_node)
   // innerText works in happy-dom
   first_child_html.setInnerText("test")
   first_child_html.innerText() |> inspect(content="test")
 
   // Upcast Element to HTMLElement using cast_from_element
-  let html_from_element = HTMLElement::cast_from_element(first_child_element)
+  let html_from_element = @dom.HTMLElement::cast_from_element(
+    first_child_element,
+  )
   html_from_element.innerText() |> inspect(content="test")
 
   // Upcast Node directly to HTMLSpanElement
-  let span = HTMLSpanElement::cast_from_node(first_child_node)
+  let span = @dom.HTMLSpanElement::cast_from_node(first_child_node)
   span.tagName() |> inspect(content="SPAN")
 }
 
@@ -464,14 +466,14 @@ test "cast_from - upcast childNodes to specific types" {
 
   // childNodes returns Array[Node] - upcast each to Element
   let children = parent.as_node().childNodes()
-  let elements = children.map(fn(node) { Element::cast_from_node(node) })
+  let elements = children.map(fn(node) { @dom.Element::cast_from_node(node) })
   elements.length() |> inspect(content="2")
   elements[0].tagName() |> inspect(content="SPAN")
   elements[1].tagName() |> inspect(content="P")
 
   // Upcast to HTMLElement to access innerText (works in happy-dom)
   let html_elements = children.map(fn(node) {
-    HTMLElement::cast_from_node(node)
+    @dom.HTMLElement::cast_from_node(node)
   })
   html_elements[0].innerText() |> inspect(content="Hello")
   html_elements[1].innerText() |> inspect(content="World")
@@ -490,19 +492,19 @@ test "cast_from_event_target - upcast EventTarget to DOM types" {
   let event_target = div.as_event_target()
 
   // Upcast EventTarget to Node
-  let as_node = Node::cast_from_event_target(event_target)
+  let as_node = @dom.Node::cast_from_event_target(event_target)
   as_node.nodeName() |> inspect(content="DIV")
 
   // Upcast EventTarget to Element
-  let as_element = Element::cast_from_event_target(event_target)
+  let as_element = @dom.Element::cast_from_event_target(event_target)
   as_element.tagName() |> inspect(content="DIV")
 
   // Upcast EventTarget to HTMLElement
-  let as_html = HTMLElement::cast_from_event_target(event_target)
+  let as_html = @dom.HTMLElement::cast_from_event_target(event_target)
   as_html.innerText() |> inspect(content="Test Content")
 
   // Upcast EventTarget directly to HTMLDivElement
-  let as_div = HTMLDivElement::cast_from_event_target(event_target)
+  let as_div = @dom.HTMLDivElement::cast_from_event_target(event_target)
   as_div.id() |> inspect(content="cast-test")
 }
 
@@ -556,7 +558,7 @@ test "ShadowRoot - attachShadow and basic properties" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let div_html = HTMLElement::cast_from_element(div)
+  let div_html = @dom.HTMLElement::cast_from_element(div)
   let body = doc.body().unwrap()
   body.as_node().appendChild(div.as_node()) |> ignore
 
@@ -580,7 +582,7 @@ test "ShadowRoot - closed mode" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let div_html = HTMLElement::cast_from_element(div)
+  let div_html = @dom.HTMLElement::cast_from_element(div)
   let body = doc.body().unwrap()
   body.as_node().appendChild(div.as_node()) |> ignore
 
@@ -599,7 +601,7 @@ test "ShadowRoot - innerHTML" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let div_html = HTMLElement::cast_from_element(div)
+  let div_html = @dom.HTMLElement::cast_from_element(div)
   let body = doc.body().unwrap()
   body.as_node().appendChild(div.as_node()) |> ignore
   let shadow = div_html.attachShadow(ShadowRootInit("open"))
@@ -615,7 +617,7 @@ test "ShadowRoot - as_node operations" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let div_html = HTMLElement::cast_from_element(div)
+  let div_html = @dom.HTMLElement::cast_from_element(div)
   let body = doc.body().unwrap()
   body.as_node().appendChild(div.as_node()) |> ignore
   let shadow = div_html.attachShadow(ShadowRootInit("open"))
@@ -636,12 +638,12 @@ test "ShadowRoot - ShadowRootInit options" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let div_html = HTMLElement::cast_from_element(div)
+  let div_html = @dom.HTMLElement::cast_from_element(div)
   let body = doc.body().unwrap()
   body.as_node().appendChild(div.as_node()) |> ignore
 
   // Test with slotAssignment option
-  let init = ShadowRootInit("open", slotAssignment="named")
+  let init = @dom.ShadowRootInit("open", slotAssignment="named")
   let shadow = div_html.attachShadow(init)
   shadow.mode() |> inspect(content="open")
   shadow.slotAssignment() |> inspect(content="named")
@@ -762,7 +764,7 @@ test "ShadowRoot getElementById finds elements the document cannot see" {
   let doc = window.document()
   let host = doc.createElement("div")
   doc.body().unwrap().as_element().append(host.as_node())
-  let root = HTMLElement::cast_from_element(host).attachShadow(
+  let root = @dom.HTMLElement::cast_from_element(host).attachShadow(
     ShadowRootInit("open"),
   )
   root.setInnerHTML("<input id=\"agree\" type=\"checkbox\">")
@@ -781,6 +783,6 @@ test "HTMLInputElement files is empty without a selection" {
   let input = doc.createElement("input")
   input.setAttribute("type", "file")
   doc.body().unwrap().as_element().append(input.as_node())
-  let typed = HTMLInputElement::cast_from_element(input)
+  let typed = @dom.HTMLInputElement::cast_from_element(input)
   assert_eq(typed.files().length(), 0)
 }

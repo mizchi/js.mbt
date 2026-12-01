@@ -37,7 +37,7 @@ extern "js" fn internal_get_compile_cache_dir() -> @core.Any = "getCompileCacheD
 #alias(builtin_modules)
 pub fn builtinModules() -> Array[String] {
   let mod : @core.Any = ffi_require_module() |> @core.any
-  mod["builtinModules"] |> @core.identity
+  Array::from_fixed_array(mod["builtinModules"].cast())
 }
 
 ///|
@@ -210,8 +210,8 @@ pub fn SourceMap::to_any(self : SourceMap) -> @core.Any {
 #alias(find_entry)
 pub fn SourceMap::findEntry(
   self : SourceMap,
-  line_number : Int,
-  column_number : Int,
+  line_number : Int32,
+  column_number : Int32,
 ) -> SourceMapEntry? {
   let s = self.to_any()
   let result = s._call("findEntry", [
@@ -237,11 +237,11 @@ pub fn SourceMap::findEntry(
 ///|
 /// Represents an entry in a source map
 pub(all) struct SourceMapEntry {
-  originalLine : Int
-  originalColumn : Int
+  originalLine : Int32
+  originalColumn : Int32
   originalSource : String
-  generatedLine : Int
-  generatedColumn : Int
+  generatedLine : Int32
+  generatedColumn : Int32
   name : String?
 }
 

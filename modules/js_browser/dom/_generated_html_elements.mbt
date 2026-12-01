@@ -285,7 +285,7 @@ pub fn HTMLDivElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::childElementCount(self : Self) -> Int {
+pub fn HTMLDivElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -327,55 +327,55 @@ pub fn HTMLDivElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::clientWidth(self : Self) -> Int {
+pub fn HTMLDivElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::clientHeight(self : Self) -> Int {
+pub fn HTMLDivElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLDivElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLDivElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLDivElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLDivElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::scrollTop(self : Self) -> Int {
+pub fn HTMLDivElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLDivElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLDivElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLDivElement::nodeType(self : Self) -> Int {
+pub fn HTMLDivElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -502,7 +502,7 @@ pub fn HTMLDivElement::moveBefore(
 pub fn HTMLDivElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -561,9 +561,9 @@ pub fn HTMLDivElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -580,9 +580,9 @@ pub fn HTMLDivElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -600,7 +600,7 @@ pub fn HTMLDivElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -616,7 +616,7 @@ pub fn HTMLDivElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -922,7 +922,7 @@ pub fn HTMLSpanElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::childElementCount(self : Self) -> Int {
+pub fn HTMLSpanElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -964,55 +964,55 @@ pub fn HTMLSpanElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::clientWidth(self : Self) -> Int {
+pub fn HTMLSpanElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::clientHeight(self : Self) -> Int {
+pub fn HTMLSpanElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLSpanElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLSpanElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLSpanElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLSpanElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::scrollTop(self : Self) -> Int {
+pub fn HTMLSpanElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSpanElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLSpanElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLSpanElement::nodeType(self : Self) -> Int {
+pub fn HTMLSpanElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -1139,7 +1139,7 @@ pub fn HTMLSpanElement::moveBefore(
 pub fn HTMLSpanElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -1198,9 +1198,9 @@ pub fn HTMLSpanElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1217,9 +1217,9 @@ pub fn HTMLSpanElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1237,7 +1237,7 @@ pub fn HTMLSpanElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -1253,7 +1253,7 @@ pub fn HTMLSpanElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -1562,7 +1562,7 @@ pub fn HTMLBodyElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::childElementCount(self : Self) -> Int {
+pub fn HTMLBodyElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -1604,55 +1604,55 @@ pub fn HTMLBodyElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::clientWidth(self : Self) -> Int {
+pub fn HTMLBodyElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::clientHeight(self : Self) -> Int {
+pub fn HTMLBodyElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLBodyElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLBodyElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLBodyElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLBodyElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::scrollTop(self : Self) -> Int {
+pub fn HTMLBodyElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLBodyElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLBodyElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLBodyElement::nodeType(self : Self) -> Int {
+pub fn HTMLBodyElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -1779,7 +1779,7 @@ pub fn HTMLBodyElement::moveBefore(
 pub fn HTMLBodyElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -1838,9 +1838,9 @@ pub fn HTMLBodyElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1857,9 +1857,9 @@ pub fn HTMLBodyElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1877,7 +1877,7 @@ pub fn HTMLBodyElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -1893,7 +1893,7 @@ pub fn HTMLBodyElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -2202,7 +2202,7 @@ pub fn HTMLHeadElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::childElementCount(self : Self) -> Int {
+pub fn HTMLHeadElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -2244,55 +2244,55 @@ pub fn HTMLHeadElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::clientWidth(self : Self) -> Int {
+pub fn HTMLHeadElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::clientHeight(self : Self) -> Int {
+pub fn HTMLHeadElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLHeadElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLHeadElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLHeadElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLHeadElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::scrollTop(self : Self) -> Int {
+pub fn HTMLHeadElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLHeadElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLHeadElement::nodeType(self : Self) -> Int {
+pub fn HTMLHeadElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -2419,7 +2419,7 @@ pub fn HTMLHeadElement::moveBefore(
 pub fn HTMLHeadElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -2478,9 +2478,9 @@ pub fn HTMLHeadElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -2497,9 +2497,9 @@ pub fn HTMLHeadElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -2517,7 +2517,7 @@ pub fn HTMLHeadElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -2533,7 +2533,7 @@ pub fn HTMLHeadElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -2842,7 +2842,7 @@ pub fn HTMLHtmlElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::childElementCount(self : Self) -> Int {
+pub fn HTMLHtmlElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -2884,55 +2884,55 @@ pub fn HTMLHtmlElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::clientWidth(self : Self) -> Int {
+pub fn HTMLHtmlElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::clientHeight(self : Self) -> Int {
+pub fn HTMLHtmlElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLHtmlElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLHtmlElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLHtmlElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLHtmlElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::scrollTop(self : Self) -> Int {
+pub fn HTMLHtmlElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHtmlElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLHtmlElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLHtmlElement::nodeType(self : Self) -> Int {
+pub fn HTMLHtmlElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -3059,7 +3059,7 @@ pub fn HTMLHtmlElement::moveBefore(
 pub fn HTMLHtmlElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -3118,9 +3118,9 @@ pub fn HTMLHtmlElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -3137,9 +3137,9 @@ pub fn HTMLHtmlElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -3157,7 +3157,7 @@ pub fn HTMLHtmlElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -3173,7 +3173,7 @@ pub fn HTMLHtmlElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -3490,7 +3490,7 @@ pub fn HTMLAnchorElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::childElementCount(self : Self) -> Int {
+pub fn HTMLAnchorElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -3532,55 +3532,55 @@ pub fn HTMLAnchorElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::clientWidth(self : Self) -> Int {
+pub fn HTMLAnchorElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::clientHeight(self : Self) -> Int {
+pub fn HTMLAnchorElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLAnchorElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLAnchorElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLAnchorElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLAnchorElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::scrollTop(self : Self) -> Int {
+pub fn HTMLAnchorElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLAnchorElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLAnchorElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLAnchorElement::nodeType(self : Self) -> Int {
+pub fn HTMLAnchorElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -3707,7 +3707,7 @@ pub fn HTMLAnchorElement::moveBefore(
 pub fn HTMLAnchorElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -3766,9 +3766,9 @@ pub fn HTMLAnchorElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -3785,9 +3785,9 @@ pub fn HTMLAnchorElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -3805,7 +3805,7 @@ pub fn HTMLAnchorElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -3821,7 +3821,7 @@ pub fn HTMLAnchorElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -4138,7 +4138,7 @@ pub fn HTMLButtonElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::childElementCount(self : Self) -> Int {
+pub fn HTMLButtonElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -4180,55 +4180,55 @@ pub fn HTMLButtonElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::clientWidth(self : Self) -> Int {
+pub fn HTMLButtonElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::clientHeight(self : Self) -> Int {
+pub fn HTMLButtonElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLButtonElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLButtonElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLButtonElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLButtonElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::scrollTop(self : Self) -> Int {
+pub fn HTMLButtonElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLButtonElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLButtonElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLButtonElement::nodeType(self : Self) -> Int {
+pub fn HTMLButtonElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -4355,7 +4355,7 @@ pub fn HTMLButtonElement::moveBefore(
 pub fn HTMLButtonElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -4414,9 +4414,9 @@ pub fn HTMLButtonElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -4433,9 +4433,9 @@ pub fn HTMLButtonElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -4453,7 +4453,7 @@ pub fn HTMLButtonElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -4469,7 +4469,7 @@ pub fn HTMLButtonElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -4778,7 +4778,7 @@ pub fn HTMLInputElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::childElementCount(self : Self) -> Int {
+pub fn HTMLInputElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -4820,55 +4820,55 @@ pub fn HTMLInputElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::clientWidth(self : Self) -> Int {
+pub fn HTMLInputElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::clientHeight(self : Self) -> Int {
+pub fn HTMLInputElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLInputElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLInputElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLInputElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLInputElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::scrollTop(self : Self) -> Int {
+pub fn HTMLInputElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLInputElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLInputElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLInputElement::nodeType(self : Self) -> Int {
+pub fn HTMLInputElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -4995,7 +4995,7 @@ pub fn HTMLInputElement::moveBefore(
 pub fn HTMLInputElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -5054,9 +5054,9 @@ pub fn HTMLInputElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5073,9 +5073,9 @@ pub fn HTMLInputElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5093,7 +5093,7 @@ pub fn HTMLInputElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -5109,7 +5109,7 @@ pub fn HTMLInputElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -5432,7 +5432,7 @@ pub fn HTMLTextAreaElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::childElementCount(self : Self) -> Int {
+pub fn HTMLTextAreaElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -5474,55 +5474,55 @@ pub fn HTMLTextAreaElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::clientWidth(self : Self) -> Int {
+pub fn HTMLTextAreaElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::clientHeight(self : Self) -> Int {
+pub fn HTMLTextAreaElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLTextAreaElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLTextAreaElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLTextAreaElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLTextAreaElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::scrollTop(self : Self) -> Int {
+pub fn HTMLTextAreaElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLTextAreaElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLTextAreaElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLTextAreaElement::nodeType(self : Self) -> Int {
+pub fn HTMLTextAreaElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -5652,7 +5652,7 @@ pub fn HTMLTextAreaElement::moveBefore(
 pub fn HTMLTextAreaElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -5711,9 +5711,9 @@ pub fn HTMLTextAreaElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5730,9 +5730,9 @@ pub fn HTMLTextAreaElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5750,7 +5750,7 @@ pub fn HTMLTextAreaElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -5766,7 +5766,7 @@ pub fn HTMLTextAreaElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -6083,7 +6083,7 @@ pub fn HTMLCanvasElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::childElementCount(self : Self) -> Int {
+pub fn HTMLCanvasElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -6125,55 +6125,55 @@ pub fn HTMLCanvasElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::clientWidth(self : Self) -> Int {
+pub fn HTMLCanvasElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::clientHeight(self : Self) -> Int {
+pub fn HTMLCanvasElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLCanvasElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLCanvasElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLCanvasElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLCanvasElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::scrollTop(self : Self) -> Int {
+pub fn HTMLCanvasElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLCanvasElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLCanvasElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLCanvasElement::nodeType(self : Self) -> Int {
+pub fn HTMLCanvasElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -6300,7 +6300,7 @@ pub fn HTMLCanvasElement::moveBefore(
 pub fn HTMLCanvasElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -6359,9 +6359,9 @@ pub fn HTMLCanvasElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -6378,9 +6378,9 @@ pub fn HTMLCanvasElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -6398,7 +6398,7 @@ pub fn HTMLCanvasElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -6414,7 +6414,7 @@ pub fn HTMLCanvasElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -6731,7 +6731,7 @@ pub fn HTMLIFrameElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::childElementCount(self : Self) -> Int {
+pub fn HTMLIFrameElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -6773,55 +6773,55 @@ pub fn HTMLIFrameElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::clientWidth(self : Self) -> Int {
+pub fn HTMLIFrameElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::clientHeight(self : Self) -> Int {
+pub fn HTMLIFrameElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLIFrameElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLIFrameElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLIFrameElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLIFrameElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::scrollTop(self : Self) -> Int {
+pub fn HTMLIFrameElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLIFrameElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLIFrameElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLIFrameElement::nodeType(self : Self) -> Int {
+pub fn HTMLIFrameElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -6948,7 +6948,7 @@ pub fn HTMLIFrameElement::moveBefore(
 pub fn HTMLIFrameElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -7007,9 +7007,9 @@ pub fn HTMLIFrameElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -7026,9 +7026,9 @@ pub fn HTMLIFrameElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -7046,7 +7046,7 @@ pub fn HTMLIFrameElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -7062,7 +7062,7 @@ pub fn HTMLIFrameElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -7371,7 +7371,7 @@ pub fn HTMLFormElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::childElementCount(self : Self) -> Int {
+pub fn HTMLFormElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -7413,55 +7413,55 @@ pub fn HTMLFormElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::clientWidth(self : Self) -> Int {
+pub fn HTMLFormElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::clientHeight(self : Self) -> Int {
+pub fn HTMLFormElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLFormElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLFormElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLFormElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLFormElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::scrollTop(self : Self) -> Int {
+pub fn HTMLFormElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLFormElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLFormElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLFormElement::nodeType(self : Self) -> Int {
+pub fn HTMLFormElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -7588,7 +7588,7 @@ pub fn HTMLFormElement::moveBefore(
 pub fn HTMLFormElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -7647,9 +7647,9 @@ pub fn HTMLFormElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -7666,9 +7666,9 @@ pub fn HTMLFormElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -7686,7 +7686,7 @@ pub fn HTMLFormElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -7702,7 +7702,7 @@ pub fn HTMLFormElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -8019,7 +8019,7 @@ pub fn HTMLSelectElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::childElementCount(self : Self) -> Int {
+pub fn HTMLSelectElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -8061,55 +8061,55 @@ pub fn HTMLSelectElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::clientWidth(self : Self) -> Int {
+pub fn HTMLSelectElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::clientHeight(self : Self) -> Int {
+pub fn HTMLSelectElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLSelectElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLSelectElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLSelectElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLSelectElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::scrollTop(self : Self) -> Int {
+pub fn HTMLSelectElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLSelectElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLSelectElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLSelectElement::nodeType(self : Self) -> Int {
+pub fn HTMLSelectElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -8236,7 +8236,7 @@ pub fn HTMLSelectElement::moveBefore(
 pub fn HTMLSelectElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -8295,9 +8295,9 @@ pub fn HTMLSelectElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -8314,9 +8314,9 @@ pub fn HTMLSelectElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -8334,7 +8334,7 @@ pub fn HTMLSelectElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -8350,7 +8350,7 @@ pub fn HTMLSelectElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -8667,7 +8667,7 @@ pub fn HTMLOptionElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::childElementCount(self : Self) -> Int {
+pub fn HTMLOptionElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -8709,55 +8709,55 @@ pub fn HTMLOptionElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::clientWidth(self : Self) -> Int {
+pub fn HTMLOptionElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::clientHeight(self : Self) -> Int {
+pub fn HTMLOptionElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLOptionElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLOptionElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLOptionElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLOptionElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::scrollTop(self : Self) -> Int {
+pub fn HTMLOptionElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOptionElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLOptionElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLOptionElement::nodeType(self : Self) -> Int {
+pub fn HTMLOptionElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -8884,7 +8884,7 @@ pub fn HTMLOptionElement::moveBefore(
 pub fn HTMLOptionElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -8943,9 +8943,9 @@ pub fn HTMLOptionElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -8962,9 +8962,9 @@ pub fn HTMLOptionElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -8982,7 +8982,7 @@ pub fn HTMLOptionElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -8998,7 +8998,7 @@ pub fn HTMLOptionElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -9307,7 +9307,7 @@ pub fn HTMLLabelElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::childElementCount(self : Self) -> Int {
+pub fn HTMLLabelElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -9349,55 +9349,55 @@ pub fn HTMLLabelElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::clientWidth(self : Self) -> Int {
+pub fn HTMLLabelElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::clientHeight(self : Self) -> Int {
+pub fn HTMLLabelElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLLabelElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLLabelElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLLabelElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLLabelElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::scrollTop(self : Self) -> Int {
+pub fn HTMLLabelElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLabelElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLLabelElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLLabelElement::nodeType(self : Self) -> Int {
+pub fn HTMLLabelElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -9524,7 +9524,7 @@ pub fn HTMLLabelElement::moveBefore(
 pub fn HTMLLabelElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -9583,9 +9583,9 @@ pub fn HTMLLabelElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -9602,9 +9602,9 @@ pub fn HTMLLabelElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -9622,7 +9622,7 @@ pub fn HTMLLabelElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -9638,7 +9638,7 @@ pub fn HTMLLabelElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -9947,7 +9947,7 @@ pub fn HTMLImageElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::childElementCount(self : Self) -> Int {
+pub fn HTMLImageElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -9989,55 +9989,55 @@ pub fn HTMLImageElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::clientWidth(self : Self) -> Int {
+pub fn HTMLImageElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::clientHeight(self : Self) -> Int {
+pub fn HTMLImageElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLImageElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLImageElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLImageElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLImageElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::scrollTop(self : Self) -> Int {
+pub fn HTMLImageElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLImageElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLImageElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLImageElement::nodeType(self : Self) -> Int {
+pub fn HTMLImageElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -10164,7 +10164,7 @@ pub fn HTMLImageElement::moveBefore(
 pub fn HTMLImageElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -10223,9 +10223,9 @@ pub fn HTMLImageElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -10242,9 +10242,9 @@ pub fn HTMLImageElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -10262,7 +10262,7 @@ pub fn HTMLImageElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -10278,7 +10278,7 @@ pub fn HTMLImageElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -10612,7 +10612,7 @@ pub fn HTMLParagraphElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::childElementCount(self : Self) -> Int {
+pub fn HTMLParagraphElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -10654,55 +10654,55 @@ pub fn HTMLParagraphElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::clientWidth(self : Self) -> Int {
+pub fn HTMLParagraphElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::clientHeight(self : Self) -> Int {
+pub fn HTMLParagraphElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLParagraphElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLParagraphElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLParagraphElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLParagraphElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::scrollTop(self : Self) -> Int {
+pub fn HTMLParagraphElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLParagraphElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLParagraphElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLParagraphElement::nodeType(self : Self) -> Int {
+pub fn HTMLParagraphElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -10832,7 +10832,7 @@ pub fn HTMLParagraphElement::moveBefore(
 pub fn HTMLParagraphElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -10891,9 +10891,9 @@ pub fn HTMLParagraphElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -10910,9 +10910,9 @@ pub fn HTMLParagraphElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -10930,7 +10930,7 @@ pub fn HTMLParagraphElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -10946,7 +10946,7 @@ pub fn HTMLParagraphElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -11266,7 +11266,7 @@ pub fn HTMLHeadingElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::childElementCount(self : Self) -> Int {
+pub fn HTMLHeadingElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -11308,55 +11308,55 @@ pub fn HTMLHeadingElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::clientWidth(self : Self) -> Int {
+pub fn HTMLHeadingElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::clientHeight(self : Self) -> Int {
+pub fn HTMLHeadingElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLHeadingElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLHeadingElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLHeadingElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLHeadingElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::scrollTop(self : Self) -> Int {
+pub fn HTMLHeadingElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLHeadingElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLHeadingElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLHeadingElement::nodeType(self : Self) -> Int {
+pub fn HTMLHeadingElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -11486,7 +11486,7 @@ pub fn HTMLHeadingElement::moveBefore(
 pub fn HTMLHeadingElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -11545,9 +11545,9 @@ pub fn HTMLHeadingElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -11564,9 +11564,9 @@ pub fn HTMLHeadingElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -11584,7 +11584,7 @@ pub fn HTMLHeadingElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -11600,7 +11600,7 @@ pub fn HTMLHeadingElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -11909,7 +11909,7 @@ pub fn HTMLUListElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::childElementCount(self : Self) -> Int {
+pub fn HTMLUListElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -11951,55 +11951,55 @@ pub fn HTMLUListElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::clientWidth(self : Self) -> Int {
+pub fn HTMLUListElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::clientHeight(self : Self) -> Int {
+pub fn HTMLUListElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLUListElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLUListElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLUListElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLUListElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::scrollTop(self : Self) -> Int {
+pub fn HTMLUListElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLUListElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLUListElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLUListElement::nodeType(self : Self) -> Int {
+pub fn HTMLUListElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -12126,7 +12126,7 @@ pub fn HTMLUListElement::moveBefore(
 pub fn HTMLUListElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -12185,9 +12185,9 @@ pub fn HTMLUListElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -12204,9 +12204,9 @@ pub fn HTMLUListElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -12224,7 +12224,7 @@ pub fn HTMLUListElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -12240,7 +12240,7 @@ pub fn HTMLUListElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -12549,7 +12549,7 @@ pub fn HTMLOListElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::childElementCount(self : Self) -> Int {
+pub fn HTMLOListElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -12591,55 +12591,55 @@ pub fn HTMLOListElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::clientWidth(self : Self) -> Int {
+pub fn HTMLOListElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::clientHeight(self : Self) -> Int {
+pub fn HTMLOListElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLOListElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLOListElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLOListElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLOListElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::scrollTop(self : Self) -> Int {
+pub fn HTMLOListElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLOListElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLOListElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLOListElement::nodeType(self : Self) -> Int {
+pub fn HTMLOListElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -12766,7 +12766,7 @@ pub fn HTMLOListElement::moveBefore(
 pub fn HTMLOListElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -12825,9 +12825,9 @@ pub fn HTMLOListElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -12844,9 +12844,9 @@ pub fn HTMLOListElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -12864,7 +12864,7 @@ pub fn HTMLOListElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -12880,7 +12880,7 @@ pub fn HTMLOListElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -13186,7 +13186,7 @@ pub fn HTMLLIElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::childElementCount(self : Self) -> Int {
+pub fn HTMLLIElement::childElementCount(self : Self) -> Int32 {
   self.as_html_element().as_element().childElementCount()
 }
 
@@ -13228,55 +13228,55 @@ pub fn HTMLLIElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::clientWidth(self : Self) -> Int {
+pub fn HTMLLIElement::clientWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::clientHeight(self : Self) -> Int {
+pub fn HTMLLIElement::clientHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::scrollWidth(self : Self) -> Int {
+pub fn HTMLLIElement::scrollWidth(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::scrollHeight(self : Self) -> Int {
+pub fn HTMLLIElement::scrollHeight(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::scrollLeft(self : Self) -> Int {
+pub fn HTMLLIElement::scrollLeft(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn HTMLLIElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::scrollTop(self : Self) -> Int {
+pub fn HTMLLIElement::scrollTop(self : Self) -> Int32 {
   self.as_html_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn HTMLLIElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn HTMLLIElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_html_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn HTMLLIElement::nodeType(self : Self) -> Int {
+pub fn HTMLLIElement::nodeType(self : Self) -> Int32 {
   self.as_html_element().as_element().as_node().nodeType()
 }
 
@@ -13400,7 +13400,10 @@ pub fn HTMLLIElement::moveBefore(
 
 ///|
 /// Inherited from Node
-pub fn HTMLLIElement::compareDocumentPosition(self : Self, other : Node) -> Int {
+pub fn HTMLLIElement::compareDocumentPosition(
+  self : Self,
+  other : Node,
+) -> Int32 {
   self.as_html_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -13459,9 +13462,9 @@ pub fn HTMLLIElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -13478,9 +13481,9 @@ pub fn HTMLLIElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -13498,7 +13501,7 @@ pub fn HTMLLIElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()
@@ -13514,7 +13517,7 @@ pub fn HTMLLIElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_html_element()

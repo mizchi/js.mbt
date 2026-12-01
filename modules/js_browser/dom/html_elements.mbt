@@ -33,8 +33,8 @@ pub fn HTMLDivElement::as_html_element(self : HTMLDivElement) -> HTMLElement = "
 /// HTMLCanvasElement represents a <canvas> element
 /// https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement
 pub(all) struct HTMLCanvasElement {
-  mut width : Int
-  mut height : Int
+  mut width : Int32
+  mut height : Int32
 }
 
 ///|
@@ -375,8 +375,8 @@ pub(all) struct HTMLTextAreaElement {
   mut value : String
   mut placeholder : String
   mut disabled : Bool
-  mut rows : Int
-  mut cols : Int
+  mut rows : Int32
+  mut cols : Int32
   mut readOnly : Bool
 }
 

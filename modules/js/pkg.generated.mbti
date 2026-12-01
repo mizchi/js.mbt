@@ -23,7 +23,7 @@ import {
   "mizchi/js_builtin/symbol",
   "mizchi/js_builtin/weak",
   "mizchi/js_core",
-  "moonbitlang/async/js_async",
+  "moonbitlang/core/async/js_async",
 }
 
 // Values
@@ -77,7 +77,7 @@ pub fn new_object() -> @js_core.Any
 
 pub fn parseFloat(String) -> Double?
 
-pub fn parseInt(String, radix? : Int) -> Int?
+pub fn parseInt(String, radix? : Int32) -> Int32?
 
 pub fn[R] promisify0(async () -> R) -> () -> @js_core.Promise[R]
 
@@ -91,9 +91,9 @@ pub fn queueMicrotask(() -> Unit) -> Unit
 
 pub fn run_async(async () -> Unit noraise) -> Unit
 
-pub fn setInterval(() -> Unit, Int) -> @global.Timer
+pub fn setInterval(() -> Unit, Int32) -> @global.Timer
 
-pub fn setTimeout(() -> Unit, Int) -> @global.Timer
+pub fn setTimeout(() -> Unit, Int32) -> @global.Timer
 
 pub fn structuredClone(@js_core.Any) -> @js_core.Any
 

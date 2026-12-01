@@ -80,7 +80,7 @@ pub fn IDBOpenDBRequest::as_event_target(
 /// IDBDatabase represents a connection to an IndexedDB database
 pub(all) struct IDBDatabase {
   name : String
-  version : Int
+  version : Int32
   objectStoreNames : @core.Any
 }
 
@@ -98,7 +98,10 @@ pub fn IDBDatabase::transaction(
   let mode_str = mode.unwrap_or("readonly")
   self
   .as_any()
-  ._call("transaction", [@core.any(store_names), @core.any(mode_str)])
+  ._call("transaction", [
+    @core.any(FixedArray::from_array(store_names[:])),
+    @core.any(mode_str),
+  ])
   .cast()
 }
 
@@ -243,7 +246,7 @@ pub fn[T] IDBObjectStore::clear(
 pub fn[T] IDBObjectStore::getAll(
   self : IDBObjectStore[T],
   query? : @core.Any,
-  count? : Int,
+  count? : Int32,
 ) -> IDBRequest[@core.Any] {
   match (query, count) {
     (Some(q), Some(c)) =>
@@ -260,7 +263,7 @@ pub fn[T] IDBObjectStore::getAll(
 pub fn[T] IDBObjectStore::getAllKeys(
   self : IDBObjectStore[T],
   query? : @core.Any,
-  count? : Int,
+  count? : Int32,
 ) -> IDBRequest[@core.Any] {
   match (query, count) {
     (Some(q), Some(c)) =>
@@ -395,7 +398,7 @@ pub fn[T] IDBIndex::get(self : IDBIndex[T], key : @core.Any) -> IDBRequest[T] {
 pub fn[T] IDBIndex::getAll(
   self : IDBIndex[T],
   query? : @core.Any,
-  count? : Int,
+  count? : Int32,
 ) -> IDBRequest[@core.Any] {
   match (query, count) {
     (Some(q), Some(c)) =>
@@ -412,7 +415,7 @@ pub fn[T] IDBIndex::getAll(
 pub fn[T] IDBIndex::getAllKeys(
   self : IDBIndex[T],
   query? : @core.Any,
-  count? : Int,
+  count? : Int32,
 ) -> IDBRequest[@core.Any] {
   match (query, count) {
     (Some(q), Some(c)) =>
@@ -504,7 +507,7 @@ pub fn[T] IDBCursor::continue_(self : IDBCursor[T], key? : @core.Any) -> Unit {
 
 ///|
 /// Advance the cursor by count records
-pub fn[T] IDBCursor::advance(self : IDBCursor[T], count : Int) -> Unit {
+pub fn[T] IDBCursor::advance(self : IDBCursor[T], count : Int32) -> Unit {
   self.as_any()._call("advance", [@core.any(count)]) |> ignore
 }
 
@@ -558,7 +561,7 @@ pub fn[T] IDBCursorWithValue::continue_(
 /// Advance the cursor by count records
 pub fn[T] IDBCursorWithValue::advance(
   self : IDBCursorWithValue[T],
-  count : Int,
+  count : Int32,
 ) -> Unit {
   self.as_any()._call("advance", [@core.any(count)]) |> ignore
 }
@@ -658,7 +661,7 @@ pub fn indexedDB() -> @core.Any {
 
 ///|
 /// Open a database connection
-pub fn open(name : String, version? : Int) -> IDBOpenDBRequest {
+pub fn open(name : String, version? : Int32) -> IDBOpenDBRequest {
   let idb = indexedDB()
   match version {
     Some(v) => idb._call("open", [@core.any(name), @core.any(v)]).cast()
@@ -675,7 +678,7 @@ pub fn deleteDatabase(name : String) -> IDBOpenDBRequest {
 
 ///|
 /// Compare two keys
-pub fn cmp(first : @core.Any, second : @core.Any) -> Int {
+pub fn cmp(first : @core.Any, second : @core.Any) -> Int32 {
   let idb = indexedDB()
   idb._call("cmp", [first, second]).cast()
 }

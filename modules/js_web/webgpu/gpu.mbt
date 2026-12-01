@@ -207,8 +207,8 @@ pub fn GPUDevice::destroy(self : GPUDevice) -> Unit {
 /// https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBuffer
 pub fn GPUDevice::createBuffer(
   self : GPUDevice,
-  size : Int,
-  usage : Int,
+  size : Int32,
+  usage : Int32,
   label? : String,
   mapped_at_creation? : Bool,
 ) -> GPUBuffer {
@@ -233,10 +233,10 @@ pub fn GPUDevice::createTexture(
   self : GPUDevice,
   size : GPUExtent3D,
   format : String,
-  usage : Int,
+  usage : Int32,
   label? : String,
-  mip_level_count? : Int,
-  sample_count? : Int,
+  mip_level_count? : Int32,
+  sample_count? : Int32,
   dimension? : String,
   view_formats? : Array[String],
 ) -> GPUTexture {
@@ -261,10 +261,8 @@ pub fn GPUDevice::createTexture(
     None => ()
   }
   match view_formats {
-    Some(vf) => {
-      let arr = @core.any(vf)
-      descriptor._set("viewFormats", @core.any(arr))
-    }
+    Some(vf) =>
+      descriptor._set("viewFormats", @core.any(FixedArray::from_array(vf[:])))
     None => ()
   }
   self.as_any()._call("createTexture", [descriptor]).cast()
@@ -302,7 +300,7 @@ pub fn GPUDevice::createSampler(
   lod_min_clamp? : Double,
   lod_max_clamp? : Double,
   compare? : String,
-  max_anisotropy? : Int,
+  max_anisotropy? : Int32,
 ) -> GPUSampler {
   let descriptor = @core.new_object()
   match label {
@@ -473,44 +471,44 @@ pub fn GPUBuffer::as_any(self : GPUBuffer) -> @core.Any = "%identity"
 
 ///|
 /// Buffer usage flags
-pub const BUFFER_USAGE_MAP_READ : Int = 0x0001
+pub const BUFFER_USAGE_MAP_READ : Int32 = 0x0001
 
 ///|
-pub const BUFFER_USAGE_MAP_WRITE : Int = 0x0002
+pub const BUFFER_USAGE_MAP_WRITE : Int32 = 0x0002
 
 ///|
-pub const BUFFER_USAGE_COPY_SRC : Int = 0x0004
+pub const BUFFER_USAGE_COPY_SRC : Int32 = 0x0004
 
 ///|
-pub const BUFFER_USAGE_COPY_DST : Int = 0x0008
+pub const BUFFER_USAGE_COPY_DST : Int32 = 0x0008
 
 ///|
-pub const BUFFER_USAGE_INDEX : Int = 0x0010
+pub const BUFFER_USAGE_INDEX : Int32 = 0x0010
 
 ///|
-pub const BUFFER_USAGE_VERTEX : Int = 0x0020
+pub const BUFFER_USAGE_VERTEX : Int32 = 0x0020
 
 ///|
-pub const BUFFER_USAGE_UNIFORM : Int = 0x0040
+pub const BUFFER_USAGE_UNIFORM : Int32 = 0x0040
 
 ///|
-pub const BUFFER_USAGE_STORAGE : Int = 0x0080
+pub const BUFFER_USAGE_STORAGE : Int32 = 0x0080
 
 ///|
-pub const BUFFER_USAGE_INDIRECT : Int = 0x0100
+pub const BUFFER_USAGE_INDIRECT : Int32 = 0x0100
 
 ///|
-pub const BUFFER_USAGE_QUERY_RESOLVE : Int = 0x0200
+pub const BUFFER_USAGE_QUERY_RESOLVE : Int32 = 0x0200
 
 ///|
 /// Get buffer size
-pub fn GPUBuffer::size(self : GPUBuffer) -> Int {
+pub fn GPUBuffer::size(self : GPUBuffer) -> Int32 {
   self.as_any()["size"].cast()
 }
 
 ///|
 /// Get buffer usage
-pub fn GPUBuffer::usage(self : GPUBuffer) -> Int {
+pub fn GPUBuffer::usage(self : GPUBuffer) -> Int32 {
   self.as_any()["usage"].cast()
 }
 
@@ -530,9 +528,9 @@ pub fn GPUBuffer::label(self : GPUBuffer) -> String {
 /// Map the buffer for reading/writing
 pub async fn GPUBuffer::mapAsync(
   self : GPUBuffer,
-  mode : Int,
-  offset? : Int,
-  size? : Int,
+  mode : Int32,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   let promise : @core.Promise[Unit] = match (offset, size) {
     (None, None) => self.as_any()._call("mapAsync", [@core.any(mode)]).cast()
@@ -556,8 +554,8 @@ pub async fn GPUBuffer::mapAsync(
 /// Get mapped range as ArrayBuffer
 pub fn GPUBuffer::getMappedRange(
   self : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> @arraybuffer.ArrayBuffer {
   match (offset, size) {
     (None, None) => self.as_any()._call("getMappedRange", []).cast()
@@ -597,35 +595,35 @@ pub fn GPUTexture::as_any(self : GPUTexture) -> @core.Any = "%identity"
 
 ///|
 /// Texture usage flags
-pub const TEXTURE_USAGE_COPY_SRC : Int = 0x01
+pub const TEXTURE_USAGE_COPY_SRC : Int32 = 0x01
 
 ///|
-pub const TEXTURE_USAGE_COPY_DST : Int = 0x02
+pub const TEXTURE_USAGE_COPY_DST : Int32 = 0x02
 
 ///|
-pub const TEXTURE_USAGE_TEXTURE_BINDING : Int = 0x04
+pub const TEXTURE_USAGE_TEXTURE_BINDING : Int32 = 0x04
 
 ///|
-pub const TEXTURE_USAGE_STORAGE_BINDING : Int = 0x08
+pub const TEXTURE_USAGE_STORAGE_BINDING : Int32 = 0x08
 
 ///|
-pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int = 0x10
+pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int32 = 0x10
 
 ///|
 /// Get texture width
-pub fn GPUTexture::width(self : GPUTexture) -> Int {
+pub fn GPUTexture::width(self : GPUTexture) -> Int32 {
   self.as_any()["width"].cast()
 }
 
 ///|
 /// Get texture height
-pub fn GPUTexture::height(self : GPUTexture) -> Int {
+pub fn GPUTexture::height(self : GPUTexture) -> Int32 {
   self.as_any()["height"].cast()
 }
 
 ///|
 /// Get texture depth or array layers
-pub fn GPUTexture::depthOrArrayLayers(self : GPUTexture) -> Int {
+pub fn GPUTexture::depthOrArrayLayers(self : GPUTexture) -> Int32 {
   self.as_any()["depthOrArrayLayers"].cast()
 }
 
@@ -637,13 +635,13 @@ pub fn GPUTexture::format(self : GPUTexture) -> String {
 
 ///|
 /// Get mip level count
-pub fn GPUTexture::mipLevelCount(self : GPUTexture) -> Int {
+pub fn GPUTexture::mipLevelCount(self : GPUTexture) -> Int32 {
   self.as_any()["mipLevelCount"].cast()
 }
 
 ///|
 /// Get sample count
-pub fn GPUTexture::sampleCount(self : GPUTexture) -> Int {
+pub fn GPUTexture::sampleCount(self : GPUTexture) -> Int32 {
   self.as_any()["sampleCount"].cast()
 }
 
@@ -655,7 +653,7 @@ pub fn GPUTexture::dimension(self : GPUTexture) -> String {
 
 ///|
 /// Get texture usage
-pub fn GPUTexture::usage(self : GPUTexture) -> Int {
+pub fn GPUTexture::usage(self : GPUTexture) -> Int32 {
   self.as_any()["usage"].cast()
 }
 
@@ -666,10 +664,10 @@ pub fn GPUTexture::createView(
   format? : String,
   dimension? : String,
   aspect? : String,
-  base_mip_level? : Int,
-  mip_level_count? : Int,
-  base_array_layer? : Int,
-  array_layer_count? : Int,
+  base_mip_level? : Int32,
+  mip_level_count? : Int32,
+  base_array_layer? : Int32,
+  array_layer_count? : Int32,
   label? : String,
 ) -> GPUTextureView {
   let descriptor = @core.new_object()
@@ -759,10 +757,10 @@ pub fn GPUQueue::submit(
 pub fn GPUQueue::writeBuffer(
   self : GPUQueue,
   buffer : GPUBuffer,
-  buffer_offset : Int,
+  buffer_offset : Int32,
   data : @core.Any,
-  data_offset? : Int,
-  size? : Int,
+  data_offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   match (data_offset, size) {
     (None, None) =>
@@ -876,10 +874,10 @@ pub fn GPUCommandEncoder::beginComputePass(
 pub fn GPUCommandEncoder::copyBufferToBuffer(
   self : GPUCommandEncoder,
   source : GPUBuffer,
-  source_offset : Int,
+  source_offset : Int32,
   destination : GPUBuffer,
-  destination_offset : Int,
-  size : Int,
+  destination_offset : Int32,
+  size : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -940,8 +938,8 @@ pub fn GPUCommandEncoder::copyTextureToTexture(
 pub fn GPUCommandEncoder::clearBuffer(
   self : GPUCommandEncoder,
   buffer : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   match (offset, size) {
     (None, None) =>
@@ -1018,9 +1016,9 @@ pub fn GPURenderPassEncoder::setPipeline(
 /// Set a bind group
 pub fn GPURenderPassEncoder::setBindGroup(
   self : GPURenderPassEncoder,
-  index : Int,
+  index : Int32,
   bind_group : GPUBindGroup,
-  dynamic_offsets? : Array[Int],
+  dynamic_offsets? : Array[Int32],
 ) -> Unit {
   match dynamic_offsets {
     Some(offsets) =>
@@ -1029,7 +1027,7 @@ pub fn GPURenderPassEncoder::setBindGroup(
       ._call("setBindGroup", [
         @core.any(index),
         bind_group.as_any(),
-        @core.any(offsets),
+        @core.any(FixedArray::from_array(offsets[:])),
       ])
       |> ignore
     None =>
@@ -1044,10 +1042,10 @@ pub fn GPURenderPassEncoder::setBindGroup(
 /// Set vertex buffer
 pub fn GPURenderPassEncoder::setVertexBuffer(
   self : GPURenderPassEncoder,
-  slot : Int,
+  slot : Int32,
   buffer : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   match (offset, size) {
     (None, None) =>
@@ -1087,8 +1085,8 @@ pub fn GPURenderPassEncoder::setIndexBuffer(
   self : GPURenderPassEncoder,
   buffer : GPUBuffer,
   format : String,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   match (offset, size) {
     (None, None) =>
@@ -1132,10 +1130,10 @@ pub fn GPURenderPassEncoder::setIndexBuffer(
 /// Draw primitives
 pub fn GPURenderPassEncoder::draw(
   self : GPURenderPassEncoder,
-  vertex_count : Int,
-  instance_count? : Int,
-  first_vertex? : Int,
-  first_instance? : Int,
+  vertex_count : Int32,
+  instance_count? : Int32,
+  first_vertex? : Int32,
+  first_instance? : Int32,
 ) -> Unit {
   match (instance_count, first_vertex, first_instance) {
     (None, None, None) =>
@@ -1203,11 +1201,11 @@ pub fn GPURenderPassEncoder::draw(
 /// Draw indexed primitives
 pub fn GPURenderPassEncoder::drawIndexed(
   self : GPURenderPassEncoder,
-  index_count : Int,
-  instance_count? : Int,
-  first_index? : Int,
-  base_vertex? : Int,
-  first_instance? : Int,
+  index_count : Int32,
+  instance_count? : Int32,
+  first_index? : Int32,
+  base_vertex? : Int32,
+  first_instance? : Int32,
 ) -> Unit {
   match (instance_count, first_index, base_vertex, first_instance) {
     (None, None, None, None) =>
@@ -1279,10 +1277,10 @@ pub fn GPURenderPassEncoder::setViewport(
 /// Set scissor rect
 pub fn GPURenderPassEncoder::setScissorRect(
   self : GPURenderPassEncoder,
-  x : Int,
-  y : Int,
-  width : Int,
-  height : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -1308,7 +1306,7 @@ pub fn GPURenderPassEncoder::setBlendConstant(
 /// Set stencil reference
 pub fn GPURenderPassEncoder::setStencilReference(
   self : GPURenderPassEncoder,
-  reference : Int,
+  reference : Int32,
 ) -> Unit {
   self.as_any()._call("setStencilReference", [@core.any(reference)]) |> ignore
 }
@@ -1344,9 +1342,9 @@ pub fn GPUComputePassEncoder::setPipeline(
 /// Set a bind group
 pub fn GPUComputePassEncoder::setBindGroup(
   self : GPUComputePassEncoder,
-  index : Int,
+  index : Int32,
   bind_group : GPUBindGroup,
-  dynamic_offsets? : Array[Int],
+  dynamic_offsets? : Array[Int32],
 ) -> Unit {
   match dynamic_offsets {
     Some(offsets) =>
@@ -1355,7 +1353,7 @@ pub fn GPUComputePassEncoder::setBindGroup(
       ._call("setBindGroup", [
         @core.any(index),
         bind_group.as_any(),
-        @core.any(offsets),
+        @core.any(FixedArray::from_array(offsets[:])),
       ])
       |> ignore
     None =>
@@ -1370,9 +1368,9 @@ pub fn GPUComputePassEncoder::setBindGroup(
 /// Dispatch workgroups
 pub fn GPUComputePassEncoder::dispatchWorkgroups(
   self : GPUComputePassEncoder,
-  workgroup_count_x : Int,
-  workgroup_count_y? : Int,
-  workgroup_count_z? : Int,
+  workgroup_count_x : Int32,
+  workgroup_count_y? : Int32,
+  workgroup_count_z? : Int32,
 ) -> Unit {
   match (workgroup_count_y, workgroup_count_z) {
     (None, None) =>
@@ -1409,7 +1407,7 @@ pub fn GPUComputePassEncoder::dispatchWorkgroups(
 pub fn GPUComputePassEncoder::dispatchWorkgroupsIndirect(
   self : GPUComputePassEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -1447,7 +1445,7 @@ pub fn GPURenderPipeline::label(self : GPURenderPipeline) -> String {
 /// Get the bind group layout at an index
 pub fn GPURenderPipeline::getBindGroupLayout(
   self : GPURenderPipeline,
-  index : Int,
+  index : Int32,
 ) -> GPUBindGroupLayout {
   self.as_any()._call("getBindGroupLayout", [@core.any(index)]).cast()
 }
@@ -1473,7 +1471,7 @@ pub fn GPUComputePipeline::label(self : GPUComputePipeline) -> String {
 /// Get the bind group layout at an index
 pub fn GPUComputePipeline::getBindGroupLayout(
   self : GPUComputePipeline,
-  index : Int,
+  index : Int32,
 ) -> GPUBindGroupLayout {
   self.as_any()._call("getBindGroupLayout", [@core.any(index)]).cast()
 }
@@ -1708,13 +1706,13 @@ pub fn GPUCompilationMessage::type_(self : GPUCompilationMessage) -> String {
 
 ///|
 /// Get line number
-pub fn GPUCompilationMessage::lineNum(self : GPUCompilationMessage) -> Int {
+pub fn GPUCompilationMessage::lineNum(self : GPUCompilationMessage) -> Int32 {
   self.as_any()["lineNum"].cast()
 }
 
 ///|
 /// Get line position
-pub fn GPUCompilationMessage::linePos(self : GPUCompilationMessage) -> Int {
+pub fn GPUCompilationMessage::linePos(self : GPUCompilationMessage) -> Int32 {
   self.as_any()["linePos"].cast()
 }
 
@@ -1733,9 +1731,9 @@ pub fn GPUExtent3D::as_any(self : GPUExtent3D) -> @core.Any = "%identity"
 ///|
 /// Create GPUExtent3D from width, height, depth
 pub fn GPUExtent3D::GPUExtent3D(
-  width : Int,
-  height? : Int,
-  depth_or_array_layers? : Int,
+  width : Int32,
+  height? : Int32,
+  depth_or_array_layers? : Int32,
 ) -> GPUExtent3D {
   let obj = @core.new_object()
   obj._set("width", @core.any(width))
@@ -1752,6 +1750,6 @@ pub fn GPUExtent3D::GPUExtent3D(
 
 ///|
 /// Create GPUExtent3D from an array [width, height?, depthOrArrayLayers?]
-pub fn GPUExtent3D::from_array(arr : Array[Int]) -> GPUExtent3D {
-  @core.any(arr).cast()
+pub fn GPUExtent3D::from_array(arr : Array[Int32]) -> GPUExtent3D {
+  @core.any(FixedArray::from_array(arr[:])).cast()
 }

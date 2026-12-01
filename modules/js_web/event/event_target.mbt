@@ -91,9 +91,9 @@ pub fn EventTarget::addEventListener(
   self : EventTarget,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   let entries : Array[(String, @core.Any)] = []
@@ -119,9 +119,9 @@ pub fn EventTarget::on(
   self : EventTarget,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self.addEventListener(event_type, handler, capture~, once~, passive~, signal?)
@@ -134,7 +134,7 @@ pub fn EventTarget::removeEventListener(
   self : EventTarget,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_any()
@@ -152,7 +152,7 @@ pub fn EventTarget::off(
   self : EventTarget,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self.removeEventListener(event_type, handler, capture~)
 }

@@ -2,7 +2,7 @@
 /// https://developer.mozilla.org/ja/docs/Web/API/Response
 pub(all) struct Response {
   ok : Bool
-  status : Int
+  status : Int32
   statusText : String
   redirected : Bool
 }
@@ -15,7 +15,7 @@ pub fn Response::as_any(self : Response) -> @core.Any = "%identity"
 /// https://developer.mozilla.org/ja/docs/Web/API/Response/Response
 pub fn Response::Response(
   body? : String,
-  status? : Int,
+  status? : Int32,
   statusText? : String,
   headers? : @core.Any,
 ) -> Response {
@@ -36,7 +36,7 @@ pub fn Response::Response(
 /// https://developer.mozilla.org/ja/docs/Web/API/Response/Response
 pub fn Response::from_body_init(
   body? : @core.Any,
-  status? : Int,
+  status? : Int32,
   statusText? : String,
   headers? : @core.Any,
 ) -> Response {
@@ -50,7 +50,7 @@ pub fn Response::from_body_init(
 ///|
 fn new_dispatch(
   body_js : @core.Any,
-  status : Int?,
+  status : Int32?,
   statusText : String?,
   headers : @core.Any?,
 ) -> Response {
@@ -72,7 +72,7 @@ fn new_dispatch(
 ///|
 extern "js" fn new_impl_full(
   body : @core.Any,
-  status : Int,
+  status : Int32,
   statusText : @core.Any,
   headers : @core.Any,
 ) -> Response =
@@ -81,7 +81,7 @@ extern "js" fn new_impl_full(
 ///|
 extern "js" fn new_impl_status_text(
   body : @core.Any,
-  status : Int,
+  status : Int32,
   statusText : @core.Any,
 ) -> Response =
   #| (body, status, statusText) => new Response(body, { status, statusText })
@@ -89,13 +89,13 @@ extern "js" fn new_impl_status_text(
 ///|
 extern "js" fn new_impl_status_headers(
   body : @core.Any,
-  status : Int,
+  status : Int32,
   headers : @core.Any,
 ) -> Response =
   #| (body, status, headers) => new Response(body, { status, headers })
 
 ///|
-extern "js" fn new_impl_status(body : @core.Any, status : Int) -> Response =
+extern "js" fn new_impl_status(body : @core.Any, status : Int32) -> Response =
   #| (body, status) => new Response(body, { status })
 
 ///|
@@ -126,7 +126,10 @@ extern "js" fn new_impl_plain(body : @core.Any) -> Response =
 
 ///|
 /// https://developer.mozilla.org/ja/docs/Web/API/Response/redirect_static
-pub extern "js" fn Response::redirect(url : String, status? : Int) -> Response =
+pub extern "js" fn Response::redirect(
+  url : String,
+  status? : Int32,
+) -> Response =
   #| (url, status) => Response
 
 ///|
@@ -210,10 +213,10 @@ pub fn Response::body(self : Self) -> @streams.ReadableStream? {
 
 ///|
 /// Create an HTML response
-pub extern "js" fn Response::html(body : String, status : Int) -> Response =
+pub extern "js" fn Response::html(body : String, status : Int32) -> Response =
   #| (body, status) => new Response(body, { status, headers: { "Content-Type": "text/html" } })
 
 ///|
 /// Create a text response
-pub extern "js" fn Response::text_(body : String, status : Int) -> Response =
+pub extern "js" fn Response::text_(body : String, status : Int32) -> Response =
   #| (body, status) => new Response(body, { status, headers: { "Content-Type": "text/plain" } })

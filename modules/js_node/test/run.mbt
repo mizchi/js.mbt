@@ -1,7 +1,7 @@
 ///|
 pub(all) struct TestShard {
-  total : Int
-  index : Int
+  total : Int32
+  index : Int32
 }
 
 ///|
@@ -14,9 +14,9 @@ pub fn run(
   files? : Array[String],
   cwd? : String,
   forceExit? : Bool,
-  inspectPort? : Int,
+  inspectPort? : Int32,
   only? : Bool,
-  concurrency? : Int,
+  concurrency? : Int32,
   globPatterns? : Array[String],
   isolation? : Bool,
   execArgv? : Array[String],
@@ -26,7 +26,7 @@ pub fn run(
   signal? : @js_async.AbortSignal,
   testNamePatterns? : Array[String],
   testSkipPatterns? : Array[String],
-  timeout? : Int,
+  timeout? : Int32,
   rerunFailuresFilePath? : String,
   setup? : () -> Unit,
 

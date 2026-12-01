@@ -34,8 +34,8 @@ pub fn Script::as_any(self : Script) -> @core.Any = "%identity"
 pub fn Script::Script(
   code : String,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   cachedData? : @buffer.Buffer,
   produceCachedData? : Bool,
 ) -> Script {
@@ -67,10 +67,10 @@ pub fn Script::Script(
 pub fn Script::runInThisContext(
   self : Script,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   displayErrors? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   breakOnSigint? : Bool,
 ) -> @core.Any {
   let entries : Array[(String, @core.Any)] = []
@@ -102,10 +102,10 @@ pub fn Script::runInNewContext(
   self : Script,
   contextObject? : @core.Any,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   displayErrors? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   breakOnSigint? : Bool,
   contextName? : String,
   contextOrigin? : String,
@@ -153,10 +153,10 @@ pub fn Script::runInContext(
   self : Script,
   contextifiedObject : @core.Any,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   displayErrors? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   breakOnSigint? : Bool,
 ) -> @core.Any {
   let entries : Array[(String, @core.Any)] = []
@@ -210,10 +210,10 @@ pub fn Script::sourceMapURL(self : Script) -> String? {
 pub fn runInThisContext(
   code : String,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   displayErrors? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   breakOnSigint? : Bool,
 ) -> @core.Any {
   let vm = vm_module()
@@ -246,10 +246,10 @@ pub fn runInNewContext(
   code : String,
   contextObject? : @core.Any,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   displayErrors? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   breakOnSigint? : Bool,
   contextName? : String,
   contextOrigin? : String,
@@ -301,10 +301,10 @@ pub fn runInContext(
   code : String,
   contextifiedObject : @core.Any,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   displayErrors? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   breakOnSigint? : Bool,
 ) -> @core.Any {
   let vm = vm_module()
@@ -370,8 +370,8 @@ pub fn compileFunction(
   code : String,
   params? : Array[String],
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   cachedData? : @buffer.Buffer,
   produceCachedData? : Bool,
   parsingContext? : @core.Any,
@@ -398,17 +398,19 @@ pub fn compileFunction(
     entries.push(("parsingContext", @core.any(v)))
   }
   if contextExtensions is Some(v) {
-    entries.push(("contextExtensions", @core.any(v)))
+    entries.push(("contextExtensions", @core.any(FixedArray::from_array(v[:]))))
   }
   let options = @core.from_entries(entries)
   match params {
     Some(p) => {
-      let params_js = @core.any(p.map(fn(s) { s }))
+      let params_js = @core.any(FixedArray::from_array(p[:]))
       @core.any(vm)
       ._call("compileFunction", [@core.any(code), @core.any(params_js), options])
       .cast()
     }
     None =>
-      @core.any(vm)._call("compileFunction", [@core.any(code), options]).cast()
+      @core.any(vm)
+      ._call("compileFunction", [@core.any(code), @core.undefined(), options])
+      .cast()
   }
 }

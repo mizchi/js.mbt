@@ -8,7 +8,7 @@ extern "js" fn console_log(v : @core.Any) -> Unit =
   #| (v) => console.log(v)
 
 ///|
-extern "js" fn array_length(arr : @core.Any) -> Int =
+extern "js" fn array_length(arr : @core.Any) -> Int32 =
   #| (arr) => arr.length
 
 ///|
@@ -31,7 +31,7 @@ fn main {
   console_log(@core.any(joined))
 
   // Test from_array with integers
-  let nums : Array[Int] = [1, 2, 3, 4, 5]
+  let nums : Array[Int32] = [1, 2, 3, 4, 5]
   let js_nums = from_array(nums)
   console_log(js_nums)
 

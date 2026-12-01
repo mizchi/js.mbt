@@ -37,14 +37,14 @@ pub fn[T] JsIterator::next(self : JsIterator[T]) -> T? {
 ///|
 /// JS: iterator.drop(limit)
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator/drop
-pub fn[T] JsIterator::drop(self : Self[T], limit : Int) -> Self[T] {
+pub fn[T] JsIterator::drop(self : Self[T], limit : Int32) -> Self[T] {
   self.to_any()._call("drop", [@core.any(limit)]) |> @core.identity
 }
 
 ///|
 /// JS: iterator.take(limit)
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator/take
-pub fn[T] JsIterator::take(self : Self[T], limit : Int) -> Self[T] {
+pub fn[T] JsIterator::take(self : Self[T], limit : Int32) -> Self[T] {
   self.to_any()._call("take", [@core.any(limit)]) |> @core.identity
 }
 
@@ -52,13 +52,13 @@ pub fn[T] JsIterator::take(self : Self[T], limit : Int) -> Self[T] {
 /// JS: iterator.toArray()
 /// https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator/toArray
 pub fn[T] JsIterator::toArray(self : Self[T]) -> Array[T] {
-  self.to_any()._call("toArray", []) |> @core.identity
+  Array::from_fixed_array(self.to_any()._call("toArray", []).cast())
 }
 
 ///|
 /// to Moonbit Iterator
 pub fn[T] JsIterator::iter(self : JsIterator[T]) -> Iter[T] {
-  Iter::new(() => self.next())
+  Iter::Iter(() => self.next())
 }
 
 ///| AsyncIterator

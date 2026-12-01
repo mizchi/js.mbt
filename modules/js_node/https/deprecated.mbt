@@ -6,13 +6,13 @@
 /// Deprecated alias for the `Agent(..)` constructor.
 #deprecated("use `Agent(..)` instead")
 pub fn Agent::new(
-  max_cached_sessions? : Int,
+  max_cached_sessions? : Int32,
   servername? : String,
   keep_alive? : Bool,
-  keep_alive_msecs? : Int,
-  max_sockets? : Int,
-  max_free_sockets? : Int,
-  timeout? : Int,
+  keep_alive_msecs? : Int32,
+  max_sockets? : Int32,
+  max_free_sockets? : Int32,
+  timeout? : Int32,
 ) -> Agent {
   Agent(
     max_cached_sessions?,

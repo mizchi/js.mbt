@@ -28,7 +28,7 @@ pub fn TemplateStringsArray::to_any(self : TemplateStringsArray) -> Any = "%iden
 #alias("_[_]")
 pub fn TemplateStringsArray::get(
   self : TemplateStringsArray,
-  index : Int,
+  index : Int32,
 ) -> String {
   let arr : Any = identity(self)
   arr._get_by_index(index).cast()
@@ -36,7 +36,7 @@ pub fn TemplateStringsArray::get(
 
 ///|
 /// Get the length of the template strings array
-pub fn TemplateStringsArray::length(self : TemplateStringsArray) -> Int {
+pub fn TemplateStringsArray::length(self : TemplateStringsArray) -> Int32 {
   let arr : Any = identity(self)
   arr["length"].cast()
 }
@@ -45,7 +45,7 @@ pub fn TemplateStringsArray::length(self : TemplateStringsArray) -> Int {
 /// Get the raw (unescaped) string at the given index
 pub fn TemplateStringsArray::raw_get(
   self : TemplateStringsArray,
-  index : Int,
+  index : Int32,
 ) -> String {
   let arr : Any = identity(self)
   arr["raw"]._get_by_index(index).cast()
@@ -55,7 +55,7 @@ pub fn TemplateStringsArray::raw_get(
 /// Get the raw array
 pub fn TemplateStringsArray::raw(self : TemplateStringsArray) -> Array[String] {
   let arr : Any = identity(self)
-  arr["raw"].cast()
+  Array::from_fixed_array(arr["raw"].cast())
 }
 
 ///|
@@ -133,8 +133,12 @@ pub fn[T] tag(
   template : String,
   args : Array[Any],
 ) -> T {
+  let call_tag : (TemplateStringsArray, FixedArray[Any]) -> T = (
+    strings,
+    values,
+  ) => tag_fn(strings, Array::from_fixed_array(values))
   let result = ffi_call_tagged_template(
-    any(tag_fn),
+    any(call_tag),
     template,
     FixedArray::from_array(args[:]),
   )

@@ -18,13 +18,13 @@ fn util() -> Util {
 /// util.inspect
 pub fn inspect(
   value : @core.Any,
-  depth? : Int,
+  depth? : Int32,
   colors? : Bool,
   compact? : Bool,
   sorted? : Bool,
-  breakLength? : Int,
-  maxArrayLength? : Int,
-  maxStringLength? : Int,
+  breakLength? : Int32,
+  maxArrayLength? : Int32,
+  maxStringLength? : Int32,
 ) -> String {
   let entries : Array[(String, @core.Any)] = []
   if depth is Some(v) {

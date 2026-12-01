@@ -58,7 +58,7 @@ pub fn Session::post(
 
 ///|
 /// Module-level functions
-pub fn open(port : Int?, host : String?, wait : Bool?) -> @core.Any {
+pub fn open(port : Int32?, host : String?, wait : Bool?) -> @core.Any {
   match (port, host, wait) {
     (Some(p), Some(h), Some(w)) => ffi_open_3(p, h, w)
     (Some(p), Some(h), None) => ffi_open_2(p, h)
@@ -73,15 +73,19 @@ extern "js" fn ffi_open_0() -> @core.Any = "open"
 
 ///|
 #module("node:inspector")
-extern "js" fn ffi_open_1(port : Int) -> @core.Any = "open"
+extern "js" fn ffi_open_1(port : Int32) -> @core.Any = "open"
 
 ///|
 #module("node:inspector")
-extern "js" fn ffi_open_2(port : Int, host : String) -> @core.Any = "open"
+extern "js" fn ffi_open_2(port : Int32, host : String) -> @core.Any = "open"
 
 ///|
 #module("node:inspector")
-extern "js" fn ffi_open_3(port : Int, host : String, wait : Bool) -> @core.Any = "open"
+extern "js" fn ffi_open_3(
+  port : Int32,
+  host : String,
+  wait : Bool,
+) -> @core.Any = "open"
 
 ///|
 #module("node:inspector")

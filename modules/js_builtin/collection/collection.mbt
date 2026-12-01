@@ -77,7 +77,7 @@ pub fn[K, V] JsMap::clear(self : JsMap[K, V]) -> Unit {
 
 ///|
 /// JS: map.size
-pub fn[K, V] JsMap::size(self : JsMap[K, V]) -> Int {
+pub fn[K, V] JsMap::size(self : JsMap[K, V]) -> Int32 {
   self.to_any()["size"].cast()
 }
 
@@ -165,7 +165,7 @@ pub fn[T] JsSet::clear(self : JsSet[T]) -> Unit {
 
 ///|
 /// JS: set.size
-pub fn[T] JsSet::size(self : JsSet[T]) -> Int {
+pub fn[T] JsSet::size(self : JsSet[T]) -> Int32 {
   self.to_any()["size"].cast()
 }
 

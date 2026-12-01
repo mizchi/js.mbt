@@ -41,34 +41,34 @@ fn variables() -> Unit {
 
 ///|
 // Function expressions and type inference
-fn function_expressions() -> Int {
+fn function_expressions() -> Int32 {
   let add = fn(x, y) { x + y } // fn expression
-  let add2 : (Int, Int) -> Int = (x, y) => x + y // arrow function
+  let add2 : (Int32, Int32) -> Int32 = (x, y) => x + y // arrow function
   let _ = add(5, 15) + add2(10, 10)
   let _ = [1, 2, 3].map(x => x.mul(2)) // x => x.method(args) form
   1
 }
 
 ///|
-fn add_five(x : Int) -> Int {
+fn add_five(x : Int32) -> Int32 {
   x + 5
 }
 
 ///|
-fn multiply_two(x : Int) -> Int {
+fn multiply_two(x : Int32) -> Int32 {
   x * 2
 }
 
 ///|
 // Pipeline operator
-fn pipeline_example() -> Int {
+fn pipeline_example() -> Int32 {
   10 |> add_five |> multiply_two // 30
 }
 
 ///|
 struct Builder {
   mut name : String
-  mut age : Int
+  mut age : Int32
 }
 
 ///|
@@ -82,7 +82,7 @@ fn Builder::set_name(self : Self, n : String) -> Unit {
 }
 
 ///|
-fn Builder::set_age(self : Self, a : Int) -> Unit {
+fn Builder::set_age(self : Self, a : Int32) -> Unit {
   self.age = a
 }
 
@@ -98,7 +98,7 @@ fn cascade_example() -> Unit {
 
 ```mbt check
 ///|
-fn option_match(opt : String?) -> Int {
+fn option_match(opt : String?) -> Int32 {
   match opt {
     Some(s) => s.length()
     None => 0
@@ -129,13 +129,13 @@ fn check_status(status : Status) -> String {
 ///|
 /// Do not use ,
 struct Coord {
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
 }
 
 ///|
 struct Counter {
-  mut value : Int
+  mut value : Int32
 }
 
 ///|
@@ -153,7 +153,7 @@ fn Counter::increment(self : Self) -> Unit {
 
 ```mbt check
 ///|
-fn parse_example(s : String) -> Result[Int, String] {
+fn parse_example(s : String) -> Result[Int32, String] {
   if s == "42" {
     Ok(42)
   } else {
@@ -163,7 +163,7 @@ fn parse_example(s : String) -> Result[Int, String] {
 
 ///|
 // No ? operator - explicit match required
-fn propagate_error(s : String) -> Result[Int, String] {
+fn propagate_error(s : String) -> Result[Int32, String] {
   match parse_example(s) {
     Ok(n) => Ok(n * 2)
     Err(e) => Err(e)
@@ -172,7 +172,7 @@ fn propagate_error(s : String) -> Result[Int, String] {
 
 ///|
 // map is available
-fn with_map(s : String) -> Result[Int, String] {
+fn with_map(s : String) -> Result[Int32, String] {
   parse_example(s).map(n => n * 2)
 }
 ```
@@ -255,7 +255,7 @@ cat .mooncakes/username/package/lib.mbti
 
 ```mbt check
 ///|
-fn sum(a : Int, b : Int) -> Int {
+fn sum(a : Int32, b : Int32) -> Int32 {
   a + b
 }
 

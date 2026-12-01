@@ -1,8 +1,8 @@
 ///|
 pub(all) struct DataView {
   buffer : ArrayBuffer
-  byteLength : Int
-  byteOffset : Int
+  byteLength : Int32
+  byteOffset : Int32
 }
 
 ///|
@@ -11,16 +11,16 @@ pub fn DataView::as_any(self : DataView) -> @core.Any = "%identity"
 ///|
 extern "js" fn ffi_new_dataview(
   buffer : @core.Any,
-  byte_offset : Int,
-  byte_length : Int?,
+  byte_offset : Int32,
+  byte_length : Int32?,
 ) -> @core.Any =
   #| (buf, offset, len) => len !== undefined ? new DataView(buf, offset, len) : new DataView(buf, offset)
 
 ///|
 pub fn DataView::DataView(
   buffer : ArrayBuffer,
-  byte_offset? : Int = 0,
-  byte_length? : Int,
+  byte_offset~ : Int32 = 0,
+  byte_length? : Int32,
 ) -> DataView {
   @core.identity(
     ffi_new_dataview(
@@ -33,13 +33,13 @@ pub fn DataView::DataView(
 
 ///|
 #alias(getInt8)
-pub fn DataView::get_int8(self : DataView, byte_offset : Int) -> Int {
+pub fn DataView::get_int8(self : DataView, byte_offset : Int32) -> Int32 {
   self.as_any()._call("getInt8", [@core.any(byte_offset)]).cast()
 }
 
 ///|
 #alias(getUint8)
-pub fn DataView::get_uint8(self : DataView, byte_offset : Int) -> Int {
+pub fn DataView::get_uint8(self : DataView, byte_offset : Int32) -> Int32 {
   self.as_any()._call("getUint8", [@core.any(byte_offset)]).cast()
 }
 
@@ -47,9 +47,9 @@ pub fn DataView::get_uint8(self : DataView, byte_offset : Int) -> Int {
 #alias(getInt16)
 pub fn DataView::get_int16(
   self : DataView,
-  byte_offset : Int,
-  little_endian? : Bool = false,
-) -> Int {
+  byte_offset : Int32,
+  little_endian~ : Bool = false,
+) -> Int32 {
   self
   .as_any()
   ._call("getInt16", [@core.any(byte_offset), @core.any(little_endian)])
@@ -60,9 +60,9 @@ pub fn DataView::get_int16(
 #alias(getUint16)
 pub fn DataView::get_uint16(
   self : DataView,
-  byte_offset : Int,
-  little_endian? : Bool = false,
-) -> Int {
+  byte_offset : Int32,
+  little_endian~ : Bool = false,
+) -> Int32 {
   self
   .as_any()
   ._call("getUint16", [@core.any(byte_offset), @core.any(little_endian)])
@@ -73,9 +73,9 @@ pub fn DataView::get_uint16(
 #alias(getInt32)
 pub fn DataView::get_int32(
   self : DataView,
-  byte_offset : Int,
-  little_endian? : Bool = false,
-) -> Int {
+  byte_offset : Int32,
+  little_endian~ : Bool = false,
+) -> Int32 {
   self
   .as_any()
   ._call("getInt32", [@core.any(byte_offset), @core.any(little_endian)])
@@ -86,9 +86,9 @@ pub fn DataView::get_int32(
 #alias(getUint32)
 pub fn DataView::get_uint32(
   self : DataView,
-  byte_offset : Int,
-  little_endian? : Bool = false,
-) -> Int {
+  byte_offset : Int32,
+  little_endian~ : Bool = false,
+) -> Int32 {
   self
   .as_any()
   ._call("getUint32", [@core.any(byte_offset), @core.any(little_endian)])
@@ -99,8 +99,8 @@ pub fn DataView::get_uint32(
 #alias(getFloat32)
 pub fn DataView::get_float32(
   self : DataView,
-  byte_offset : Int,
-  little_endian? : Bool = false,
+  byte_offset : Int32,
+  little_endian~ : Bool = false,
 ) -> Double {
   self
   .as_any()
@@ -112,8 +112,8 @@ pub fn DataView::get_float32(
 #alias(getFloat64)
 pub fn DataView::get_float64(
   self : DataView,
-  byte_offset : Int,
-  little_endian? : Bool = false,
+  byte_offset : Int32,
+  little_endian~ : Bool = false,
 ) -> Double {
   self
   .as_any()
@@ -125,8 +125,8 @@ pub fn DataView::get_float64(
 #alias(setInt8)
 pub fn DataView::set_int8(
   self : DataView,
-  byte_offset : Int,
-  value : Int,
+  byte_offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.as_any()._call("setInt8", [@core.any(byte_offset), @core.any(value)])
   |> ignore
@@ -136,8 +136,8 @@ pub fn DataView::set_int8(
 #alias(setUint8)
 pub fn DataView::set_uint8(
   self : DataView,
-  byte_offset : Int,
-  value : Int,
+  byte_offset : Int32,
+  value : Int32,
 ) -> Unit {
   self.as_any()._call("setUint8", [@core.any(byte_offset), @core.any(value)])
   |> ignore
@@ -147,9 +147,9 @@ pub fn DataView::set_uint8(
 #alias(setInt16)
 pub fn DataView::set_int16(
   self : DataView,
-  byte_offset : Int,
-  value : Int,
-  little_endian? : Bool = false,
+  byte_offset : Int32,
+  value : Int32,
+  little_endian~ : Bool = false,
 ) -> Unit {
   self
   .as_any()
@@ -165,9 +165,9 @@ pub fn DataView::set_int16(
 #alias(setUint16)
 pub fn DataView::set_uint16(
   self : DataView,
-  byte_offset : Int,
-  value : Int,
-  little_endian? : Bool = false,
+  byte_offset : Int32,
+  value : Int32,
+  little_endian~ : Bool = false,
 ) -> Unit {
   self
   .as_any()
@@ -183,9 +183,9 @@ pub fn DataView::set_uint16(
 #alias(setInt32)
 pub fn DataView::set_int32(
   self : DataView,
-  byte_offset : UInt,
-  value : Int,
-  little_endian? : Bool = false,
+  byte_offset : UInt32,
+  value : Int32,
+  little_endian~ : Bool = false,
 ) -> Unit {
   self
   .as_any()
@@ -201,9 +201,9 @@ pub fn DataView::set_int32(
 #alias(setUint32)
 pub fn DataView::set_uint32(
   self : DataView,
-  byte_offset : Int,
-  value : Int,
-  little_endian? : Bool = false,
+  byte_offset : Int32,
+  value : Int32,
+  little_endian~ : Bool = false,
 ) -> Unit {
   self
   .as_any()
@@ -219,9 +219,9 @@ pub fn DataView::set_uint32(
 #alias(setFloat32)
 pub fn DataView::set_float32(
   self : DataView,
-  byte_offset : UInt,
+  byte_offset : UInt32,
   value : Double,
-  little_endian? : Bool = false,
+  little_endian~ : Bool = false,
 ) -> Unit {
   self
   .as_any()
@@ -237,9 +237,9 @@ pub fn DataView::set_float32(
 #alias(setFloat64)
 pub fn DataView::set_float64(
   self : DataView,
-  byte_offset : UInt,
+  byte_offset : UInt32,
   value : Double,
-  little_endian? : Bool = false,
+  little_endian~ : Bool = false,
 ) -> Unit {
   self
   .as_any()

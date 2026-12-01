@@ -243,22 +243,22 @@ extern "js" fn ffi_float32_values(buffer : @core.Any) -> FixedArray[Float] =
 
 ///|
 /// Wrap values in an `Int32Array`.
-pub fn int32_array(values : Array[Int]) -> @core.Any {
+pub fn int32_array(values : Array[Int32]) -> @core.Any {
   ffi_int32_array(FixedArray::from_array(values))
 }
 
 ///|
-extern "js" fn ffi_int32_array(values : FixedArray[Int]) -> @core.Any =
+extern "js" fn ffi_int32_array(values : FixedArray[Int32]) -> @core.Any =
   #| (values) => new Int32Array(values)
 
 ///|
 /// Read a buffer back as int32 values.
-pub fn int32_values(buffer : @core.Any) -> Array[Int] {
+pub fn int32_values(buffer : @core.Any) -> Array[Int32] {
   Array::from_fixed_array(ffi_int32_values(buffer))
 }
 
 ///|
-extern "js" fn ffi_int32_values(buffer : @core.Any) -> FixedArray[Int] =
+extern "js" fn ffi_int32_values(buffer : @core.Any) -> FixedArray[Int32] =
   #| (buffer) => Array.from(new Int32Array(buffer))
 
 // ---- operand descriptors ---------------------------------------------------
@@ -276,9 +276,9 @@ extern "js" fn ffi_int32_values(buffer : @core.Any) -> FixedArray[Int] =
 /// https://www.w3.org/TR/webnn/#dictdef-mloperanddescriptor
 pub fn descriptor(
   data_type : String,
-  shape : Array[Int],
-  writable? : Bool = false,
-  readable? : Bool = false,
+  shape : Array[Int32],
+  writable~ : Bool = false,
+  readable~ : Bool = false,
 ) -> @core.Any {
   ffi_descriptor(data_type, FixedArray::from_array(shape), writable, readable)
 }
@@ -286,7 +286,7 @@ pub fn descriptor(
 ///|
 extern "js" fn ffi_descriptor(
   data_type : String,
-  shape : FixedArray[Int],
+  shape : FixedArray[Int32],
   writable : Bool,
   readable : Bool,
 ) -> @core.Any =
@@ -309,7 +309,7 @@ extern "js" fn ffi_descriptor(
 /// https://www.w3.org/TR/webnn/#dom-mlcontext-createtensor
 pub async fn MLContext::create_tensor(
   self : MLContext,
-  shape : Array[Int],
+  shape : Array[Int32],
   writable : Bool,
   readable : Bool,
 ) -> MLTensor {
@@ -321,7 +321,7 @@ pub async fn MLContext::create_tensor(
 pub async fn MLContext::create_tensor_of(
   self : MLContext,
   data_type : String,
-  shape : Array[Int],
+  shape : Array[Int32],
   writable : Bool,
   readable : Bool,
 ) -> MLTensor {

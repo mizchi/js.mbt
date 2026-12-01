@@ -5,7 +5,7 @@
 
 ///|
 test "MockTimers functionality" {
-  let timers = mock_timers()
+  let timers = @test.mock_timers()
 
   // Test enable with apis
   timers.enable(apis=["setTimeout", "setInterval"])

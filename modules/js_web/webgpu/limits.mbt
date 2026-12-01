@@ -12,7 +12,7 @@
 pub fn GPUSupportedLimits::get(
   self : GPUSupportedLimits,
   name : String,
-) -> Int? {
+) -> Int32? {
   let v = self.as_any()[name]
   if @core.is_nullish(v) {
     None
@@ -27,7 +27,7 @@ pub fn GPUSupportedLimits::get(
 /// Maximum width of a 1D texture.
 pub fn GPUSupportedLimits::maxTextureDimension1D(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxTextureDimension1D"].cast()
 }
 
@@ -35,7 +35,7 @@ pub fn GPUSupportedLimits::maxTextureDimension1D(
 /// Maximum width or height of a 2D texture.
 pub fn GPUSupportedLimits::maxTextureDimension2D(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxTextureDimension2D"].cast()
 }
 
@@ -43,7 +43,7 @@ pub fn GPUSupportedLimits::maxTextureDimension2D(
 /// Maximum width, height or depth of a 3D texture.
 pub fn GPUSupportedLimits::maxTextureDimension3D(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxTextureDimension3D"].cast()
 }
 
@@ -51,7 +51,7 @@ pub fn GPUSupportedLimits::maxTextureDimension3D(
 /// Maximum number of layers in a texture array.
 pub fn GPUSupportedLimits::maxTextureArrayLayers(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxTextureArrayLayers"].cast()
 }
 
@@ -59,7 +59,7 @@ pub fn GPUSupportedLimits::maxTextureArrayLayers(
 
 ///|
 /// Maximum number of bind groups in a pipeline layout.
-pub fn GPUSupportedLimits::maxBindGroups(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::maxBindGroups(self : GPUSupportedLimits) -> Int32 {
   self.as_any()["maxBindGroups"].cast()
 }
 
@@ -67,7 +67,7 @@ pub fn GPUSupportedLimits::maxBindGroups(self : GPUSupportedLimits) -> Int {
 /// Maximum number of bindings allowed in a single bind group.
 pub fn GPUSupportedLimits::maxBindingsPerBindGroup(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxBindingsPerBindGroup"].cast()
 }
 
@@ -75,7 +75,7 @@ pub fn GPUSupportedLimits::maxBindingsPerBindGroup(
 /// Maximum dynamic uniform buffers per pipeline layout.
 pub fn GPUSupportedLimits::maxDynamicUniformBuffersPerPipelineLayout(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxDynamicUniformBuffersPerPipelineLayout"].cast()
 }
 
@@ -83,7 +83,7 @@ pub fn GPUSupportedLimits::maxDynamicUniformBuffersPerPipelineLayout(
 /// Maximum dynamic storage buffers per pipeline layout.
 pub fn GPUSupportedLimits::maxDynamicStorageBuffersPerPipelineLayout(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxDynamicStorageBuffersPerPipelineLayout"].cast()
 }
 
@@ -93,7 +93,7 @@ pub fn GPUSupportedLimits::maxDynamicStorageBuffersPerPipelineLayout(
 /// Maximum sampled textures accessible in a shader stage.
 pub fn GPUSupportedLimits::maxSampledTexturesPerShaderStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxSampledTexturesPerShaderStage"].cast()
 }
 
@@ -101,7 +101,7 @@ pub fn GPUSupportedLimits::maxSampledTexturesPerShaderStage(
 /// Maximum samplers accessible in a shader stage.
 pub fn GPUSupportedLimits::maxSamplersPerShaderStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxSamplersPerShaderStage"].cast()
 }
 
@@ -109,7 +109,7 @@ pub fn GPUSupportedLimits::maxSamplersPerShaderStage(
 /// Maximum storage buffers accessible in any shader stage.
 pub fn GPUSupportedLimits::maxStorageBuffersPerShaderStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageBuffersPerShaderStage"].cast()
 }
 
@@ -117,7 +117,7 @@ pub fn GPUSupportedLimits::maxStorageBuffersPerShaderStage(
 /// Maximum storage buffers in the vertex shader stage.
 pub fn GPUSupportedLimits::maxStorageBuffersInVertexStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageBuffersInVertexStage"].cast()
 }
 
@@ -125,7 +125,7 @@ pub fn GPUSupportedLimits::maxStorageBuffersInVertexStage(
 /// Maximum storage buffers in the fragment shader stage.
 pub fn GPUSupportedLimits::maxStorageBuffersInFragmentStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageBuffersInFragmentStage"].cast()
 }
 
@@ -133,7 +133,7 @@ pub fn GPUSupportedLimits::maxStorageBuffersInFragmentStage(
 /// Maximum storage textures accessible in any shader stage.
 pub fn GPUSupportedLimits::maxStorageTexturesPerShaderStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageTexturesPerShaderStage"].cast()
 }
 
@@ -141,7 +141,7 @@ pub fn GPUSupportedLimits::maxStorageTexturesPerShaderStage(
 /// Maximum storage textures in the vertex shader stage.
 pub fn GPUSupportedLimits::maxStorageTexturesInVertexStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageTexturesInVertexStage"].cast()
 }
 
@@ -149,7 +149,7 @@ pub fn GPUSupportedLimits::maxStorageTexturesInVertexStage(
 /// Maximum storage textures in the fragment shader stage.
 pub fn GPUSupportedLimits::maxStorageTexturesInFragmentStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageTexturesInFragmentStage"].cast()
 }
 
@@ -157,7 +157,7 @@ pub fn GPUSupportedLimits::maxStorageTexturesInFragmentStage(
 /// Maximum uniform buffers accessible in a shader stage.
 pub fn GPUSupportedLimits::maxUniformBuffersPerShaderStage(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxUniformBuffersPerShaderStage"].cast()
 }
 
@@ -167,7 +167,7 @@ pub fn GPUSupportedLimits::maxUniformBuffersPerShaderStage(
 /// Maximum byte size of a uniform buffer binding.
 pub fn GPUSupportedLimits::maxUniformBufferBindingSize(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxUniformBufferBindingSize"].cast()
 }
 
@@ -175,7 +175,7 @@ pub fn GPUSupportedLimits::maxUniformBufferBindingSize(
 /// Maximum byte size of a storage buffer binding.
 pub fn GPUSupportedLimits::maxStorageBufferBindingSize(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxStorageBufferBindingSize"].cast()
 }
 
@@ -183,7 +183,7 @@ pub fn GPUSupportedLimits::maxStorageBufferBindingSize(
 /// Minimum byte alignment for uniform buffer offsets.
 pub fn GPUSupportedLimits::minUniformBufferOffsetAlignment(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["minUniformBufferOffsetAlignment"].cast()
 }
 
@@ -191,13 +191,13 @@ pub fn GPUSupportedLimits::minUniformBufferOffsetAlignment(
 /// Minimum byte alignment for storage buffer offsets.
 pub fn GPUSupportedLimits::minStorageBufferOffsetAlignment(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["minStorageBufferOffsetAlignment"].cast()
 }
 
 ///|
 /// Maximum byte size of a GPU buffer.
-pub fn GPUSupportedLimits::maxBufferSize(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::maxBufferSize(self : GPUSupportedLimits) -> Int32 {
   self.as_any()["maxBufferSize"].cast()
 }
 
@@ -205,7 +205,7 @@ pub fn GPUSupportedLimits::maxBufferSize(self : GPUSupportedLimits) -> Int {
 
 ///|
 /// Maximum number of vertex buffers in a render pipeline.
-pub fn GPUSupportedLimits::maxVertexBuffers(self : GPUSupportedLimits) -> Int {
+pub fn GPUSupportedLimits::maxVertexBuffers(self : GPUSupportedLimits) -> Int32 {
   self.as_any()["maxVertexBuffers"].cast()
 }
 
@@ -213,7 +213,7 @@ pub fn GPUSupportedLimits::maxVertexBuffers(self : GPUSupportedLimits) -> Int {
 /// Maximum number of vertex attributes in a render pipeline.
 pub fn GPUSupportedLimits::maxVertexAttributes(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxVertexAttributes"].cast()
 }
 
@@ -221,7 +221,7 @@ pub fn GPUSupportedLimits::maxVertexAttributes(
 /// Maximum byte stride between vertex elements.
 pub fn GPUSupportedLimits::maxVertexBufferArrayStride(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxVertexBufferArrayStride"].cast()
 }
 
@@ -232,7 +232,7 @@ pub fn GPUSupportedLimits::maxVertexBufferArrayStride(
 /// binding does not expose; read it through `get` if you still need it.
 pub fn GPUSupportedLimits::maxInterStageShaderVariables(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxInterStageShaderVariables"].cast()
 }
 
@@ -242,7 +242,7 @@ pub fn GPUSupportedLimits::maxInterStageShaderVariables(
 /// Maximum number of color attachments in a render pass.
 pub fn GPUSupportedLimits::maxColorAttachments(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxColorAttachments"].cast()
 }
 
@@ -250,7 +250,7 @@ pub fn GPUSupportedLimits::maxColorAttachments(
 /// Maximum bytes per color sample in a render pass.
 pub fn GPUSupportedLimits::maxColorAttachmentBytesPerSample(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxColorAttachmentBytesPerSample"].cast()
 }
 
@@ -260,7 +260,7 @@ pub fn GPUSupportedLimits::maxColorAttachmentBytesPerSample(
 /// Maximum byte size of workgroup-shared storage.
 pub fn GPUSupportedLimits::maxComputeWorkgroupStorageSize(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxComputeWorkgroupStorageSize"].cast()
 }
 
@@ -268,7 +268,7 @@ pub fn GPUSupportedLimits::maxComputeWorkgroupStorageSize(
 /// Maximum number of invocations in a compute workgroup.
 pub fn GPUSupportedLimits::maxComputeInvocationsPerWorkgroup(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxComputeInvocationsPerWorkgroup"].cast()
 }
 
@@ -276,7 +276,7 @@ pub fn GPUSupportedLimits::maxComputeInvocationsPerWorkgroup(
 /// Maximum X dimension size of a compute workgroup.
 pub fn GPUSupportedLimits::maxComputeWorkgroupSizeX(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxComputeWorkgroupSizeX"].cast()
 }
 
@@ -284,7 +284,7 @@ pub fn GPUSupportedLimits::maxComputeWorkgroupSizeX(
 /// Maximum Y dimension size of a compute workgroup.
 pub fn GPUSupportedLimits::maxComputeWorkgroupSizeY(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxComputeWorkgroupSizeY"].cast()
 }
 
@@ -292,7 +292,7 @@ pub fn GPUSupportedLimits::maxComputeWorkgroupSizeY(
 /// Maximum Z dimension size of a compute workgroup.
 pub fn GPUSupportedLimits::maxComputeWorkgroupSizeZ(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxComputeWorkgroupSizeZ"].cast()
 }
 
@@ -300,6 +300,6 @@ pub fn GPUSupportedLimits::maxComputeWorkgroupSizeZ(
 /// Maximum number of workgroups per dimension in a compute dispatch.
 pub fn GPUSupportedLimits::maxComputeWorkgroupsPerDimension(
   self : GPUSupportedLimits,
-) -> Int {
+) -> Int32 {
   self.as_any()["maxComputeWorkgroupsPerDimension"].cast()
 }

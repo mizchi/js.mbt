@@ -10,6 +10,7 @@
 
 ///|
 /// What kind of error a `GPUError` actually is.
+#derive(Eq, Debug)
 pub(all) enum GPUErrorKind {
   /// The call broke a WebGPU validation rule -- a bug in the calling code.
   Validation
@@ -20,7 +21,7 @@ pub(all) enum GPUErrorKind {
   Internal
   /// Not one of the three standard subtypes.
   Unknown
-} derive(Eq, Debug)
+}
 
 ///|
 extern "js" fn ffi_gpu_error_kind(err : @core.Any) -> String =

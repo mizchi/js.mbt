@@ -61,13 +61,13 @@ test "@arraybuffer.ArrayBuffer::is_view" {
 
 ///|
 test "SharedArrayBuffer creation and properties" {
-  let buffer = SharedArrayBuffer(16)
+  let buffer = @arraybuffer.SharedArrayBuffer(16)
   assert_eq(buffer.byteLength, 16)
 }
 
 ///|
 test "Shared@arraybuffer.ArrayBuffer::slice operations" {
-  let buffer = SharedArrayBuffer(16)
+  let buffer = @arraybuffer.SharedArrayBuffer(16)
 
   // Basic slice
   let sliced = buffer.slice(begin=4, end=12)

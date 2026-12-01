@@ -1,7 +1,7 @@
 ///|
 /// Basic test for TrustedTypePolicyOptions
 test "TrustedTypePolicyOptions::new creates default options" {
-  let options = TrustedTypePolicyOptions()
+  let options = @trusted_types.TrustedTypePolicyOptions()
   assert_true(options.create_html is None)
 }
 
@@ -9,7 +9,9 @@ test "TrustedTypePolicyOptions::new creates default options" {
 /// Test TrustedTypePolicyOptions with create_html function
 test "TrustedTypePolicyOptions::new with create_html" {
   let escape_fn = fn(s : String) -> String { s.replace(old="<", new="&lt;") }
-  let options = TrustedTypePolicyOptions(create_html=Some(escape_fn))
+  let options = @trusted_types.TrustedTypePolicyOptions(
+    create_html=Some(escape_fn),
+  )
   assert_false(options.create_html is None)
 }
 
@@ -35,7 +37,7 @@ extern "js" fn stub_factory() -> @core.Any =
 
 ///|
 test "policy handles survive being returned from a function" {
-  let factory : TrustedTypePolicyFactory = stub_factory().cast()
+  let factory : @trusted_types.TrustedTypePolicyFactory = stub_factory().cast()
   let policy = factory.createPolicy("my-policy", TrustedTypePolicyOptions())
   // before the fix `policy` was undefined and this threw
   assert_eq(policy.name(), "my-policy")
@@ -45,7 +47,7 @@ test "policy handles survive being returned from a function" {
 
 ///|
 test "policy options are applied when creating HTML" {
-  let factory : TrustedTypePolicyFactory = stub_factory().cast()
+  let factory : @trusted_types.TrustedTypePolicyFactory = stub_factory().cast()
   let policy = factory.createPolicy(
     "escaping",
     TrustedTypePolicyOptions(create_html=Some(s => "safe(" + s + ")")),
@@ -55,6 +57,6 @@ test "policy options are applied when creating HTML" {
 
 ///|
 test "emptyHTML round-trips as a handle" {
-  let factory : TrustedTypePolicyFactory = stub_factory().cast()
+  let factory : @trusted_types.TrustedTypePolicyFactory = stub_factory().cast()
   assert_eq(factory.emptyHTML().to_string(), "")
 }

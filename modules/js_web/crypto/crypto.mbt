@@ -115,7 +115,7 @@ pub async fn SubtleCrypto::generateKey(
     ._call("generateKey", [
       algorithm,
       @core.any(extractable),
-      @core.any(key_usages),
+      @core.any(FixedArray::from_array(key_usages[:])),
     ])
     .cast()
   promise.wait()
@@ -138,7 +138,7 @@ pub async fn SubtleCrypto::deriveKey(
       base_key,
       derived_key_type,
       @core.any(extractable),
-      @core.any(key_usages),
+      @core.any(FixedArray::from_array(key_usages[:])),
     ])
     .cast()
   promise.wait()
@@ -150,7 +150,7 @@ pub async fn SubtleCrypto::deriveBits(
   self : Self,
   algorithm : @core.Any,
   base_key : @core.Any,
-  length : Int,
+  length : Int32,
 ) -> @arraybuffer.ArrayBuffer {
   let promise : @core.Promise[@arraybuffer.ArrayBuffer] = self
     .as_any()
@@ -177,7 +177,7 @@ pub async fn SubtleCrypto::importKey(
       key_data,
       algorithm,
       @core.any(extractable),
-      @core.any(key_usages),
+      @core.any(FixedArray::from_array(key_usages[:])),
     ])
     .cast()
   promise.wait()
@@ -235,7 +235,7 @@ pub async fn SubtleCrypto::unwrapKey(
       unwrap_algorithm,
       unwrapped_key_algorithm,
       @core.any(extractable),
-      @core.any(key_usages),
+      @core.any(FixedArray::from_array(key_usages[:])),
     ])
     .cast()
   promise.wait()

@@ -19,10 +19,11 @@ test "identity converts between Any and MoonBit types" {
 }
 
 ///|
+#derive(Eq)
 struct ImplTestPoint {
-  x : Int
-  y : Int
-} derive(Eq)
+  x : Int32
+  y : Int32
+}
 
 ///|
 test "identity converts struct to Any object" {
@@ -44,7 +45,7 @@ test "JsImpl::to_string" {
   assert_true(@core.is_null(@core.null()))
   assert_eq(@core.new_object().to_string(), "[object Object]")
   // assert_eq(@core.new_array().to_string(), "[object Object]")
-  @core.any([1, 2, 3]).to_string() |> assert_eq("1,2,3")
+  @core.any(([1, 2, 3] : FixedArray[Int32])).to_string() |> assert_eq("1,2,3")
 }
 
 ///|
@@ -139,7 +140,7 @@ test "JsImpl::equal" {
 
 ///|
 test "Js with arrays" {
-  let arr = @core.any([1, 2, 3])
+  let arr = @core.any(([1, 2, 3] : FixedArray[Int32]))
   assert_true(@core.is_array(arr))
   assert_eq(@core.identity(arr._get("0")), 1)
   assert_eq(@core.identity(arr._get("1")), 2)
@@ -194,7 +195,7 @@ test "Val with mixed types in object" {
   obj._set("float", 3.14 |> @core.any)
   obj._set("boolean", true |> @core.any)
   obj._set("null", @core.null())
-  obj._set("array", @core.any([1, 2, 3]))
+  obj._set("array", @core.any(([1, 2, 3] : FixedArray[Int32])))
   obj._set("object", @core.new_object())
   assert_eq(@core.typeof_(obj._get("string")), "string")
   assert_eq(@core.typeof_(obj._get("number")), "number")
@@ -230,8 +231,8 @@ test "Js trait for primitives" {
 }
 
 ///|
-test "JsImpl for Array[&JsImpl]" {
-  let arr : Array[@core.Any] = [
+test "JavaScript array of Any values" {
+  let arr : FixedArray[@core.Any] = [
     @core.any("hello"),
     @core.any(42),
     @core.any(3.14),
@@ -248,12 +249,12 @@ test "JsImpl for Array[&JsImpl]" {
 ///|
 test "JsImpl for Option[T]" {
   // Some value
-  let some_val : Int? = Some(42)
+  let some_val : Int32? = Some(42)
   let some_js = @core.nullable(some_val)
   assert_eq(@core.identity(some_js), 42)
 
   // None value - represented as undefined in MoonBit
-  let none_val : Int? = None
+  let none_val : Int32? = None
   let none_js = @core.nullable(none_val)
   assert_true(@core.is_undefined(none_js))
 }

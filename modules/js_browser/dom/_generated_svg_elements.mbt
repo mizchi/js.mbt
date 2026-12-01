@@ -233,7 +233,7 @@ pub fn SVGElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::childElementCount(self : Self) -> Int {
+pub fn SVGElement::childElementCount(self : Self) -> Int32 {
   self.as_element().childElementCount()
 }
 
@@ -275,55 +275,55 @@ pub fn SVGElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::clientWidth(self : Self) -> Int {
+pub fn SVGElement::clientWidth(self : Self) -> Int32 {
   self.as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::clientHeight(self : Self) -> Int {
+pub fn SVGElement::clientHeight(self : Self) -> Int32 {
   self.as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::scrollWidth(self : Self) -> Int {
+pub fn SVGElement::scrollWidth(self : Self) -> Int32 {
   self.as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::scrollHeight(self : Self) -> Int {
+pub fn SVGElement::scrollHeight(self : Self) -> Int32 {
   self.as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::scrollLeft(self : Self) -> Int {
+pub fn SVGElement::scrollLeft(self : Self) -> Int32 {
   self.as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::scrollTop(self : Self) -> Int {
+pub fn SVGElement::scrollTop(self : Self) -> Int32 {
   self.as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGElement::nodeType(self : Self) -> Int {
+pub fn SVGElement::nodeType(self : Self) -> Int32 {
   self.as_element().as_node().nodeType()
 }
 
@@ -443,7 +443,7 @@ pub fn SVGElement::moveBefore(
 
 ///|
 /// Inherited from Node
-pub fn SVGElement::compareDocumentPosition(self : Self, other : Node) -> Int {
+pub fn SVGElement::compareDocumentPosition(self : Self, other : Node) -> Int32 {
   self.as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -502,9 +502,9 @@ pub fn SVGElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -520,9 +520,9 @@ pub fn SVGElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -539,7 +539,7 @@ pub fn SVGElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_element()
@@ -554,7 +554,7 @@ pub fn SVGElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_element()
@@ -811,7 +811,7 @@ pub fn SVGSVGElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::childElementCount(self : Self) -> Int {
+pub fn SVGSVGElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -853,55 +853,55 @@ pub fn SVGSVGElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::clientWidth(self : Self) -> Int {
+pub fn SVGSVGElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::clientHeight(self : Self) -> Int {
+pub fn SVGSVGElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::scrollWidth(self : Self) -> Int {
+pub fn SVGSVGElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::scrollHeight(self : Self) -> Int {
+pub fn SVGSVGElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::scrollLeft(self : Self) -> Int {
+pub fn SVGSVGElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGSVGElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::scrollTop(self : Self) -> Int {
+pub fn SVGSVGElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGSVGElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGSVGElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGSVGElement::nodeType(self : Self) -> Int {
+pub fn SVGSVGElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -1025,7 +1025,10 @@ pub fn SVGSVGElement::moveBefore(
 
 ///|
 /// Inherited from Node
-pub fn SVGSVGElement::compareDocumentPosition(self : Self, other : Node) -> Int {
+pub fn SVGSVGElement::compareDocumentPosition(
+  self : Self,
+  other : Node,
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -1084,9 +1087,9 @@ pub fn SVGSVGElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1103,9 +1106,9 @@ pub fn SVGSVGElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1123,7 +1126,7 @@ pub fn SVGSVGElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -1139,7 +1142,7 @@ pub fn SVGSVGElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -1411,7 +1414,7 @@ pub fn SVGCircleElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::childElementCount(self : Self) -> Int {
+pub fn SVGCircleElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -1453,55 +1456,55 @@ pub fn SVGCircleElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::clientWidth(self : Self) -> Int {
+pub fn SVGCircleElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::clientHeight(self : Self) -> Int {
+pub fn SVGCircleElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::scrollWidth(self : Self) -> Int {
+pub fn SVGCircleElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::scrollHeight(self : Self) -> Int {
+pub fn SVGCircleElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::scrollLeft(self : Self) -> Int {
+pub fn SVGCircleElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGCircleElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::scrollTop(self : Self) -> Int {
+pub fn SVGCircleElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGCircleElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGCircleElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGCircleElement::nodeType(self : Self) -> Int {
+pub fn SVGCircleElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -1628,7 +1631,7 @@ pub fn SVGCircleElement::moveBefore(
 pub fn SVGCircleElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -1687,9 +1690,9 @@ pub fn SVGCircleElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1706,9 +1709,9 @@ pub fn SVGCircleElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -1726,7 +1729,7 @@ pub fn SVGCircleElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -1742,7 +1745,7 @@ pub fn SVGCircleElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -2017,7 +2020,7 @@ pub fn SVGRectElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::childElementCount(self : Self) -> Int {
+pub fn SVGRectElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -2059,55 +2062,55 @@ pub fn SVGRectElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::clientWidth(self : Self) -> Int {
+pub fn SVGRectElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::clientHeight(self : Self) -> Int {
+pub fn SVGRectElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::scrollWidth(self : Self) -> Int {
+pub fn SVGRectElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::scrollHeight(self : Self) -> Int {
+pub fn SVGRectElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::scrollLeft(self : Self) -> Int {
+pub fn SVGRectElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGRectElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::scrollTop(self : Self) -> Int {
+pub fn SVGRectElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGRectElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGRectElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGRectElement::nodeType(self : Self) -> Int {
+pub fn SVGRectElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -2234,7 +2237,7 @@ pub fn SVGRectElement::moveBefore(
 pub fn SVGRectElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -2293,9 +2296,9 @@ pub fn SVGRectElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -2312,9 +2315,9 @@ pub fn SVGRectElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -2332,7 +2335,7 @@ pub fn SVGRectElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -2348,7 +2351,7 @@ pub fn SVGRectElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -2620,7 +2623,7 @@ pub fn SVGPathElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::childElementCount(self : Self) -> Int {
+pub fn SVGPathElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -2662,55 +2665,55 @@ pub fn SVGPathElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::clientWidth(self : Self) -> Int {
+pub fn SVGPathElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::clientHeight(self : Self) -> Int {
+pub fn SVGPathElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::scrollWidth(self : Self) -> Int {
+pub fn SVGPathElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::scrollHeight(self : Self) -> Int {
+pub fn SVGPathElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::scrollLeft(self : Self) -> Int {
+pub fn SVGPathElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGPathElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::scrollTop(self : Self) -> Int {
+pub fn SVGPathElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPathElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGPathElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGPathElement::nodeType(self : Self) -> Int {
+pub fn SVGPathElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -2837,7 +2840,7 @@ pub fn SVGPathElement::moveBefore(
 pub fn SVGPathElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -2896,9 +2899,9 @@ pub fn SVGPathElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -2915,9 +2918,9 @@ pub fn SVGPathElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -2935,7 +2938,7 @@ pub fn SVGPathElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -2951,7 +2954,7 @@ pub fn SVGPathElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -3223,7 +3226,7 @@ pub fn SVGLineElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::childElementCount(self : Self) -> Int {
+pub fn SVGLineElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -3265,55 +3268,55 @@ pub fn SVGLineElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::clientWidth(self : Self) -> Int {
+pub fn SVGLineElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::clientHeight(self : Self) -> Int {
+pub fn SVGLineElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::scrollWidth(self : Self) -> Int {
+pub fn SVGLineElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::scrollHeight(self : Self) -> Int {
+pub fn SVGLineElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::scrollLeft(self : Self) -> Int {
+pub fn SVGLineElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGLineElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::scrollTop(self : Self) -> Int {
+pub fn SVGLineElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGLineElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGLineElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGLineElement::nodeType(self : Self) -> Int {
+pub fn SVGLineElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -3440,7 +3443,7 @@ pub fn SVGLineElement::moveBefore(
 pub fn SVGLineElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -3499,9 +3502,9 @@ pub fn SVGLineElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -3518,9 +3521,9 @@ pub fn SVGLineElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -3538,7 +3541,7 @@ pub fn SVGLineElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -3554,7 +3557,7 @@ pub fn SVGLineElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -3837,7 +3840,7 @@ pub fn SVGPolylineElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::childElementCount(self : Self) -> Int {
+pub fn SVGPolylineElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -3879,55 +3882,55 @@ pub fn SVGPolylineElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::clientWidth(self : Self) -> Int {
+pub fn SVGPolylineElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::clientHeight(self : Self) -> Int {
+pub fn SVGPolylineElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::scrollWidth(self : Self) -> Int {
+pub fn SVGPolylineElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::scrollHeight(self : Self) -> Int {
+pub fn SVGPolylineElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::scrollLeft(self : Self) -> Int {
+pub fn SVGPolylineElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGPolylineElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::scrollTop(self : Self) -> Int {
+pub fn SVGPolylineElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolylineElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGPolylineElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGPolylineElement::nodeType(self : Self) -> Int {
+pub fn SVGPolylineElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -4057,7 +4060,7 @@ pub fn SVGPolylineElement::moveBefore(
 pub fn SVGPolylineElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -4116,9 +4119,9 @@ pub fn SVGPolylineElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -4135,9 +4138,9 @@ pub fn SVGPolylineElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -4155,7 +4158,7 @@ pub fn SVGPolylineElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -4171,7 +4174,7 @@ pub fn SVGPolylineElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -4454,7 +4457,7 @@ pub fn SVGPolygonElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::childElementCount(self : Self) -> Int {
+pub fn SVGPolygonElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -4496,55 +4499,55 @@ pub fn SVGPolygonElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::clientWidth(self : Self) -> Int {
+pub fn SVGPolygonElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::clientHeight(self : Self) -> Int {
+pub fn SVGPolygonElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::scrollWidth(self : Self) -> Int {
+pub fn SVGPolygonElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::scrollHeight(self : Self) -> Int {
+pub fn SVGPolygonElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::scrollLeft(self : Self) -> Int {
+pub fn SVGPolygonElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGPolygonElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::scrollTop(self : Self) -> Int {
+pub fn SVGPolygonElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGPolygonElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGPolygonElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGPolygonElement::nodeType(self : Self) -> Int {
+pub fn SVGPolygonElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -4671,7 +4674,7 @@ pub fn SVGPolygonElement::moveBefore(
 pub fn SVGPolygonElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -4730,9 +4733,9 @@ pub fn SVGPolygonElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -4749,9 +4752,9 @@ pub fn SVGPolygonElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -4769,7 +4772,7 @@ pub fn SVGPolygonElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -4785,7 +4788,7 @@ pub fn SVGPolygonElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -5060,7 +5063,7 @@ pub fn SVGTextElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::childElementCount(self : Self) -> Int {
+pub fn SVGTextElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -5102,55 +5105,55 @@ pub fn SVGTextElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::clientWidth(self : Self) -> Int {
+pub fn SVGTextElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::clientHeight(self : Self) -> Int {
+pub fn SVGTextElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::scrollWidth(self : Self) -> Int {
+pub fn SVGTextElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::scrollHeight(self : Self) -> Int {
+pub fn SVGTextElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::scrollLeft(self : Self) -> Int {
+pub fn SVGTextElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGTextElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::scrollTop(self : Self) -> Int {
+pub fn SVGTextElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGTextElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGTextElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGTextElement::nodeType(self : Self) -> Int {
+pub fn SVGTextElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -5277,7 +5280,7 @@ pub fn SVGTextElement::moveBefore(
 pub fn SVGTextElement::compareDocumentPosition(
   self : Self,
   other : Node,
-) -> Int {
+) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -5336,9 +5339,9 @@ pub fn SVGTextElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5355,9 +5358,9 @@ pub fn SVGTextElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5375,7 +5378,7 @@ pub fn SVGTextElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -5391,7 +5394,7 @@ pub fn SVGTextElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -5655,7 +5658,7 @@ pub fn SVGGElement::children(self : Self) -> Array[Element] {
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::childElementCount(self : Self) -> Int {
+pub fn SVGGElement::childElementCount(self : Self) -> Int32 {
   self.as_svg_element().as_element().childElementCount()
 }
 
@@ -5697,55 +5700,55 @@ pub fn SVGGElement::scrollIntoView(self : Self) -> Unit {
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::clientWidth(self : Self) -> Int {
+pub fn SVGGElement::clientWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::clientHeight(self : Self) -> Int {
+pub fn SVGGElement::clientHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().clientHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::scrollWidth(self : Self) -> Int {
+pub fn SVGGElement::scrollWidth(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollWidth()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::scrollHeight(self : Self) -> Int {
+pub fn SVGGElement::scrollHeight(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollHeight()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::scrollLeft(self : Self) -> Int {
+pub fn SVGGElement::scrollLeft(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollLeft()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::setScrollLeft(self : Self, value : Int) -> Unit {
+pub fn SVGGElement::setScrollLeft(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollLeft(value)
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::scrollTop(self : Self) -> Int {
+pub fn SVGGElement::scrollTop(self : Self) -> Int32 {
   self.as_svg_element().as_element().scrollTop()
 }
 
 ///|
 /// Inherited from Element
-pub fn SVGGElement::setScrollTop(self : Self, value : Int) -> Unit {
+pub fn SVGGElement::setScrollTop(self : Self, value : Int32) -> Unit {
   self.as_svg_element().as_element().setScrollTop(value)
 }
 
 ///|
 /// Inherited from Node
-pub fn SVGGElement::nodeType(self : Self) -> Int {
+pub fn SVGGElement::nodeType(self : Self) -> Int32 {
   self.as_svg_element().as_element().as_node().nodeType()
 }
 
@@ -5869,7 +5872,7 @@ pub fn SVGGElement::moveBefore(
 
 ///|
 /// Inherited from Node
-pub fn SVGGElement::compareDocumentPosition(self : Self, other : Node) -> Int {
+pub fn SVGGElement::compareDocumentPosition(self : Self, other : Node) -> Int32 {
   self.as_svg_element().as_element().as_node().compareDocumentPosition(other)
 }
 
@@ -5928,9 +5931,9 @@ pub fn SVGGElement::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5947,9 +5950,9 @@ pub fn SVGGElement::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -5967,7 +5970,7 @@ pub fn SVGGElement::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()
@@ -5983,7 +5986,7 @@ pub fn SVGGElement::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_svg_element()

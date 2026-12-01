@@ -28,12 +28,12 @@ pub fn createInterface(
   output? : @stream.Writable,
   completer? : (String) -> (Array[String], String),
   terminal? : Bool,
-  history_size? : Int,
+  history_size? : Int32,
   prompt? : String,
-  cr_lf_delay? : Int,
+  cr_lf_delay? : Int32,
   remove_history_duplicates? : Bool,
-  escape_code_timeout? : Int,
-  tab_size? : Int,
+  escape_code_timeout? : Int32,
+  tab_size? : Int32,
 ) -> Interface {
   let obj = @core.new_object()
   obj._set("input", input |> @core.any)
@@ -121,7 +121,9 @@ pub extern "js" fn Interface::add_to_history(
 
 ///|
 /// Get the current cursor position
-pub extern "js" fn Interface::get_cursor_pos(self : Interface) -> (Int, Int) =
+pub extern "js" fn Interface::get_cursor_pos(
+  self : Interface,
+) -> (Int32, Int32) =
   #|(self) => {
   #|  return [self.cursor, self.line.length];
   #|}
@@ -217,7 +219,7 @@ pub extern "js" fn Interface::on_history(
 ///|
 /// Clear the current line
 #module("node:readline")
-pub extern "js" fn clear_line(stream : @stream.Writable, dir : Int) -> Bool = "clearLine"
+pub extern "js" fn clear_line(stream : @stream.Writable, dir : Int32) -> Bool = "clearLine"
 
 ///|
 /// Clear the screen from cursor down
@@ -229,8 +231,8 @@ pub extern "js" fn clear_screen_down(stream : @stream.Writable) -> Bool = "clear
 #module("node:readline")
 pub extern "js" fn cursor_to(
   stream : @stream.Writable,
-  x : Int,
-  y : Int?,
+  x : Int32,
+  y : Int32?,
 ) -> Bool = "cursorTo"
 
 ///|
@@ -238,8 +240,8 @@ pub extern "js" fn cursor_to(
 #module("node:readline")
 pub extern "js" fn move_cursor(
   stream : @stream.Writable,
-  dx : Int,
-  dy : Int,
+  dx : Int32,
+  dy : Int32,
 ) -> Bool = "moveCursor"
 
 ///|

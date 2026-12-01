@@ -1,22 +1,22 @@
 ///|
 /// Test MessagePort Show trait implementation
 test "MessagePort implements Show trait" {
-  let channel = MessageChannel()
+  let channel = @message.MessageChannel()
   let port1 = channel.port1()
-  inspect(port1.to_string(), content="[object MessagePort]")
+  inspect(Show::to_string(port1), content="[object MessagePort]")
 }
 
 ///|
 /// Test MessageChannel Show trait implementation
 test "MessageChannel implements Show trait" {
-  let channel = MessageChannel()
-  inspect(channel.to_string(), content="[object MessageChannel]")
+  let channel = @message.MessageChannel()
+  inspect(Show::to_string(channel), content="[object MessageChannel]")
 }
 
 ///|
 /// Test MessageEvent can be created and accessed
 test "MessageEvent struct" {
-  let event : MessageEvent = {
+  let event : @message.MessageEvent = {
     data: @core.any("test data"),
     origin: "https://example.com",
     lastEventId: "123",

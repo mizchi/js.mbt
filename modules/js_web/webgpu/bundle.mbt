@@ -45,13 +45,16 @@ pub fn GPUDevice::createRenderBundleEncoder(
   self : GPUDevice,
   color_formats : Array[String],
   depth_stencil_format? : String,
-  sample_count? : Int,
+  sample_count? : Int32,
   depth_read_only? : Bool,
   stencil_read_only? : Bool,
   label? : String,
 ) -> GPURenderBundleEncoder {
   let descriptor = @core.new_object()
-  descriptor._set("colorFormats", @core.any(color_formats))
+  descriptor._set(
+    "colorFormats",
+    @core.any(FixedArray::from_array(color_formats[:])),
+  )
   match depth_stencil_format {
     Some(f) => descriptor._set("depthStencilFormat", @core.any(f))
     None => ()
@@ -105,9 +108,9 @@ pub fn GPURenderBundleEncoder::setPipeline(
 /// offset buffer bindings.
 pub fn GPURenderBundleEncoder::setBindGroup(
   self : GPURenderBundleEncoder,
-  index : Int,
+  index : Int32,
   bind_group : GPUBindGroup,
-  dynamic_offsets? : Array[Int],
+  dynamic_offsets? : Array[Int32],
 ) -> Unit {
   match dynamic_offsets {
     Some(offsets) =>
@@ -116,7 +119,7 @@ pub fn GPURenderBundleEncoder::setBindGroup(
       ._call("setBindGroup", [
         @core.any(index),
         bind_group.as_any(),
-        @core.any(offsets),
+        @core.any(FixedArray::from_array(offsets[:])),
       ])
       |> ignore
     None =>
@@ -130,10 +133,10 @@ pub fn GPURenderBundleEncoder::setBindGroup(
 ///|
 pub fn GPURenderBundleEncoder::setVertexBuffer(
   self : GPURenderBundleEncoder,
-  slot : Int,
+  slot : Int32,
   buffer : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   let args = [@core.any(slot), buffer.as_any()]
   match offset {
@@ -158,8 +161,8 @@ pub fn GPURenderBundleEncoder::setIndexBuffer(
   self : GPURenderBundleEncoder,
   buffer : GPUBuffer,
   index_format : String,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit {
   let args = [buffer.as_any(), @core.any(index_format)]
   match offset {
@@ -181,10 +184,10 @@ pub fn GPURenderBundleEncoder::setIndexBuffer(
 ///|
 pub fn GPURenderBundleEncoder::draw(
   self : GPURenderBundleEncoder,
-  vertex_count : Int,
-  instance_count? : Int,
-  first_vertex? : Int,
-  first_instance? : Int,
+  vertex_count : Int32,
+  instance_count? : Int32,
+  first_vertex? : Int32,
+  first_instance? : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -200,11 +203,11 @@ pub fn GPURenderBundleEncoder::draw(
 ///|
 pub fn GPURenderBundleEncoder::drawIndexed(
   self : GPURenderBundleEncoder,
-  index_count : Int,
-  instance_count? : Int,
-  first_index? : Int,
-  base_vertex? : Int,
-  first_instance? : Int,
+  index_count : Int32,
+  instance_count? : Int32,
+  first_index? : Int32,
+  base_vertex? : Int32,
+  first_instance? : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -223,7 +226,7 @@ pub fn GPURenderBundleEncoder::drawIndexed(
 pub fn GPURenderBundleEncoder::drawIndirect(
   self : GPURenderBundleEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -236,7 +239,7 @@ pub fn GPURenderBundleEncoder::drawIndirect(
 pub fn GPURenderBundleEncoder::drawIndexedIndirect(
   self : GPURenderBundleEncoder,
   indirect_buffer : GPUBuffer,
-  indirect_offset : Int,
+  indirect_offset : Int32,
 ) -> Unit {
   self
   .as_any()
@@ -254,5 +257,8 @@ pub fn GPURenderPassEncoder::executeBundles(
   self : GPURenderPassEncoder,
   bundles : Array[GPURenderBundle],
 ) -> Unit {
-  self.as_any()._call("executeBundles", [@core.any(bundles)]) |> ignore
+  self
+  .as_any()
+  ._call("executeBundles", [@core.any(FixedArray::from_array(bundles[:]))])
+  |> ignore
 }

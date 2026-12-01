@@ -90,7 +90,7 @@ pub fn Window::htmlElementClass(self : Self) -> @core.Any {
 /// Returns the inner width of the window
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/innerWidth
 #alias(inner_width)
-pub fn Window::innerWidth(self : Self) -> Int {
+pub fn Window::innerWidth(self : Self) -> Int32 {
   self.as_any()._get("innerWidth").cast()
 }
 
@@ -98,7 +98,7 @@ pub fn Window::innerWidth(self : Self) -> Int {
 /// Returns the inner height of the window
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/innerHeight
 #alias(inner_height)
-pub fn Window::innerHeight(self : Self) -> Int {
+pub fn Window::innerHeight(self : Self) -> Int32 {
   self.as_any()._get("innerHeight").cast()
 }
 
@@ -106,7 +106,7 @@ pub fn Window::innerHeight(self : Self) -> Int {
 /// Returns the outer width of the window
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/outerWidth
 #alias(outer_width)
-pub fn Window::outerWidth(self : Self) -> Int {
+pub fn Window::outerWidth(self : Self) -> Int32 {
   self.as_any()._get("outerWidth").cast()
 }
 
@@ -114,7 +114,7 @@ pub fn Window::outerWidth(self : Self) -> Int {
 /// Returns the outer height of the window
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/outerHeight
 #alias(outer_height)
-pub fn Window::outerHeight(self : Self) -> Int {
+pub fn Window::outerHeight(self : Self) -> Int32 {
   self.as_any()._get("outerHeight").cast()
 }
 
@@ -197,7 +197,7 @@ pub fn Window::close(self : Self) -> Unit {
 /// Scrolls to a particular set of coordinates
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollTo
 #alias(scroll_to)
-pub fn Window::scrollTo(self : Self, x : Int, y : Int) -> Unit {
+pub fn Window::scrollTo(self : Self, x : Int32, y : Int32) -> Unit {
   self.as_any()._call("scrollTo", [@core.any(x), @core.any(y)]) |> ignore
 }
 
@@ -205,7 +205,7 @@ pub fn Window::scrollTo(self : Self, x : Int, y : Int) -> Unit {
 /// Scrolls by a particular amount
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy
 #alias(scroll_by)
-pub fn Window::scrollBy(self : Self, x : Int, y : Int) -> Unit {
+pub fn Window::scrollBy(self : Self, x : Int32, y : Int32) -> Unit {
   self.as_any()._call("scrollBy", [@core.any(x), @core.any(y)]) |> ignore
 }
 
@@ -232,8 +232,8 @@ pub fn Window::scrollY(self : Self) -> Double {
 pub fn Window::setTimeout(
   self : Self,
   handler : () -> Unit,
-  delay : Int,
-) -> Int {
+  delay : Int32,
+) -> Int32 {
   self
   .as_any()
   ._call("setTimeout", [@core.any(@core.from_fn0(handler)), @core.any(delay)])
@@ -244,7 +244,7 @@ pub fn Window::setTimeout(
 /// Cancels a timeout previously established by setTimeout
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout
 #alias(clear_timeout)
-pub fn Window::clearTimeout(self : Self, id : Int) -> Unit {
+pub fn Window::clearTimeout(self : Self, id : Int32) -> Unit {
   self.as_any()._call("clearTimeout", [@core.any(id)]) |> ignore
 }
 
@@ -255,8 +255,8 @@ pub fn Window::clearTimeout(self : Self, id : Int) -> Unit {
 pub fn Window::setInterval(
   self : Self,
   handler : () -> Unit,
-  delay : Int,
-) -> Int {
+  delay : Int32,
+) -> Int32 {
   self
   .as_any()
   ._call("setInterval", [@core.any(@core.from_fn0(handler)), @core.any(delay)])
@@ -267,7 +267,7 @@ pub fn Window::setInterval(
 /// Cancels a timed, repeating action established by setInterval
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval
 #alias(clear_interval)
-pub fn Window::clearInterval(self : Self, id : Int) -> Unit {
+pub fn Window::clearInterval(self : Self, id : Int32) -> Unit {
   self.as_any()._call("clearInterval", [@core.any(id)]) |> ignore
 }
 
@@ -278,7 +278,7 @@ pub fn Window::clearInterval(self : Self, id : Int) -> Unit {
 pub fn Window::requestAnimationFrame(
   self : Self,
   callback : (Double) -> Unit,
-) -> Int {
+) -> Int32 {
   self
   .as_any()
   ._call("requestAnimationFrame", [@core.any(@core.any(callback))])
@@ -289,7 +289,7 @@ pub fn Window::requestAnimationFrame(
 /// Cancels an animation frame request
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame
 #alias(cancel_animation_frame)
-pub fn Window::cancelAnimationFrame(self : Self, id : Int) -> Unit {
+pub fn Window::cancelAnimationFrame(self : Self, id : Int32) -> Unit {
   self.as_any()._call("cancelAnimationFrame", [@core.any(id)]) |> ignore
 }
 

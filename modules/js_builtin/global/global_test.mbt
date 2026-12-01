@@ -2,7 +2,7 @@
 
 ///|
 test "global_this" {
-  let global = global_this()
+  let global = @global.global_this()
   assert_false(@core.is_null(global))
 }
 
@@ -11,17 +11,17 @@ test "global_this" {
 ///|
 test "is_nan" {
   let nan_val : @core.Any = @core.any(0.0 / 0.0)
-  assert_true(isNaN(nan_val))
-  assert_false(isNaN(@core.any(42)))
-  assert_false(isNaN(@core.any(3.14)))
+  assert_true(@global.isNaN(nan_val))
+  assert_false(@global.isNaN(@core.any(42)))
+  assert_false(@global.isNaN(@core.any(3.14)))
 }
 
 ///|
 test "is_finite" {
-  assert_true(isFinite(3.14))
-  assert_true(isFinite(0.0))
-  assert_false(isFinite(1.0 / 0.0)) // Infinity
-  assert_false(isFinite(0.0 / 0.0)) // NaN
+  assert_true(@global.isFinite(3.14))
+  assert_true(@global.isFinite(0.0))
+  assert_false(@global.isFinite(1.0 / 0.0)) // Infinity
+  assert_false(@global.isFinite(0.0 / 0.0)) // NaN
 }
 
 ///| Number Parsing
@@ -29,53 +29,53 @@ test "is_finite" {
 ///|
 test "parse_int" {
   // Basic parsing
-  assert_eq(parseInt("42"), Some(42))
-  assert_eq(parseInt("-123"), Some(-123))
-  assert_eq(parseInt("0"), Some(0))
+  assert_eq(@global.parseInt("42"), Some(42))
+  assert_eq(@global.parseInt("-123"), Some(-123))
+  assert_eq(@global.parseInt("0"), Some(0))
 
   // With radix
-  assert_eq(parseInt("ff", radix=16), Some(255))
-  assert_eq(parseInt("FF", radix=16), Some(255))
-  assert_eq(parseInt("1010", radix=2), Some(10))
-  assert_eq(parseInt("77", radix=8), Some(63))
+  assert_eq(@global.parseInt("ff", radix=16), Some(255))
+  assert_eq(@global.parseInt("FF", radix=16), Some(255))
+  assert_eq(@global.parseInt("1010", radix=2), Some(10))
+  assert_eq(@global.parseInt("77", radix=8), Some(63))
 
   // Invalid input
-  assert_eq(parseInt("hello"), None)
-  assert_eq(parseInt(""), None)
+  assert_eq(@global.parseInt("hello"), None)
+  assert_eq(@global.parseInt(""), None)
 }
 
 ///|
 test "parse_float" {
   // Basic parsing
-  assert_eq(parseFloat("3.14"), Some(3.14))
-  assert_eq(parseFloat("-2.5"), Some(-2.5))
-  assert_eq(parseFloat("0.0"), Some(0.0))
-  assert_eq(parseFloat("42"), Some(42.0))
+  assert_eq(@global.parseFloat("3.14"), Some(3.14))
+  assert_eq(@global.parseFloat("-2.5"), Some(-2.5))
+  assert_eq(@global.parseFloat("0.0"), Some(0.0))
+  assert_eq(@global.parseFloat("42"), Some(42.0))
 
   // Invalid input
-  assert_eq(parseFloat("hello"), None)
-  assert_eq(parseFloat(""), None)
+  assert_eq(@global.parseFloat("hello"), None)
+  assert_eq(@global.parseFloat(""), None)
 }
 
 ///| String Encoding (Base64)
 
 ///|
 test "btoa encodes string to base64" {
-  let encoded = btoa("Hello World")
+  let encoded = @global.btoa("Hello World")
   assert_eq(encoded, "SGVsbG8gV29ybGQ=")
 }
 
 ///|
 test "atob decodes base64 to string" {
-  let decoded = atob("SGVsbG8gV29ybGQ=")
+  let decoded = @global.atob("SGVsbG8gV29ybGQ=")
   assert_eq(decoded, "Hello World")
 }
 
 ///|
 test "btoa and atob round trip" {
   let original = "MoonBit is great!"
-  let encoded = btoa(original)
-  let decoded = atob(encoded)
+  let encoded = @global.btoa(original)
+  let decoded = @global.atob(encoded)
   assert_eq(decoded, original)
 }
 
@@ -84,40 +84,40 @@ test "btoa and atob round trip" {
 ///|
 test "encode_uri and decode_uri" {
   // Encode complete URI
-  let uri = encodeURI("https://example.com/path?name=John Doe")
+  let uri = @global.encodeURI("https://example.com/path?name=John Doe")
   assert_eq(uri, "https://example.com/path?name=John%20Doe")
 
   // Decode URI
-  let decoded = decodeURI("https://example.com/path?name=John%20Doe")
+  let decoded = @global.decodeURI("https://example.com/path?name=John%20Doe")
   assert_eq(decoded, "https://example.com/path?name=John Doe")
 
   // Round trip
   let original_uri = "https://example.com/path with spaces?query=value"
-  let encoded_uri = encodeURI(original_uri)
-  let decoded_uri = decodeURI(encoded_uri)
+  let encoded_uri = @global.encodeURI(original_uri)
+  let decoded_uri = @global.decodeURI(encoded_uri)
   assert_eq(decoded_uri, original_uri)
 }
 
 ///|
 test "encode_uri_component and decode_uri_component" {
   // Encode URI component
-  let encoded = encodeURIComponent("Hello World & Friends")
+  let encoded = @global.encodeURIComponent("Hello World & Friends")
   assert_eq(encoded, "Hello%20World%20%26%20Friends")
 
   // Decode URI component
-  let decoded = decodeURIComponent("Hello%20World%20%26%20Friends")
+  let decoded = @global.decodeURIComponent("Hello%20World%20%26%20Friends")
   assert_eq(decoded, "Hello World & Friends")
 
   // Special characters
-  let special = encodeURIComponent("key=value&foo=bar")
+  let special = @global.encodeURIComponent("key=value&foo=bar")
   assert_eq(special, "key%3Dvalue%26foo%3Dbar")
-  let decoded_special = decodeURIComponent("key%3Dvalue%26foo%3Dbar")
+  let decoded_special = @global.decodeURIComponent("key%3Dvalue%26foo%3Dbar")
   assert_eq(decoded_special, "key=value&foo=bar")
 
   // Round trip with various characters
   let original = "Test: @#$%^&*()+={}[]|\\:;\"'<>,.?/"
-  let encoded_component = encodeURIComponent(original)
-  let decoded_component = decodeURIComponent(encoded_component)
+  let encoded_component = @global.encodeURIComponent(original)
+  let decoded_component = @global.decodeURIComponent(encoded_component)
   assert_eq(decoded_component, original)
 }
 
@@ -160,7 +160,7 @@ test "structured_clone clones nested objects" {
 
 ///|
 test "structured_clone clones arrays" {
-  let arr : Array[@core.Any] = [@core.any(1), @core.any(2), @core.any(3)]
+  let arr : FixedArray[@core.Any] = [@core.any(1), @core.any(2), @core.any(3)]
   let cloned = @global.structuredClone(@core.any(arr))
   assert_eq(@core.identity(cloned._get_by_index(0)), 1)
   assert_eq(@core.identity(cloned._get_by_index(1)), 2)
@@ -171,15 +171,15 @@ test "structured_clone clones arrays" {
 
 ///|
 test "set_timeout and clear_timeout" {
-  let timer = set_timeout(fn() { () }, 100)
-  defer clear_timeout(timer)
+  let timer = @global.set_timeout(fn() { () }, 100)
+  defer @global.clear_timeout(timer)
   // Timer created and cleared successfully
 }
 
 ///|
 test "set_interval and clear_interval" {
-  let timer = set_interval(fn() { () }, 100)
-  defer clear_interval(timer)
+  let timer = @global.set_interval(fn() { () }, 100)
+  defer @global.clear_interval(timer)
   // Interval created and cleared successfully
 }
 
@@ -188,7 +188,7 @@ test "set_interval and clear_interval" {
 ///|
 test "queue_microtask - can be called" {
   // Just verify the function can be called without error
-  queue_microtask(fn() { () })
+  @global.queue_microtask(fn() { () })
 }
 
 ///|

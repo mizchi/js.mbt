@@ -14,7 +14,7 @@ pub fn compose(Array[@js_core.Any]) -> @js_core.Any
 
 pub fn finished(@js_core.Any, callback? : @js_core.Any) -> @js_core.Any
 
-pub fn getDefaultHighWaterMark(Bool) -> Int
+pub fn getDefaultHighWaterMark(Bool) -> Int32
 
 pub fn isErrored(@js_core.Any) -> Bool
 
@@ -24,7 +24,7 @@ pub fn isWritable(@js_core.Any) -> Bool
 
 pub fn pipeline(Array[@js_core.Any], callback? : @js_core.Any) -> @js_core.Any
 
-pub fn setDefaultHighWaterMark(Bool, Int) -> Unit
+pub fn setDefaultHighWaterMark(Bool, Int32) -> Unit
 
 // Errors
 
@@ -56,7 +56,7 @@ pub fn Readable::eventNames(Self) -> Array[String]
 pub fn Readable::from(@js_core.Any) -> Self
 pub fn Readable::fromWeb(@streams.ReadableStream) -> Self
 pub fn Readable::isPaused(Self) -> Bool
-pub fn Readable::listenerCount(Self, String) -> Int
+pub fn Readable::listenerCount(Self, String) -> Int32
 pub fn Readable::listeners(Self, event? : String) -> Array[(@js_core.Any) -> Unit]
 pub fn Readable::off(Self, String, (@js_core.Any) -> Unit) -> Unit
 pub fn Readable::on(Self, String, (@js_core.Any) -> Unit) -> Unit
@@ -64,13 +64,13 @@ pub fn Readable::on2(Self, String, (@js_core.Any?, @js_core.Any) -> Unit) -> Uni
 pub fn Readable::once(Self, String, (@js_core.Any) -> Unit) -> Unit
 pub fn Readable::pause(Self) -> Self
 pub fn Readable::pipe(Self, Writable) -> Writable
-pub fn Readable::read(Self, size? : Int) -> @js_core.Any
+pub fn Readable::read(Self, size? : Int32) -> @js_core.Any
 pub fn Readable::readable(Self) -> Bool
 pub fn Readable::readableEncoding(Self) -> @js_core.Any
 pub fn Readable::readableEnded(Self) -> Bool
 pub fn Readable::readableFlowing(Self) -> @js_core.Any
-pub fn Readable::readableHighWaterMark(Self) -> Int
-pub fn Readable::readableLength(Self) -> Int
+pub fn Readable::readableHighWaterMark(Self) -> Int32
+pub fn Readable::readableLength(Self) -> Int32
 pub fn Readable::readableObjectMode(Self) -> Bool
 pub fn Readable::removeAllListeners(Self) -> Unit
 pub fn Readable::removeListener(Self, String, (@js_core.Any) -> Unit) -> Unit
@@ -87,7 +87,7 @@ pub fn Stream::as_event_emitter(Self) -> @events.EventEmitter
 pub fn Stream::cast_from_event_emitter(@events.EventEmitter) -> Self
 pub fn Stream::emit(Self, String, @js_core.Any) -> Unit
 pub fn Stream::eventNames(Self) -> Array[String]
-pub fn Stream::listenerCount(Self, String) -> Int
+pub fn Stream::listenerCount(Self, String) -> Int32
 pub fn Stream::listeners(Self, event? : String) -> Array[(@js_core.Any) -> Unit]
 pub fn Stream::off(Self, String, (@js_core.Any) -> Unit) -> Unit
 pub fn Stream::on(Self, String, (@js_core.Any) -> Unit) -> Unit
@@ -115,7 +115,7 @@ pub fn Writable::end(Self, chunk? : @js_core.Any, encoding? : String, callback? 
 pub fn Writable::errored(Self) -> @js_core.Any
 pub fn Writable::eventNames(Self) -> Array[String]
 pub fn Writable::fromWeb(@streams.WritableStream) -> Self
-pub fn Writable::listenerCount(Self, String) -> Int
+pub fn Writable::listenerCount(Self, String) -> Int32
 pub fn Writable::listeners(Self, event? : String) -> Array[(@js_core.Any) -> Unit]
 pub fn Writable::off(Self, String, (@js_core.Any) -> Unit) -> Unit
 pub fn Writable::on(Self, String, (@js_core.Any) -> Unit) -> Unit
@@ -127,11 +127,11 @@ pub fn Writable::setDefaultEncoding(Self, String) -> Self
 pub fn Writable::toWeb(Self) -> @streams.WritableStream
 pub fn Writable::uncork(Self) -> Unit
 pub fn Writable::writable(Self) -> Bool
-pub fn Writable::writableCorked(Self) -> Int
+pub fn Writable::writableCorked(Self) -> Int32
 pub fn Writable::writableEnded(Self) -> Bool
 pub fn Writable::writableFinished(Self) -> Bool
-pub fn Writable::writableHighWaterMark(Self) -> Int
-pub fn Writable::writableLength(Self) -> Int
+pub fn Writable::writableHighWaterMark(Self) -> Int32
+pub fn Writable::writableLength(Self) -> Int32
 pub fn Writable::writableObjectMode(Self) -> Bool
 pub fn Writable::write(Self, @js_core.Any, encoding? : String, callback? : @js_core.Any) -> Bool
 

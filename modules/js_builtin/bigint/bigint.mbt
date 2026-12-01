@@ -10,7 +10,7 @@ pub fn JsBigInt::as_any(self : JsBigInt) -> @core.Any = "%identity"
 
 ///|
 /// JS: BigInt(value)
-pub extern "js" fn JsBigInt::from_int(value : Int) -> JsBigInt =
+pub extern "js" fn JsBigInt::from_int(value : Int32) -> JsBigInt =
   #|(value) => BigInt(value)
 
 ///|
@@ -20,12 +20,18 @@ pub extern "js" fn JsBigInt::from_string(value : String) -> JsBigInt =
 
 ///|
 /// JS: BigInt.asIntN(bits, bigint)
-pub extern "js" fn JsBigInt::asIntN(bits : Int, bigint : JsBigInt) -> JsBigInt =
+pub extern "js" fn JsBigInt::asIntN(
+  bits : Int32,
+  bigint : JsBigInt,
+) -> JsBigInt =
   #|(bits, bigint) => BigInt.asIntN(bits, bigint)
 
 ///|
 /// JS: BigInt.asUintN(bits, bigint)
-pub extern "js" fn JsBigInt::asUintN(bits : Int, bigint : JsBigInt) -> JsBigInt =
+pub extern "js" fn JsBigInt::asUintN(
+  bits : Int32,
+  bigint : JsBigInt,
+) -> JsBigInt =
   #|(bits, bigint) => BigInt.asUintN(bits, bigint)
 
 ///|
@@ -37,7 +43,7 @@ pub extern "js" fn JsBigInt::to_string(self : JsBigInt) -> String =
 /// JS: bigint.toString(radix)
 pub extern "js" fn JsBigInt::to_string_radix(
   self : JsBigInt,
-  radix : Int,
+  radix : Int32,
 ) -> String =
   #|(self, radix) => self.toString(radix)
 

@@ -21,7 +21,7 @@ test "DisposableStack: defer_ executes on dispose" {
 ///|
 test "DisposableStack: defer_ executes in reverse order" {
   let stack = @disposable.DisposableStack()
-  let order : Array[Int] = []
+  let order : Array[Int32] = []
   stack.defer_(fn() { order.push(1) })
   stack.defer_(fn() { order.push(2) })
   stack.defer_(fn() { order.push(3) })
@@ -35,7 +35,7 @@ test "DisposableStack: defer_ executes in reverse order" {
 ///|
 test "DisposableStack: adopt registers custom disposer" {
   let stack = @disposable.DisposableStack()
-  let mut disposed_value : Int = 0
+  let mut disposed_value : Int32 = 0
   let value = stack.adopt(42, fn(v) { disposed_value = v })
   assert_eq(value, 42)
   assert_eq(disposed_value, 0)
@@ -81,7 +81,7 @@ async test "AsyncDisposableStack: defer_ executes on disposeAsync" {
 ///|
 async test "AsyncDisposableStack: defer_ executes in reverse order" {
   let stack = @disposable.AsyncDisposableStack()
-  let order : Array[Int] = []
+  let order : Array[Int32] = []
   stack.defer_(fn() { order.push(1) })
   stack.defer_(fn() { order.push(2) })
   stack.defer_(fn() { order.push(3) })
@@ -95,7 +95,7 @@ async test "AsyncDisposableStack: defer_ executes in reverse order" {
 ///|
 async test "AsyncDisposableStack: adopt registers custom disposer" {
   let stack = @disposable.AsyncDisposableStack()
-  let mut disposed_value : Int = 0
+  let mut disposed_value : Int32 = 0
   let value = stack.adopt(42, fn(v) { disposed_value = v })
   assert_eq(value, 42)
   assert_eq(disposed_value, 0)

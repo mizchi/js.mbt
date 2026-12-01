@@ -3,6 +3,7 @@
 /// https://developer.mozilla.org/en-US/docs/Web/API/URL
 
 ///|
+#derive(Eq)
 pub(all) struct URL {
   mut href : String
   mut origin : String
@@ -16,7 +17,7 @@ pub(all) struct URL {
   mut search : String
   mut hash : String
   mut searchParams : URLSearchParams
-} derive(Eq)
+}
 
 ///|
 pub impl Show for URL with fn output(self, logger) {

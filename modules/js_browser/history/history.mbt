@@ -2,7 +2,7 @@
 /// History represents the session history
 /// https://developer.mozilla.org/en-US/docs/Web/API/History
 pub(all) struct History {
-  length : Int
+  length : Int32
   state : @core.Any?
   mut scrollRestoration : String
 }
@@ -32,7 +32,7 @@ pub fn History::forward(self : History) -> Unit {
 ///|
 /// Loads a specific page from the session history
 /// https://developer.mozilla.org/en-US/docs/Web/API/History/go
-pub fn History::go(self : History, delta? : Int) -> Unit {
+pub fn History::go(self : History, delta? : Int32) -> Unit {
   let s = self.as_any()
   match delta {
     Some(d) => s._call("go", [@core.any(d)]) |> ignore

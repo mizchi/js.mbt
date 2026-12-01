@@ -49,7 +49,7 @@ pub fn Readable::eventNames(self : Self) -> Array[String] {
 
 ///|
 /// Inherited from EventEmitter
-pub fn Readable::listenerCount(self : Self, eventName : String) -> Int {
+pub fn Readable::listenerCount(self : Self, eventName : String) -> Int32 {
   self.as_stream().as_event_emitter().listenerCount(eventName)
 }
 

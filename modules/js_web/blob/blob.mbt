@@ -2,7 +2,7 @@
 /// Web Blob API
 /// https://developer.mozilla.org/ja/docs/Web/API/Blob
 pub(all) struct Blob {
-  size : Int
+  size : Int32
 }
 
 ///|
@@ -23,12 +23,12 @@ extern "js" fn ffi_new_blob(data : @core.Any, options : @core.Any) -> @core.Any 
 ///|
 /// Create a new Blob
 pub fn Blob::Blob(data : Array[@core.Any], content_type? : String) -> Blob {
-  let js_data = @core.any(data)
+  let js_data = @core.any(FixedArray::from_array(data[:]))
   let entries : Array[(String, @core.Any)] = []
   if content_type is Some(v) {
     entries.push(("type", @core.any(v)))
   }
-  ffi_new_blob(@core.any(js_data), @core.from_entries(entries)).cast()
+  ffi_new_blob(js_data, @core.from_entries(entries)).cast()
 }
 
 ///|
@@ -53,8 +53,8 @@ pub async fn Blob::text(self : Self) -> String {
 /// Create a new Blob containing a slice of this Blob
 pub fn Blob::slice(
   self : Self,
-  start? : Int,
-  end? : Int,
+  start? : Int32,
+  end? : Int32,
   content_type? : String,
 ) -> Blob {
   let js = self.as_any()

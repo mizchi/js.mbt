@@ -5,9 +5,9 @@
 ///|
 /// Tab - represents a browser tab
 pub struct Tab {
-  id : Int?
-  index : Int
-  window_id : Int
+  id : Int32?
+  index : Int32
+  window_id : Int32
   highlighted : Bool
   active : Bool
   pinned : Bool
@@ -16,8 +16,8 @@ pub struct Tab {
   fav_icon_url : String?
   status : String?
   incognito : Bool
-  width : Int?
-  height : Int?
+  width : Int32?
+  height : Int32?
 }
 
 ///|
@@ -51,8 +51,8 @@ pub(all) struct QueryOptions {
   highlighted : Bool?
   pinned : Bool?
   url : String?
-  window_id : Int?
-  index : Int?
+  window_id : Int32?
+  index : Int32?
   status : String?
 }
 
@@ -103,7 +103,7 @@ fn QueryOptions::to_any(self : QueryOptions) -> @core.Any {
 ///|
 /// Query tabs
 pub async fn query(
-  options? : QueryOptions = QueryOptions::default(),
+  options~ : QueryOptions = QueryOptions::default(),
 ) -> Array[Tab] {
   let result = ffi_query(options.to_any()).wait()
   let arr : Array[@core.Any] = result |> @core.identity
@@ -134,13 +134,13 @@ pub async fn get_current() -> Tab? {
 
 ///|
 /// Get a tab by ID
-pub async fn get(tab_id : Int) -> Tab {
+pub async fn get(tab_id : Int32) -> Tab {
   let result = ffi_get(tab_id).wait()
   Tab::from_any(result)
 }
 
 ///|
-extern "js" fn ffi_get(tab_id : Int) -> @core.Promise[@core.Any] =
+extern "js" fn ffi_get(tab_id : Int32) -> @core.Promise[@core.Any] =
   #|async (tabId) => {
   #|  const b = typeof browser !== 'undefined' ? browser : chrome;
   #|  return b.tabs._get(tabId);
@@ -152,9 +152,9 @@ pub(all) struct CreateOptions {
   url : String?
   active : Bool?
   pinned : Bool?
-  window_id : Int?
-  index : Int?
-  opener_tab_id : Int?
+  window_id : Int32?
+  index : Int32?
+  opener_tab_id : Int32?
 }
 
 ///|
@@ -195,7 +195,7 @@ fn CreateOptions::to_any(self : CreateOptions) -> @core.Any {
 
 ///|
 /// Create a new tab
-pub async fn create(options? : CreateOptions = CreateOptions::default()) -> Tab {
+pub async fn create(options~ : CreateOptions = CreateOptions::default()) -> Tab {
   let result = ffi_create(options.to_any()).wait()
   Tab::from_any(result)
 }
@@ -245,14 +245,14 @@ fn UpdateOptions::to_any(self : UpdateOptions) -> @core.Any {
 
 ///|
 /// Update a tab
-pub async fn update(tab_id : Int, options : UpdateOptions) -> Tab {
+pub async fn update(tab_id : Int32, options : UpdateOptions) -> Tab {
   let result = ffi_update(tab_id, options.to_any()).wait()
   Tab::from_any(result)
 }
 
 ///|
 extern "js" fn ffi_update(
-  tab_id : Int,
+  tab_id : Int32,
   options : @core.Any,
 ) -> @core.Promise[@core.Any] =
   #|async (tabId, options) => {
@@ -262,12 +262,12 @@ extern "js" fn ffi_update(
 
 ///|
 /// Remove/close tabs
-pub async fn remove(tab_ids : Array[Int]) -> Unit {
+pub async fn remove(tab_ids : Array[Int32]) -> Unit {
   ffi_remove(FixedArray::from_array(tab_ids[:])).wait()
 }
 
 ///|
-extern "js" fn ffi_remove(tab_ids : FixedArray[Int]) -> @core.Promise[Unit] =
+extern "js" fn ffi_remove(tab_ids : FixedArray[Int32]) -> @core.Promise[Unit] =
   #|async (tabIds) => {
   #|  const b = typeof browser !== 'undefined' ? browser : chrome;
   #|  return b.tabs.remove(tabIds);
@@ -275,13 +275,13 @@ extern "js" fn ffi_remove(tab_ids : FixedArray[Int]) -> @core.Promise[Unit] =
 
 ///|
 /// Remove/close a single tab
-pub async fn remove_tab(tab_id : Int) -> Unit {
+pub async fn remove_tab(tab_id : Int32) -> Unit {
   remove([tab_id])
 }
 
 ///|
 /// Reload a tab
-pub async fn reload(tab_id : Int, bypass_cache? : Bool = false) -> Unit {
+pub async fn reload(tab_id : Int32, bypass_cache~ : Bool = false) -> Unit {
   let options = @core.new_object()
   if bypass_cache {
     options["bypassCache"] = @core.any(true)
@@ -291,7 +291,7 @@ pub async fn reload(tab_id : Int, bypass_cache? : Bool = false) -> Unit {
 
 ///|
 extern "js" fn ffi_reload(
-  tab_id : Int,
+  tab_id : Int32,
   options : @core.Any,
 ) -> @core.Promise[Unit] =
   #|async (tabId, options) => {
@@ -301,13 +301,13 @@ extern "js" fn ffi_reload(
 
 ///|
 /// Duplicate a tab
-pub async fn duplicate(tab_id : Int) -> Tab {
+pub async fn duplicate(tab_id : Int32) -> Tab {
   let result = ffi_duplicate(tab_id).wait()
   Tab::from_any(result)
 }
 
 ///|
-extern "js" fn ffi_duplicate(tab_id : Int) -> @core.Promise[@core.Any] =
+extern "js" fn ffi_duplicate(tab_id : Int32) -> @core.Promise[@core.Any] =
   #|async (tabId) => {
   #|  const b = typeof browser !== 'undefined' ? browser : chrome;
   #|  return b.tabs.duplicate(tabId);
@@ -315,13 +315,13 @@ extern "js" fn ffi_duplicate(tab_id : Int) -> @core.Promise[@core.Any] =
 
 ///|
 /// Send message to content script in tab
-pub async fn send_message(tab_id : Int, message : @core.Any) -> @core.Any {
+pub async fn send_message(tab_id : Int32, message : @core.Any) -> @core.Any {
   ffi_send_message(tab_id, message).wait()
 }
 
 ///|
 extern "js" fn ffi_send_message(
-  tab_id : Int,
+  tab_id : Int32,
   message : @core.Any,
 ) -> @core.Promise[@core.Any] =
   #|async (tabId, message) => {
@@ -344,12 +344,12 @@ extern "js" fn ffi_on_created(callback : (@core.Any) -> Unit) -> Unit =
 
 ///|
 /// Listen for tab removal
-pub fn on_removed(callback : (Int, @core.Any) -> Unit) -> Unit {
+pub fn on_removed(callback : (Int32, @core.Any) -> Unit) -> Unit {
   ffi_on_removed(callback)
 }
 
 ///|
-extern "js" fn ffi_on_removed(callback : (Int, @core.Any) -> Unit) -> Unit =
+extern "js" fn ffi_on_removed(callback : (Int32, @core.Any) -> Unit) -> Unit =
   #|(callback) => {
   #|  const b = typeof browser !== 'undefined' ? browser : chrome;
   #|  b.tabs.onRemoved.addListener(callback);
@@ -357,7 +357,7 @@ extern "js" fn ffi_on_removed(callback : (Int, @core.Any) -> Unit) -> Unit =
 
 ///|
 /// Listen for tab updates
-pub fn on_updated(callback : (Int, @core.Any, Tab) -> Unit) -> Unit {
+pub fn on_updated(callback : (Int32, @core.Any, Tab) -> Unit) -> Unit {
   ffi_on_updated(fn(tab_id, change_info, tab) {
     callback(tab_id, change_info, Tab::from_any(tab))
   })
@@ -365,7 +365,7 @@ pub fn on_updated(callback : (Int, @core.Any, Tab) -> Unit) -> Unit {
 
 ///|
 extern "js" fn ffi_on_updated(
-  callback : (Int, @core.Any, @core.Any) -> Unit,
+  callback : (Int32, @core.Any, @core.Any) -> Unit,
 ) -> Unit =
   #|(callback) => {
   #|  const b = typeof browser !== 'undefined' ? browser : chrome;

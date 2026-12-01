@@ -64,7 +64,7 @@ pub fn json_parse(String) -> Any
 
 pub fn json_stringify(Any) -> String
 
-pub fn json_stringify_pretty(Any, Int) -> String
+pub fn json_stringify_pretty(Any, Int32) -> String
 
 pub fn log(Any) -> Unit
 
@@ -98,7 +98,7 @@ pub fn[A, B, C, R] promisify3(async (A, B, C) -> R) -> (A, B, C) -> Promise[R]
 
 pub fn run_async(async () -> Unit noraise) -> Unit
 
-pub async fn sleep(Int) -> Unit noraise
+pub async fn sleep(Int32) -> Unit noraise
 
 pub async fn[T, E : Error] suspend(((T) -> Unit, (E) -> Unit) -> Unit) -> T raise E
 
@@ -132,7 +132,7 @@ pub type Any
 pub fn Any::_call(Self, String, FixedArray[Self]) -> Self
 #alias("_[_]")
 pub fn Any::_get(Self, String) -> Self
-pub fn Any::_get_by_index(Self, Int) -> Self
+pub fn Any::_get_by_index(Self, Int32) -> Self
 pub fn Any::_invoke(Self, FixedArray[Self]) -> Self
 #alias("_[_]=_")
 pub fn Any::_set(Self, String, Self) -> Unit
@@ -187,10 +187,10 @@ pub fn[T] SettledResult::to_any(Self[T]) -> Any
 #external
 pub type TemplateStringsArray
 #alias("_[_]")
-pub fn TemplateStringsArray::get(Self, Int) -> String
-pub fn TemplateStringsArray::length(Self) -> Int
+pub fn TemplateStringsArray::get(Self, Int32) -> String
+pub fn TemplateStringsArray::length(Self) -> Int32
 pub fn TemplateStringsArray::raw(Self) -> Array[String]
-pub fn TemplateStringsArray::raw_get(Self, Int) -> String
+pub fn TemplateStringsArray::raw_get(Self, Int32) -> String
 pub fn TemplateStringsArray::to_any(Self) -> Any
 
 #external
@@ -240,9 +240,9 @@ pub trait ToAny {
 }
 pub impl ToAny for Unit
 pub impl ToAny for Bool
-pub impl ToAny for Int
+pub impl ToAny for Int32
 pub impl ToAny for Int64
-pub impl ToAny for UInt
+pub impl ToAny for UInt32
 pub impl ToAny for UInt64
 pub impl ToAny for Float
 pub impl ToAny for Double

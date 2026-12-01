@@ -26,7 +26,7 @@ extern "js" fn ffi_write_heap_snapshot1(filename : String) -> String = "writeHea
 
 ///|
 #module("node:v8")
-extern "js" fn ffi_set_heap_snapshot_near_heap_limit(limit : Int) -> Unit = "setHeapSnapshotNearHeapLimit"
+extern "js" fn ffi_set_heap_snapshot_near_heap_limit(limit : Int32) -> Unit = "setHeapSnapshotNearHeapLimit"
 
 ///|
 #module("node:v8")
@@ -38,7 +38,7 @@ extern "js" fn ffi_deserialize(buffer : @buffer.Buffer) -> @core.Any = "deserial
 
 ///|
 #module("node:v8")
-extern "js" fn ffi_cached_data_version_tag() -> Int = "cachedDataVersionTag"
+extern "js" fn ffi_cached_data_version_tag() -> Int32 = "cachedDataVersionTag"
 
 ///|
 #module("node:v8")
@@ -69,64 +69,68 @@ pub type HeapStatistics
 pub fn HeapStatistics::as_any(self : HeapStatistics) -> @core.Any = "%identity"
 
 ///|
-pub fn HeapStatistics::total_heap_size(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::total_heap_size(self : HeapStatistics) -> Int32 {
   self.as_any()._get("total_heap_size") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::total_heap_size_executable(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::total_heap_size_executable(
+  self : HeapStatistics,
+) -> Int32 {
   self.as_any()._get("total_heap_size_executable") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::total_physical_size(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::total_physical_size(self : HeapStatistics) -> Int32 {
   self.as_any()._get("total_physical_size") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::total_available_size(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::total_available_size(self : HeapStatistics) -> Int32 {
   self.as_any()._get("total_available_size") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::used_heap_size(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::used_heap_size(self : HeapStatistics) -> Int32 {
   self.as_any()._get("used_heap_size") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::heap_size_limit(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::heap_size_limit(self : HeapStatistics) -> Int32 {
   self.as_any()._get("heap_size_limit") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::malloced_memory(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::malloced_memory(self : HeapStatistics) -> Int32 {
   self.as_any()._get("malloced_memory") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::peak_malloced_memory(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::peak_malloced_memory(self : HeapStatistics) -> Int32 {
   self.as_any()._get("peak_malloced_memory") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::does_zap_garbage(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::does_zap_garbage(self : HeapStatistics) -> Int32 {
   self.as_any()._get("does_zap_garbage") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::number_of_native_contexts(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::number_of_native_contexts(
+  self : HeapStatistics,
+) -> Int32 {
   self.as_any()._get("number_of_native_contexts") |> @core.identity
 }
 
 ///|
 pub fn HeapStatistics::number_of_detached_contexts(
   self : HeapStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("number_of_detached_contexts") |> @core.identity
 }
 
 ///|
-pub fn HeapStatistics::external_memory(self : HeapStatistics) -> Int {
+pub fn HeapStatistics::external_memory(self : HeapStatistics) -> Int32 {
   self.as_any()._get("external_memory") |> @core.identity
 }
 
@@ -141,28 +145,28 @@ pub fn HeapCodeStatistics::as_any(self : HeapCodeStatistics) -> @core.Any = "%id
 ///|
 pub fn HeapCodeStatistics::code_and_metadata_size(
   self : HeapCodeStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("code_and_metadata_size") |> @core.identity
 }
 
 ///|
 pub fn HeapCodeStatistics::bytecode_and_metadata_size(
   self : HeapCodeStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("bytecode_and_metadata_size") |> @core.identity
 }
 
 ///|
 pub fn HeapCodeStatistics::external_script_source_size(
   self : HeapCodeStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("external_script_source_size") |> @core.identity
 }
 
 ///|
 pub fn HeapCodeStatistics::cpu_profiler_metadata_size(
   self : HeapCodeStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("cpu_profiler_metadata_size") |> @core.identity
 }
 
@@ -180,26 +184,28 @@ pub fn HeapSpaceStatistics::space_name(self : HeapSpaceStatistics) -> String {
 }
 
 ///|
-pub fn HeapSpaceStatistics::space_size(self : HeapSpaceStatistics) -> Int {
+pub fn HeapSpaceStatistics::space_size(self : HeapSpaceStatistics) -> Int32 {
   self.as_any()._get("space_size") |> @core.identity
 }
 
 ///|
-pub fn HeapSpaceStatistics::space_used_size(self : HeapSpaceStatistics) -> Int {
+pub fn HeapSpaceStatistics::space_used_size(
+  self : HeapSpaceStatistics,
+) -> Int32 {
   self.as_any()._get("space_used_size") |> @core.identity
 }
 
 ///|
 pub fn HeapSpaceStatistics::space_available_size(
   self : HeapSpaceStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("space_available_size") |> @core.identity
 }
 
 ///|
 pub fn HeapSpaceStatistics::physical_space_size(
   self : HeapSpaceStatistics,
-) -> Int {
+) -> Int32 {
   self.as_any()._get("physical_space_size") |> @core.identity
 }
 
@@ -272,7 +278,7 @@ pub fn writeHeapSnapshot(filename? : String) -> String {
 ///|
 /// Set heap snapshot near heap limit
 #alias(set_heap_snapshot_near_heap_limit)
-pub fn setHeapSnapshotNearHeapLimit(limit : Int) -> Unit {
+pub fn setHeapSnapshotNearHeapLimit(limit : Int32) -> Unit {
   ffi_set_heap_snapshot_near_heap_limit(limit)
 }
 
@@ -331,7 +337,7 @@ pub fn Serializer::releaseBuffer(self : Self) -> @buffer.Buffer {
 #alias(transfer_array_buffer)
 pub fn Serializer::transferArrayBuffer(
   self : Self,
-  id : Int,
+  id : Int32,
   array_buffer : @arraybuffer.ArrayBuffer,
 ) -> Unit {
   self
@@ -343,7 +349,7 @@ pub fn Serializer::transferArrayBuffer(
 ///|
 /// Write uint32
 #alias(writeUint32)
-pub fn Serializer::write_uint32(self : Self, value : Int) -> Unit {
+pub fn Serializer::write_uint32(self : Self, value : Int32) -> Unit {
   self.as_any()._call("writeUint32", [@core.any(value)]) |> ignore
 }
 
@@ -395,7 +401,7 @@ pub fn Deserializer::readValue(self : Self) -> @core.Any {
 #alias(transferArrayBuffer)
 pub fn Deserializer::transfer_array_buffer(
   self : Self,
-  id : Int,
+  id : Int32,
   array_buffer : @arraybuffer.ArrayBuffer,
 ) -> Unit {
   self
@@ -407,14 +413,14 @@ pub fn Deserializer::transfer_array_buffer(
 ///|
 /// Get wire format version
 #alias(get_wire_format_version)
-pub fn Deserializer::getWireFormatVersion(self : Self) -> Int {
+pub fn Deserializer::getWireFormatVersion(self : Self) -> Int32 {
   self.as_any()._call("getWireFormatVersion", []).cast()
 }
 
 ///|
 /// Read uint32
 #alias(read_uint32)
-pub fn Deserializer::readUint32(self : Self) -> Int {
+pub fn Deserializer::readUint32(self : Self) -> Int32 {
   self.as_any()._call("readUint32", []).cast()
 }
 
@@ -428,7 +434,10 @@ pub fn Deserializer::readDouble(self : Self) -> Double {
 ///|
 /// Read raw bytes
 #alias(read_raw_bytes)
-pub fn Deserializer::readRawBytes(self : Self, length : Int) -> @buffer.Buffer {
+pub fn Deserializer::readRawBytes(
+  self : Self,
+  length : Int32,
+) -> @buffer.Buffer {
   self.as_any()._call("readRawBytes", [@core.any(length)]).cast()
 }
 
@@ -437,7 +446,7 @@ pub fn Deserializer::readRawBytes(self : Self, length : Int) -> @buffer.Buffer {
 ///|
 /// Get cached data version tag
 #alias(cached_data_version_tag)
-pub fn cachedDataVersionTag() -> Int {
+pub fn cachedDataVersionTag() -> Int32 {
   ffi_cached_data_version_tag()
 }
 

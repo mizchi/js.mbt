@@ -15,11 +15,12 @@ pub type Atomics
 
 ///|
 /// Wait result returned by wait()
+#derive(Eq)
 pub enum AtomicsWaitResult {
   Ok
   NotEqual
   TimedOut
-} derive(Eq)
+}
 
 ///|
 pub impl Show for AtomicsWaitResult with fn output(self, logger) {
@@ -48,7 +49,11 @@ pub impl Show for AtomicsWaitResult with fn output(self, logger) {
 /// ```
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/add
-pub fn Atomics::add(typedArray : @core.Any, index : Int, value : Int) -> Int {
+pub fn Atomics::add(
+  typedArray : @core.Any,
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_add(typedArray, index, value).cast()
 }
 
@@ -57,7 +62,11 @@ pub fn Atomics::add(typedArray : @core.Any, index : Int, value : Int) -> Int {
 /// Returns the old value at that index.
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/and
-pub fn Atomics::and_(typedArray : @core.Any, index : Int, value : Int) -> Int {
+pub fn Atomics::and_(
+  typedArray : @core.Any,
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_and(typedArray, index, value).cast()
 }
 
@@ -77,10 +86,10 @@ pub fn Atomics::and_(typedArray : @core.Any, index : Int, value : Int) -> Int {
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/compareExchange
 pub fn Atomics::compareExchange(
   typedArray : @core.Any,
-  index : Int,
-  expectedValue : Int,
-  replacementValue : Int,
-) -> Int {
+  index : Int32,
+  expectedValue : Int32,
+  replacementValue : Int32,
+) -> Int32 {
   ffi_atomics_compare_exchange(
     typedArray, index, expectedValue, replacementValue,
   ).cast()
@@ -93,9 +102,9 @@ pub fn Atomics::compareExchange(
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/exchange
 pub fn Atomics::exchange(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
-) -> Int {
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_exchange(typedArray, index, value).cast()
 }
 
@@ -113,7 +122,7 @@ pub fn Atomics::exchange(
 /// ```
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/isLockFree
-pub fn Atomics::isLockFree(size : Int) -> Bool {
+pub fn Atomics::isLockFree(size : Int32) -> Bool {
   ffi_atomics_is_lock_free(size)
 }
 
@@ -121,7 +130,7 @@ pub fn Atomics::isLockFree(size : Int) -> Bool {
 /// Atomically returns the value at the given position in the array.
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/load
-pub fn Atomics::load(typedArray : @core.Any, index : Int) -> Int {
+pub fn Atomics::load(typedArray : @core.Any, index : Int32) -> Int32 {
   ffi_atomics_load(typedArray, index).cast()
 }
 
@@ -140,9 +149,9 @@ pub fn Atomics::load(typedArray : @core.Any, index : Int) -> Int {
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/notify
 pub fn Atomics::notify(
   typedArray : @core.Any,
-  index : Int,
-  count? : Int,
-) -> Int {
+  index : Int32,
+  count? : Int32,
+) -> Int32 {
   match count {
     Some(c) => ffi_atomics_notify(typedArray, index, c).cast()
     None => ffi_atomics_notify_2(typedArray, index).cast()
@@ -154,7 +163,11 @@ pub fn Atomics::notify(
 /// Returns the old value at that index.
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/or
-pub fn Atomics::or_(typedArray : @core.Any, index : Int, value : Int) -> Int {
+pub fn Atomics::or_(
+  typedArray : @core.Any,
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_or(typedArray, index, value).cast()
 }
 
@@ -163,7 +176,11 @@ pub fn Atomics::or_(typedArray : @core.Any, index : Int, value : Int) -> Int {
 /// Returns the value that was stored.
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/store
-pub fn Atomics::store(typedArray : @core.Any, index : Int, value : Int) -> Int {
+pub fn Atomics::store(
+  typedArray : @core.Any,
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_store(typedArray, index, value).cast()
 }
 
@@ -172,7 +189,11 @@ pub fn Atomics::store(typedArray : @core.Any, index : Int, value : Int) -> Int {
 /// Returns the old value at that index.
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/sub
-pub fn Atomics::sub(typedArray : @core.Any, index : Int, value : Int) -> Int {
+pub fn Atomics::sub(
+  typedArray : @core.Any,
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_sub(typedArray, index, value).cast()
 }
 
@@ -197,9 +218,9 @@ pub fn Atomics::sub(typedArray : @core.Any, index : Int, value : Int) -> Int {
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/wait
 pub fn Atomics::wait(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
-  timeout? : Int,
+  index : Int32,
+  value : Int32,
+  timeout? : Int32,
 ) -> AtomicsWaitResult {
   let result = match timeout {
     Some(t) => ffi_atomics_wait(typedArray, index, value, t)
@@ -219,7 +240,11 @@ pub fn Atomics::wait(
 /// Returns the old value at that index.
 ///
 /// MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/xor
-pub fn Atomics::xor(typedArray : @core.Any, index : Int, value : Int) -> Int {
+pub fn Atomics::xor(
+  typedArray : @core.Any,
+  index : Int32,
+  value : Int32,
+) -> Int32 {
   ffi_atomics_xor(typedArray, index, value).cast()
 }
 
@@ -228,107 +253,107 @@ pub fn Atomics::xor(typedArray : @core.Any, index : Int, value : Int) -> Int {
 ///|
 extern "js" fn ffi_atomics_add(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.add(typedArray, index, value)
 
 ///|
 extern "js" fn ffi_atomics_and(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.and(typedArray, index, value)
 
 ///|
 extern "js" fn ffi_atomics_compare_exchange(
   typedArray : @core.Any,
-  index : Int,
-  expectedValue : Int,
-  replacementValue : Int,
+  index : Int32,
+  expectedValue : Int32,
+  replacementValue : Int32,
 ) -> @core.Any =
   #| (typedArray, index, expectedValue, replacementValue) => Atomics.compareExchange(typedArray, index, expectedValue, replacementValue)
 
 ///|
 extern "js" fn ffi_atomics_exchange(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.exchange(typedArray, index, value)
 
 ///|
-extern "js" fn ffi_atomics_is_lock_free(size : Int) -> Bool =
+extern "js" fn ffi_atomics_is_lock_free(size : Int32) -> Bool =
   #| (size) => Atomics.isLockFree(size)
 
 ///|
 extern "js" fn ffi_atomics_load(
   typedArray : @core.Any,
-  index : Int,
+  index : Int32,
 ) -> @core.Any =
   #| (typedArray, index) => Atomics.load(typedArray, index)
 
 ///|
 extern "js" fn ffi_atomics_notify(
   typedArray : @core.Any,
-  index : Int,
-  count : Int,
+  index : Int32,
+  count : Int32,
 ) -> @core.Any =
   #| (typedArray, index, count) => Atomics.notify(typedArray, index, count)
 
 ///|
 extern "js" fn ffi_atomics_notify_2(
   typedArray : @core.Any,
-  index : Int,
+  index : Int32,
 ) -> @core.Any =
   #| (typedArray, index) => Atomics.notify(typedArray, index)
 
 ///|
 extern "js" fn ffi_atomics_or(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.or(typedArray, index, value)
 
 ///|
 extern "js" fn ffi_atomics_store(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.store(typedArray, index, value)
 
 ///|
 extern "js" fn ffi_atomics_sub(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.sub(typedArray, index, value)
 
 ///|
 extern "js" fn ffi_atomics_wait(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
-  timeout : Int,
+  index : Int32,
+  value : Int32,
+  timeout : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value, timeout) => Atomics.wait(typedArray, index, value, timeout)
 
 ///|
 extern "js" fn ffi_atomics_wait_3(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.wait(typedArray, index, value)
 
 ///|
 extern "js" fn ffi_atomics_xor(
   typedArray : @core.Any,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> @core.Any =
   #| (typedArray, index, value) => Atomics.xor(typedArray, index, value)

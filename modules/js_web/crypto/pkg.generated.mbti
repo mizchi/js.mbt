@@ -40,7 +40,7 @@ pub type SubtleCrypto
 pub fn SubtleCrypto::as_any(Self) -> @js_core.Any
 pub async fn SubtleCrypto::decrypt(Self, @js_core.Any, @js_core.Any, @js_core.Any) -> @arraybuffer.ArrayBuffer
 #alias(derive_bits)
-pub async fn SubtleCrypto::deriveBits(Self, @js_core.Any, @js_core.Any, Int) -> @arraybuffer.ArrayBuffer
+pub async fn SubtleCrypto::deriveBits(Self, @js_core.Any, @js_core.Any, Int32) -> @arraybuffer.ArrayBuffer
 #alias(derive_key)
 pub async fn SubtleCrypto::deriveKey(Self, @js_core.Any, @js_core.Any, @js_core.Any, Bool, Array[String]) -> CryptoKey
 pub async fn SubtleCrypto::digest(Self, String, @js_core.Any) -> @arraybuffer.ArrayBuffer

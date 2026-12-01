@@ -282,7 +282,7 @@ pub fn get_selected_index(el : @core.Any) -> @core.Any {
 }
 
 ///|
-pub fn set_selected_index(el : @core.Any, index : Int) -> Unit {
+pub fn set_selected_index(el : @core.Any, index : Int32) -> Unit {
   el["selectedIndex"] = @core.ToAny::to_any(index)
 }
 
@@ -360,12 +360,12 @@ pub fn alert(msg : String) -> Unit {
 }
 
 ///|
-pub fn set_timeout(callback : () -> Unit, delay : Int) -> @core.Any {
+pub fn set_timeout(callback : () -> Unit, delay : Int32) -> @core.Any {
   window()._call("setTimeout", [@core.any(callback), @core.any(delay)])
 }
 
 ///|
-pub fn set_interval(callback : () -> Unit, delay : Int) -> @core.Any {
+pub fn set_interval(callback : () -> Unit, delay : Int32) -> @core.Any {
   window()._call("setInterval", [@core.any(callback), @core.any(delay)])
 }
 

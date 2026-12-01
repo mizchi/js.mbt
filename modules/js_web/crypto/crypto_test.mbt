@@ -1,6 +1,6 @@
 ///|
 test "Crypto::getRandomValues fills Uint8Array" {
-  let crypto = Crypto::get()
+  let crypto = @crypto.Crypto::get()
   let array = @arraybuffer.Uint8Array::from_size(16)
   let result = crypto.getRandomValues(array)
 
@@ -11,7 +11,7 @@ test "Crypto::getRandomValues fills Uint8Array" {
   // Verify at least some values are non-zero (extremely unlikely all zeros)
   let mut has_nonzero = false
   for i = 0; i < 16; i = i + 1 {
-    let val : Int = result.get_at(i |> @core.identity)
+    let val : Int32 = result.get_at(i |> @core.identity)
     if val != 0 {
       has_nonzero = true
       break
@@ -42,7 +42,7 @@ test "Crypto::getRandomValues fills Uint8Array" {
 
 ///|
 test "Crypto::randomUUID generates valid UUID" {
-  let crypto = Crypto::get()
+  let crypto = @crypto.Crypto::get()
   let uuid = crypto.randomUUID()
 
   // UUID v4 format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
@@ -61,7 +61,7 @@ test "Crypto::randomUUID generates valid UUID" {
 
 ///|
 test "Crypto::randomUUID generates unique values" {
-  let crypto = Crypto::get()
+  let crypto = @crypto.Crypto::get()
   let uuid1 = crypto.randomUUID()
   let uuid2 = crypto.randomUUID()
 
@@ -71,7 +71,7 @@ test "Crypto::randomUUID generates unique values" {
 
 ///|
 test "Crypto::get returns Crypto instance" {
-  let crypto = Crypto::get()
+  let crypto = @crypto.Crypto::get()
   let js_val : @core.Any = crypto.as_any()
   assert_eq(@core.typeof_(js_val), "object")
 }
@@ -99,7 +99,10 @@ extern "js" fn test_ffi_array_buffer_to_hex(
 ///|
 /// [Test Helper] Creates an AES algorithm parameter object.
 /// Web Crypto API requires algorithm objects, not just strings.
-extern "js" fn test_ffi_aes_algorithm(name : String, length : Int) -> @core.Any =
+extern "js" fn test_ffi_aes_algorithm(
+  name : String,
+  length : Int32,
+) -> @core.Any =
   #|(name, length) => ({ name, length })
 
 ///|
@@ -120,7 +123,7 @@ extern "js" fn test_ffi_hmac_algorithm(
 
 ///|
 /// [Test Helper] Generates random bytes for IV (initialization vector).
-extern "js" fn test_ffi_random_bytes(length : Int) -> @core.Any =
+extern "js" fn test_ffi_random_bytes(length : Int32) -> @core.Any =
   #|(length) => crypto.getRandomValues(new Uint8Array(length))
 
 ///| Digest Tests

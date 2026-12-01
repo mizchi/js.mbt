@@ -6,7 +6,7 @@ fn createNetServer(
   pauseOnConnect? : Bool,
   noDelay? : Bool,
   keepAlive? : Bool,
-  keepAliveInitialDelay? : Int,
+  keepAliveInitialDelay? : Int32,
 ) -> @net.Server {
   @net.createServer(
     allowHalfOpen?,

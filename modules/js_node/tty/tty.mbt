@@ -100,13 +100,13 @@ pub fn WriteStream::end(
 
 ///|
 /// Get the number of columns in the terminal
-pub fn WriteStream::columns(self : WriteStream) -> Int {
+pub fn WriteStream::columns(self : WriteStream) -> Int32 {
   self.to_any()["columns"].cast()
 }
 
 ///|
 /// Get the number of rows in the terminal
-pub fn WriteStream::rows(self : WriteStream) -> Int {
+pub fn WriteStream::rows(self : WriteStream) -> Int32 {
   self.to_any()["rows"].cast()
 }
 
@@ -115,7 +115,7 @@ pub fn WriteStream::rows(self : WriteStream) -> Int {
 /// dir: -1 (left), 0 (entire line), 1 (right)
 pub fn WriteStream::clear_line(
   self : WriteStream,
-  dir : Int,
+  dir : Int32,
   callback : () -> Unit,
 ) -> Unit {
   let cb : @core.Any = @core.identity(callback)
@@ -136,8 +136,8 @@ pub fn WriteStream::clear_screen_down(
 /// Move cursor to absolute position
 pub fn WriteStream::cursor_to(
   self : WriteStream,
-  x : Int,
-  y : Int,
+  x : Int32,
+  y : Int32,
   callback : () -> Unit,
 ) -> Unit {
   let cb : @core.Any = callback |> @core.any
@@ -148,8 +148,8 @@ pub fn WriteStream::cursor_to(
 /// Move cursor relatively
 pub fn WriteStream::move_cursor(
   self : WriteStream,
-  dx : Int,
-  dy : Int,
+  dx : Int32,
+  dy : Int32,
   callback : () -> Unit,
 ) -> Unit {
   let cb : @core.Any = callback |> @core.any
@@ -160,22 +160,22 @@ pub fn WriteStream::move_cursor(
 ///|
 /// Get the color depth supported by the terminal
 /// Returns 1, 4, 8, or 24 bits
-pub fn WriteStream::get_color_depth(self : WriteStream) -> Int {
+pub fn WriteStream::get_color_depth(self : WriteStream) -> Int32 {
   self.to_any()._call("getColorDepth", []).cast()
 }
 
 ///|
 /// Check if terminal supports the requested color count
-pub fn WriteStream::has_colors(self : WriteStream, count : Int) -> Bool {
+pub fn WriteStream::has_colors(self : WriteStream, count : Int32) -> Bool {
   self.to_any()._call("hasColors", [@core.any(count)]).cast()
 }
 
 ///|
 /// Get window size as [columns, rows]
-pub fn WriteStream::get_window_size(self : WriteStream) -> (Int, Int) {
+pub fn WriteStream::get_window_size(self : WriteStream) -> (Int32, Int32) {
   let arr : @core.Any = self.to_any()._call("getWindowSize", [])
-  let cols : Int = arr["0"].cast()
-  let rows : Int = arr["1"].cast()
+  let cols : Int32 = arr["0"].cast()
+  let rows : Int32 = arr["1"].cast()
   (cols, rows)
 }
 
@@ -193,7 +193,7 @@ pub fn WriteStream::on_resize(
 
 ///|
 /// Check if a file descriptor is associated with a TTY
-pub extern "js" fn isatty(fd : Int) -> Bool =
+pub extern "js" fn isatty(fd : Int32) -> Bool =
   #| (fd) => {
   #|   const tty = require('tty');
   #|   return tty.isatty(fd);

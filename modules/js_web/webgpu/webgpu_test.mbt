@@ -57,34 +57,40 @@ fn spy_calls(spy : @core.Any) -> String {
 
 ///|
 test "shader stage flags match the spec bitmasks" {
-  assert_eq(SHADER_STAGE_VERTEX, 1)
-  assert_eq(SHADER_STAGE_FRAGMENT, 2)
-  assert_eq(SHADER_STAGE_COMPUTE, 4)
+  assert_eq(@webgpu.SHADER_STAGE_VERTEX, 1)
+  assert_eq(@webgpu.SHADER_STAGE_FRAGMENT, 2)
+  assert_eq(@webgpu.SHADER_STAGE_COMPUTE, 4)
 }
 
 ///|
 test "map mode flags match the spec bitmasks" {
-  assert_eq(MAP_MODE_READ, 1)
-  assert_eq(MAP_MODE_WRITE, 2)
+  assert_eq(@webgpu.MAP_MODE_READ, 1)
+  assert_eq(@webgpu.MAP_MODE_WRITE, 2)
 }
 
 ///|
 test "color write flags compose into ALL" {
-  assert_eq(COLOR_WRITE_RED, 1)
-  assert_eq(COLOR_WRITE_GREEN, 2)
-  assert_eq(COLOR_WRITE_BLUE, 4)
-  assert_eq(COLOR_WRITE_ALPHA, 8)
+  assert_eq(@webgpu.COLOR_WRITE_RED, 1)
+  assert_eq(@webgpu.COLOR_WRITE_GREEN, 2)
+  assert_eq(@webgpu.COLOR_WRITE_BLUE, 4)
+  assert_eq(@webgpu.COLOR_WRITE_ALPHA, 8)
   assert_eq(
-    COLOR_WRITE_ALL,
-    COLOR_WRITE_RED | COLOR_WRITE_GREEN | COLOR_WRITE_BLUE | COLOR_WRITE_ALPHA,
+    @webgpu.COLOR_WRITE_ALL,
+    @webgpu.COLOR_WRITE_RED |
+    @webgpu.COLOR_WRITE_GREEN |
+    @webgpu.COLOR_WRITE_BLUE |
+    @webgpu.COLOR_WRITE_ALPHA,
   )
 }
 
 ///|
 test "buffer and texture usage flags are distinct bits" {
   // A buffer usable as a uniform that can also be written from the CPU.
-  assert_eq(BUFFER_USAGE_UNIFORM | BUFFER_USAGE_COPY_DST, 0x48)
-  assert_eq(TEXTURE_USAGE_RENDER_ATTACHMENT | TEXTURE_USAGE_COPY_SRC, 0x11)
+  assert_eq(@webgpu.BUFFER_USAGE_UNIFORM | @webgpu.BUFFER_USAGE_COPY_DST, 0x48)
+  assert_eq(
+    @webgpu.TEXTURE_USAGE_RENDER_ATTACHMENT | @webgpu.TEXTURE_USAGE_COPY_SRC,
+    0x11,
+  )
 }
 
 // =============================================================================
@@ -94,19 +100,21 @@ test "buffer and texture usage flags are distinct bits" {
 ///|
 test "GPUExtent3D carries only the dimensions given" {
   inspect(
-    json_str(GPUExtent3D(640).as_any()),
+    json_str(@webgpu.GPUExtent3D(640).as_any()),
     content=(
       #|{"width":640}
     ),
   )
   inspect(
-    json_str(GPUExtent3D(640, height=480).as_any()),
+    json_str(@webgpu.GPUExtent3D(640, height=480).as_any()),
     content=(
       #|{"width":640,"height":480}
     ),
   )
   inspect(
-    json_str(GPUExtent3D(640, height=480, depth_or_array_layers=6).as_any()),
+    json_str(
+      @webgpu.GPUExtent3D(640, height=480, depth_or_array_layers=6).as_any(),
+    ),
     content=(
       #|{"width":640,"height":480,"depthOrArrayLayers":6}
     ),
@@ -116,7 +124,7 @@ test "GPUExtent3D carries only the dimensions given" {
 ///|
 test "GPUExtent3D::from_array uses the array form" {
   inspect(
-    json_str(GPUExtent3D::from_array([640, 480]).as_any()),
+    json_str(@webgpu.GPUExtent3D::from_array([640, 480]).as_any()),
     content=(
       #|[640,480]
     ),
@@ -129,7 +137,7 @@ test "GPUExtent3D::from_array uses the array form" {
 
 ///|
 test "limit accessors read their spec-named properties" {
-  let limits : GPUSupportedLimits = stub([
+  let limits : @webgpu.GPUSupportedLimits = stub([
     ("maxTextureDimension2D", @core.any(8192)),
     ("maxBindGroups", @core.any(4)),
     ("maxComputeWorkgroupSizeX", @core.any(256)),
@@ -147,7 +155,7 @@ test "limit accessors read their spec-named properties" {
 
 ///|
 test "GPUSupportedLimits::get reaches limits without a named accessor" {
-  let limits : GPUSupportedLimits = stub([
+  let limits : @webgpu.GPUSupportedLimits = stub([
     ("maxInterStageShaderComponents", @core.any(60)),
   ]).cast()
   // the deprecated limit has no accessor of its own
@@ -164,7 +172,7 @@ test "GPUSupportedLimits::get reaches limits without a named accessor" {
 test "GPUError::kind degrades to Unknown where the classes are absent" {
   // Node has no GPUValidationError etc., so the instanceof guards must not
   // throw -- they report Unknown instead.
-  let err : GPUError = stub([("message", @core.any("bad bind group"))]).cast()
+  let err : @webgpu.GPUError = stub([("message", @core.any("bad bind group"))]).cast()
   assert_eq(err.kind(), Unknown)
   assert_eq(err.message(), "bad bind group")
   assert_eq(err.as_validation_error() is None, true)
@@ -174,10 +182,13 @@ test "GPUError::kind degrades to Unknown where the classes are absent" {
 
 ///|
 test "GPUErrorKind values are comparable and matchable" {
-  assert_eq(GPUErrorKind::Validation, GPUErrorKind::Validation)
-  assert_eq(GPUErrorKind::Validation == GPUErrorKind::Internal, false)
+  assert_eq(@webgpu.GPUErrorKind::Validation, @webgpu.GPUErrorKind::Validation)
+  assert_eq(
+    @webgpu.GPUErrorKind::Validation == @webgpu.GPUErrorKind::Internal,
+    false,
+  )
   // callers can match on the kind, which needs the constructors to be public
-  let described = match GPUErrorKind::OutOfMemory {
+  let described = match @webgpu.GPUErrorKind::OutOfMemory {
     Validation => "validation"
     OutOfMemory => "out-of-memory"
     Internal => "internal"
@@ -188,7 +199,7 @@ test "GPUErrorKind values are comparable and matchable" {
 
 ///|
 test "GPUPipelineError exposes message and reason" {
-  let e = GPUPipelineError::from_any(
+  let e = @webgpu.GPUPipelineError::from_any(
     stub([
       ("message", @core.any("entry point not found")),
       ("reason", @core.any("validation")),
@@ -201,12 +212,12 @@ test "GPUPipelineError exposes message and reason" {
     }
     None => fail("expected a GPUPipelineError")
   }
-  assert_eq(GPUPipelineError::from_any(@core.undefined()) is None, true)
+  assert_eq(@webgpu.GPUPipelineError::from_any(@core.undefined()) is None, true)
 }
 
 ///|
 test "uncaptured error events unwrap to the error" {
-  let ev : GPUUncapturedErrorEvent = stub([
+  let ev : @webgpu.GPUUncapturedErrorEvent = stub([
     ("error", stub([("message", @core.any("oom"))])),
   ]).cast()
   assert_eq(ev.error().message(), "oom")
@@ -215,7 +226,7 @@ test "uncaptured error events unwrap to the error" {
 ///|
 test "set_onuncapturederror installs a handler that receives the error" {
   let spy = make_spy()
-  let device : GPUDevice = spy.cast()
+  let device : @webgpu.GPUDevice = spy.cast()
   let seen = []
   device.set_onuncapturederror(ev => seen.push(ev.error().message()))
   // invoke the installed handler the way the browser would
@@ -234,7 +245,7 @@ test "set_onuncapturederror installs a handler that receives the error" {
 
 ///|
 test "GPUQuerySet accessors" {
-  let qs : GPUQuerySet = stub([
+  let qs : @webgpu.GPUQuerySet = stub([
     ("type", @core.any("timestamp")),
     ("count", @core.any(2)),
     ("label", @core.any("frame timing")),
@@ -247,7 +258,7 @@ test "GPUQuerySet accessors" {
 ///|
 test "createQuerySet builds the descriptor" {
   let spy = make_spy()
-  let device : GPUDevice = spy.cast()
+  let device : @webgpu.GPUDevice = spy.cast()
   let _ = device.createQuerySet("occlusion", 8)
   inspect(
     spy_calls(spy),
@@ -260,7 +271,7 @@ test "createQuerySet builds the descriptor" {
 ///|
 test "createQuerySet includes a label when given" {
   let spy = make_spy()
-  let device : GPUDevice = spy.cast()
+  let device : @webgpu.GPUDevice = spy.cast()
   let _ = device.createQuerySet("timestamp", 2, label="timing")
   inspect(
     spy_calls(spy),
@@ -273,9 +284,9 @@ test "createQuerySet includes a label when given" {
 ///|
 test "resolveQuerySet passes its arguments positionally" {
   let spy = make_spy()
-  let encoder : GPUCommandEncoder = spy.cast()
-  let qs : GPUQuerySet = stub([]).cast()
-  let dest : GPUBuffer = stub([("size", @core.any(64))]).cast()
+  let encoder : @webgpu.GPUCommandEncoder = spy.cast()
+  let qs : @webgpu.GPUQuerySet = stub([]).cast()
+  let dest : @webgpu.GPUBuffer = stub([("size", @core.any(64))]).cast()
   encoder.resolveQuerySet(qs, 0, 2, dest, 16)
   inspect(
     spy_calls(spy),
@@ -291,16 +302,16 @@ test "resolveQuerySet passes its arguments positionally" {
 
 ///|
 test "GPUCanvasContext::from_any rejects a missing context" {
-  assert_eq(GPUCanvasContext::from_any(@core.undefined()) is None, true)
-  assert_eq(GPUCanvasContext::from_any(js_null()) is None, true)
-  assert_eq(GPUCanvasContext::from_any(stub([])) is Some(_), true)
+  assert_eq(@webgpu.GPUCanvasContext::from_any(@core.undefined()) is None, true)
+  assert_eq(@webgpu.GPUCanvasContext::from_any(js_null()) is None, true)
+  assert_eq(@webgpu.GPUCanvasContext::from_any(stub([])) is Some(_), true)
 }
 
 ///|
 test "configure sends only the options provided" {
   let spy = make_spy()
-  let ctx : GPUCanvasContext = spy.cast()
-  let device : GPUDevice = stub([("kind", @core.any("device"))]).cast()
+  let ctx : @webgpu.GPUCanvasContext = spy.cast()
+  let device : @webgpu.GPUDevice = stub([("kind", @core.any("device"))]).cast()
   ctx.configure(device, "bgra8unorm")
   inspect(
     spy_calls(spy),
@@ -313,12 +324,13 @@ test "configure sends only the options provided" {
 ///|
 test "configure passes usage, view formats and tone mapping" {
   let spy = make_spy()
-  let ctx : GPUCanvasContext = spy.cast()
-  let device : GPUDevice = stub([]).cast()
+  let ctx : @webgpu.GPUCanvasContext = spy.cast()
+  let device : @webgpu.GPUDevice = stub([]).cast()
   ctx.configure(
     device,
     "rgba16float",
-    usage=TEXTURE_USAGE_RENDER_ATTACHMENT | TEXTURE_USAGE_COPY_SRC,
+    usage=@webgpu.TEXTURE_USAGE_RENDER_ATTACHMENT |
+      @webgpu.TEXTURE_USAGE_COPY_SRC,
     view_formats=["rgba16float"],
     color_space="display-p3",
     alpha_mode="premultiplied",
@@ -334,9 +346,11 @@ test "configure passes usage, view formats and tone mapping" {
 
 ///|
 test "getConfiguration distinguishes unconfigured from configured" {
-  let unconfigured : GPUCanvasContext = ctx_returning_configuration(js_null()).cast()
+  let unconfigured : @webgpu.GPUCanvasContext = ctx_returning_configuration(
+    js_null(),
+  ).cast()
   assert_eq(unconfigured.getConfiguration() is None, true)
-  let configured : GPUCanvasContext = ctx_returning_configuration(
+  let configured : @webgpu.GPUCanvasContext = ctx_returning_configuration(
     stub([("format", @core.any("bgra8unorm"))]),
   ).cast()
   match configured.getConfiguration() {
@@ -354,7 +368,7 @@ test "getConfiguration distinguishes unconfigured from configured" {
 ///|
 test "unconfigure forwards with no arguments" {
   let spy = make_spy()
-  let ctx : GPUCanvasContext = spy.cast()
+  let ctx : @webgpu.GPUCanvasContext = spy.cast()
   ctx.unconfigure()
   inspect(
     spy_calls(spy),
@@ -371,7 +385,7 @@ test "unconfigure forwards with no arguments" {
 ///|
 test "createRenderBundleEncoder builds the descriptor" {
   let spy = make_spy()
-  let device : GPUDevice = spy.cast()
+  let device : @webgpu.GPUDevice = spy.cast()
   let _ = device.createRenderBundleEncoder(
     ["bgra8unorm"],
     depth_stencil_format="depth24plus",
@@ -388,8 +402,8 @@ test "createRenderBundleEncoder builds the descriptor" {
 ///|
 test "setBindGroup omits dynamic offsets unless given" {
   let spy = make_spy()
-  let enc : GPURenderBundleEncoder = spy.cast()
-  let bg : GPUBindGroup = stub([]).cast()
+  let enc : @webgpu.GPURenderBundleEncoder = spy.cast()
+  let bg : @webgpu.GPUBindGroup = stub([]).cast()
   enc.setBindGroup(0, bg)
   enc.setBindGroup(1, bg, dynamic_offsets=[0, 256])
   inspect(
@@ -403,8 +417,8 @@ test "setBindGroup omits dynamic offsets unless given" {
 ///|
 test "render pass setBindGroup takes dynamic offsets too" {
   let spy = make_spy()
-  let pass : GPURenderPassEncoder = spy.cast()
-  let bg : GPUBindGroup = stub([]).cast()
+  let pass : @webgpu.GPURenderPassEncoder = spy.cast()
+  let bg : @webgpu.GPUBindGroup = stub([]).cast()
   pass.setBindGroup(0, bg, dynamic_offsets=[128])
   inspect(
     spy_calls(spy),
@@ -417,7 +431,7 @@ test "render pass setBindGroup takes dynamic offsets too" {
 ///|
 test "bundle draw calls fill in their defaults" {
   let spy = make_spy()
-  let enc : GPURenderBundleEncoder = spy.cast()
+  let enc : @webgpu.GPURenderBundleEncoder = spy.cast()
   enc.draw(3)
   enc.drawIndexed(6, instance_count=2)
   inspect(
@@ -431,8 +445,8 @@ test "bundle draw calls fill in their defaults" {
 ///|
 test "setVertexBuffer grows its argument list with offset and size" {
   let spy = make_spy()
-  let enc : GPURenderBundleEncoder = spy.cast()
-  let buf : GPUBuffer = stub([]).cast()
+  let enc : @webgpu.GPURenderBundleEncoder = spy.cast()
+  let buf : @webgpu.GPUBuffer = stub([]).cast()
   enc.setVertexBuffer(0, buf)
   enc.setVertexBuffer(0, buf, offset=32)
   // size without offset still has to send an offset, since the parameter is
@@ -449,8 +463,8 @@ test "setVertexBuffer grows its argument list with offset and size" {
 ///|
 test "executeBundles passes an array" {
   let spy = make_spy()
-  let pass : GPURenderPassEncoder = spy.cast()
-  let b1 : GPURenderBundle = stub([("label", @core.any("a"))]).cast()
+  let pass : @webgpu.GPURenderPassEncoder = spy.cast()
+  let b1 : @webgpu.GPURenderBundle = stub([("label", @core.any("a"))]).cast()
   pass.executeBundles([b1])
   inspect(
     spy_calls(spy),
@@ -467,7 +481,7 @@ test "executeBundles passes an array" {
 ///|
 test "importExternalTexture builds the descriptor" {
   let spy = make_spy()
-  let device : GPUDevice = spy.cast()
+  let device : @webgpu.GPUDevice = spy.cast()
   let _ = device.importExternalTexture(
     stub([("tag", @core.any("video"))]),
     color_space="srgb",
@@ -483,7 +497,7 @@ test "importExternalTexture builds the descriptor" {
 ///|
 test "debug markers reach every encoder type" {
   let spy = make_spy()
-  let enc : GPUCommandEncoder = spy.cast()
+  let enc : @webgpu.GPUCommandEncoder = spy.cast()
   enc.pushDebugGroup("frame")
   enc.insertDebugMarker("after upload")
   enc.popDebugGroup()
@@ -498,8 +512,8 @@ test "debug markers reach every encoder type" {
 ///|
 test "indirect draws pass the buffer and offset" {
   let spy = make_spy()
-  let pass : GPURenderPassEncoder = spy.cast()
-  let buf : GPUBuffer = stub([]).cast()
+  let pass : @webgpu.GPURenderPassEncoder = spy.cast()
+  let buf : @webgpu.GPUBuffer = stub([]).cast()
   pass.drawIndirect(buf, 0)
   pass.drawIndexedIndirect(buf, 16)
   inspect(
@@ -513,7 +527,7 @@ test "indirect draws pass the buffer and offset" {
 ///|
 test "occlusion queries bracket by index" {
   let spy = make_spy()
-  let pass : GPURenderPassEncoder = spy.cast()
+  let pass : @webgpu.GPURenderPassEncoder = spy.cast()
   pass.beginOcclusionQuery(3)
   pass.endOcclusionQuery()
   inspect(
@@ -530,7 +544,7 @@ test "occlusion queries bracket by index" {
 
 ///|
 test "adapter info reports subgroup sizes only when present" {
-  let with_subgroups : GPUAdapterInfo = stub([
+  let with_subgroups : @webgpu.GPUAdapterInfo = stub([
     ("vendor", @core.any("example")),
     ("subgroupMinSize", @core.any(4)),
     ("subgroupMaxSize", @core.any(64)),
@@ -540,7 +554,7 @@ test "adapter info reports subgroup sizes only when present" {
   assert_eq(with_subgroups.subgroupMinSize(), Some(4))
   assert_eq(with_subgroups.subgroupMaxSize(), Some(64))
   assert_eq(with_subgroups.isFallbackAdapter(), false)
-  let without : GPUAdapterInfo = stub([("vendor", @core.any("old"))]).cast()
+  let without : @webgpu.GPUAdapterInfo = stub([("vendor", @core.any("old"))]).cast()
   assert_eq(without.subgroupMinSize(), None)
   assert_eq(without.subgroupMaxSize(), None)
 }
@@ -548,13 +562,13 @@ test "adapter info reports subgroup sizes only when present" {
 ///|
 test "gpu() reports absence rather than throwing off-browser" {
   // Node has no navigator.gpu; this must be None, not a crash.
-  assert_eq(gpu() is None, true)
+  assert_eq(@webgpu.gpu() is None, true)
 }
 
 ///|
 test "GPUSupportedFeatures::has delegates to the underlying set" {
   let spy = make_spy()
-  let features : GPUSupportedFeatures = spy.cast()
+  let features : @webgpu.GPUSupportedFeatures = spy.cast()
   let _ = features.has("timestamp-query")
   inspect(
     spy_calls(spy),

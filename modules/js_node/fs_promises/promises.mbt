@@ -13,14 +13,14 @@ extern "js" fn ffi_rename(path : String, dest : String) -> @core.Promise[Unit] =
 
 ///|
 #module("node:fs/promises")
-extern "js" fn ffi_chmod(path : String, mode : Int) -> @core.Promise[Unit] = "chmod"
+extern "js" fn ffi_chmod(path : String, mode : Int32) -> @core.Promise[Unit] = "chmod"
 
 ///|
 #module("node:fs/promises")
 extern "js" fn ffi_chown(
   path : String,
-  uid : Int,
-  gid : Int,
+  uid : Int32,
+  gid : Int32,
 ) -> @core.Promise[Unit] = "chown"
 
 ///|
@@ -37,7 +37,7 @@ extern "js" fn ffi_copyFile(src : String, dest : String) -> @core.Promise[Unit] 
 
 ///|
 #module("node:fs/promises")
-extern "js" fn ffi_readdir(path : String) -> @core.Promise[Array[String]] = "readdir"
+extern "js" fn ffi_readdir(path : String) -> @core.Promise[FixedArray[String]] = "readdir"
 
 ///|
 #module("node:fs/promises")
@@ -64,7 +64,7 @@ pub fn Stat::isDirectory(self : Self) -> Bool {
 }
 
 ///|
-pub fn Stat::size(self : Self) -> Int {
+pub fn Stat::size(self : Self) -> Int32 {
   self.as_any()._get("size").cast()
 }
 
@@ -106,7 +106,7 @@ pub fn glob(
   let fs = fs_promises_module()
   // exclude can be either an array of patterns or a function
   let exclude_opt : @core.Any? = match (exclude, exclude_fn) {
-    (Some(arr), _) => Some(@core.identity(arr |> @core.any))
+    (Some(arr), _) => Some(@core.any(FixedArray::from_array(arr[:])))
     (None, Some(f)) => Some(@core.identity(f |> @core.from_fn1))
     (None, None) => None
   }
@@ -158,7 +158,7 @@ pub fn glob_with_filetype(
   let fs = fs_promises_module()
   // exclude can be either an array of patterns or a function
   let exclude_opt : @core.Any? = match (exclude, exclude_fn) {
-    (Some(arr), _) => Some(@core.identity(arr |> @core.any))
+    (Some(arr), _) => Some(@core.any(FixedArray::from_array(arr[:])))
     (None, Some(f)) => Some(@core.identity(f |> @core.from_fn1))
     (None, None) => None
   }
@@ -193,7 +193,7 @@ pub async fn open(path : String) -> FileHandle {
 
 ///|
 #alias(read_file)
-pub async fn readFile(path : String, encoding? : String = "utf-8") -> String {
+pub async fn readFile(path : String, encoding~ : String = "utf-8") -> String {
   let fs = fs_promises_module()
   let promise : @core.Promise[String] = fs
     ._call("readFile", [path |> @core.any, encoding |> @core.any])
@@ -206,7 +206,7 @@ pub async fn readFile(path : String, encoding? : String = "utf-8") -> String {
 /// JS: fs.promises.readFile(path, encoding)
 pub async fn read_file_as_string(
   path : String,
-  encoding? : String = "utf8",
+  encoding~ : String = "utf8",
 ) -> String {
   let fs = fs_promises_module()
   let promise : @core.Promise[String] = fs
@@ -231,10 +231,10 @@ pub async fn read_file_as_buffer(path : String) -> @buffer.Buffer {
 pub async fn writeFile(
   path : String,
   content : String,
-  encoding? : String = "utf-8",
-  mode? : Int = 0o666,
-  flag? : String = "w",
-  flush? : Bool = false,
+  encoding~ : String = "utf-8",
+  mode~ : Int32 = 0o666,
+  flag~ : String = "w",
+  flush~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   let fs = fs_promises_module()
@@ -301,13 +301,13 @@ pub async fn cp(path : String, dest : String, recursive? : Bool) -> Unit {
 
 ///|
 /// Change file permissions
-pub async fn chmod(path : String, mode : Int) -> Unit {
+pub async fn chmod(path : String, mode : Int32) -> Unit {
   ffi_chmod(path, mode).wait()
 }
 
 ///|
 /// Change file owner
-pub async fn chown(path : String, uid : Int, gid : Int) -> Unit {
+pub async fn chown(path : String, uid : Int32, gid : Int32) -> Unit {
   ffi_chown(path, uid, gid).wait()
 }
 
@@ -343,7 +343,7 @@ pub async fn realpath(path : String) -> String {
 
 ///|
 /// Truncate file
-pub async fn truncate(path : String, len? : Int) -> Unit {
+pub async fn truncate(path : String, len? : Int32) -> Unit {
   let fs = fs_promises_module()
   let promise : @core.Promise[Unit] = match len {
     Some(l) => fs._call("truncate", [path |> @core.any, l |> @core.any]).cast()
@@ -369,7 +369,7 @@ pub async fn rmdir(path : String, recursive? : Bool) -> Unit {
 
 ///|
 /// Check file access
-pub async fn access(path : String, mode? : Int) -> Unit {
+pub async fn access(path : String, mode? : Int32) -> Unit {
   let fs = fs_promises_module()
   let promise : @core.Promise[Unit] = match mode {
     Some(m) => fs._call("access", [path |> @core.any, m |> @core.any]).cast()
@@ -412,7 +412,7 @@ pub async fn copyFile(src : String, dest : String) -> Unit {
 ///|
 /// Read directory contents
 pub async fn readdir(path : String) -> Array[String] {
-  ffi_readdir(path).wait()
+  ffi_readdir(path).wait().iter().to_array()
 }
 
 ///|

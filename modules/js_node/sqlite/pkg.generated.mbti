@@ -8,107 +8,107 @@ import {
 }
 
 // Values
-pub fn backup(DatabaseSync, String, rate? : Int, source? : String, target? : String, progress? : (BackupProgress) -> Unit) -> Unit
+pub fn backup(DatabaseSync, String, rate? : Int32, source? : String, target? : String, progress? : (BackupProgress) -> Unit) -> Unit
 
-pub fn sqlite_alter_table() -> Int
+pub fn sqlite_alter_table() -> Int32
 
-pub fn sqlite_analyze() -> Int
+pub fn sqlite_analyze() -> Int32
 
-pub fn sqlite_attach() -> Int
+pub fn sqlite_attach() -> Int32
 
-pub fn sqlite_changeset_abort() -> Int
+pub fn sqlite_changeset_abort() -> Int32
 
-pub fn sqlite_changeset_conflict() -> Int
+pub fn sqlite_changeset_conflict() -> Int32
 
-pub fn sqlite_changeset_data() -> Int
+pub fn sqlite_changeset_data() -> Int32
 
-pub fn sqlite_changeset_foreign_key() -> Int
+pub fn sqlite_changeset_foreign_key() -> Int32
 
-pub fn sqlite_changeset_notfound() -> Int
+pub fn sqlite_changeset_notfound() -> Int32
 
-pub fn sqlite_changeset_omit() -> Int
+pub fn sqlite_changeset_omit() -> Int32
 
-pub fn sqlite_changeset_replace() -> Int
+pub fn sqlite_changeset_replace() -> Int32
 
-pub fn sqlite_copy() -> Int
+pub fn sqlite_copy() -> Int32
 
-pub fn sqlite_create_index() -> Int
+pub fn sqlite_create_index() -> Int32
 
-pub fn sqlite_create_table() -> Int
+pub fn sqlite_create_table() -> Int32
 
-pub fn sqlite_create_temp_index() -> Int
+pub fn sqlite_create_temp_index() -> Int32
 
-pub fn sqlite_create_temp_table() -> Int
+pub fn sqlite_create_temp_table() -> Int32
 
-pub fn sqlite_create_temp_trigger() -> Int
+pub fn sqlite_create_temp_trigger() -> Int32
 
-pub fn sqlite_create_temp_view() -> Int
+pub fn sqlite_create_temp_view() -> Int32
 
-pub fn sqlite_create_trigger() -> Int
+pub fn sqlite_create_trigger() -> Int32
 
-pub fn sqlite_create_view() -> Int
+pub fn sqlite_create_view() -> Int32
 
-pub fn sqlite_create_vtable() -> Int
+pub fn sqlite_create_vtable() -> Int32
 
-pub fn sqlite_delete() -> Int
+pub fn sqlite_delete() -> Int32
 
-pub fn sqlite_deny() -> Int
+pub fn sqlite_deny() -> Int32
 
-pub fn sqlite_detach() -> Int
+pub fn sqlite_detach() -> Int32
 
-pub fn sqlite_drop_index() -> Int
+pub fn sqlite_drop_index() -> Int32
 
-pub fn sqlite_drop_table() -> Int
+pub fn sqlite_drop_table() -> Int32
 
-pub fn sqlite_drop_temp_index() -> Int
+pub fn sqlite_drop_temp_index() -> Int32
 
-pub fn sqlite_drop_temp_table() -> Int
+pub fn sqlite_drop_temp_table() -> Int32
 
-pub fn sqlite_drop_temp_trigger() -> Int
+pub fn sqlite_drop_temp_trigger() -> Int32
 
-pub fn sqlite_drop_temp_view() -> Int
+pub fn sqlite_drop_temp_view() -> Int32
 
-pub fn sqlite_drop_trigger() -> Int
+pub fn sqlite_drop_trigger() -> Int32
 
-pub fn sqlite_drop_view() -> Int
+pub fn sqlite_drop_view() -> Int32
 
-pub fn sqlite_drop_vtable() -> Int
+pub fn sqlite_drop_vtable() -> Int32
 
-pub fn sqlite_function() -> Int
+pub fn sqlite_function() -> Int32
 
-pub fn sqlite_ignore() -> Int
+pub fn sqlite_ignore() -> Int32
 
-pub fn sqlite_insert() -> Int
+pub fn sqlite_insert() -> Int32
 
-pub fn sqlite_ok() -> Int
+pub fn sqlite_ok() -> Int32
 
-pub fn sqlite_pragma() -> Int
+pub fn sqlite_pragma() -> Int32
 
-pub fn sqlite_read() -> Int
+pub fn sqlite_read() -> Int32
 
-pub fn sqlite_recursive() -> Int
+pub fn sqlite_recursive() -> Int32
 
-pub fn sqlite_reindex() -> Int
+pub fn sqlite_reindex() -> Int32
 
-pub fn sqlite_savepoint() -> Int
+pub fn sqlite_savepoint() -> Int32
 
-pub fn sqlite_select() -> Int
+pub fn sqlite_select() -> Int32
 
-pub fn sqlite_transaction() -> Int
+pub fn sqlite_transaction() -> Int32
 
-pub fn sqlite_update() -> Int
+pub fn sqlite_update() -> Int32
 
 // Errors
 
 // Types and methods
 pub(all) struct BackupProgress {
-  remainingPages : Int
-  totalPages : Int
+  remainingPages : Int32
+  totalPages : Int32
 }
 
 #external
 pub type DatabaseSync
-pub fn DatabaseSync::DatabaseSync(String, open? : Bool, readOnly? : Bool, enableForeignKeyConstraints? : Bool, allowExtension? : Bool, timeout? : Int, readBigInts? : Bool, returnArrays? : Bool, allowBareNamedParameters? : Bool, allowUnknownNamedParameters? : Bool, defensive? : Bool) -> Self
+pub fn DatabaseSync::DatabaseSync(String, open? : Bool, readOnly? : Bool, enableForeignKeyConstraints? : Bool, allowExtension? : Bool, timeout? : Int32, readBigInts? : Bool, returnArrays? : Bool, allowBareNamedParameters? : Bool, allowUnknownNamedParameters? : Bool, defensive? : Bool) -> Self
 pub fn[T, U] DatabaseSync::aggregate(Self, String, deterministic? : Bool, directOnly? : Bool, useBigIntArguments? : Bool, varargs? : Bool, start? : U, step? : (T, U) -> T, inverse? : (T, U) -> T, result? : (T) -> @js_core.Any) -> Unit
 #alias(apply_changeset)
 pub fn DatabaseSync::applyChangeset(Self, @arraybuffer.Uint8Array, filter? : (@js_core.Any) -> Bool, onConflict? : (@js_core.Any?, @js_core.Any) -> Bool) -> Bool
@@ -116,7 +116,7 @@ pub fn DatabaseSync::close(Self) -> Unit
 #alias(create_session)
 pub fn DatabaseSync::createSession(Self, table? : String, db? : String) -> Session
 #alias(create_tag_store)
-pub fn DatabaseSync::createTagStore(Self, max_size? : Int) -> SQLTagStore
+pub fn DatabaseSync::createTagStore(Self, max_size? : Int32) -> SQLTagStore
 #alias(enable_load_extension)
 pub fn DatabaseSync::enableLoadExtension(Self, Bool) -> Unit
 pub fn DatabaseSync::exec(Self, String) -> Unit
@@ -129,18 +129,18 @@ pub fn DatabaseSync::isTransaction(Self) -> Bool
 pub fn DatabaseSync::loadExtension(Self, String) -> Unit
 pub fn DatabaseSync::location(Self, db_name? : String) -> String?
 #deprecated
-pub fn DatabaseSync::new(String, open? : Bool, readOnly? : Bool, enableForeignKeyConstraints? : Bool, allowExtension? : Bool, timeout? : Int, readBigInts? : Bool, returnArrays? : Bool, allowBareNamedParameters? : Bool, allowUnknownNamedParameters? : Bool, defensive? : Bool) -> Self
+pub fn DatabaseSync::new(String, open? : Bool, readOnly? : Bool, enableForeignKeyConstraints? : Bool, allowExtension? : Bool, timeout? : Int32, readBigInts? : Bool, returnArrays? : Bool, allowBareNamedParameters? : Bool, allowUnknownNamedParameters? : Bool, defensive? : Bool) -> Self
 pub fn DatabaseSync::open(Self) -> Unit
 pub fn DatabaseSync::prepare(Self, String) -> StatementSync
 #alias(set_authorizer)
-pub fn DatabaseSync::setAuthorizer(Self, (Int, String?, String?, String?, String?) -> Int) -> Unit
+pub fn DatabaseSync::setAuthorizer(Self, (Int32, String?, String?, String?, String?) -> Int32) -> Unit
 
 #external
 pub type SQLTagStore
-pub fn SQLTagStore::capacity(Self) -> Int
+pub fn SQLTagStore::capacity(Self) -> Int32
 pub fn SQLTagStore::clear(Self) -> Unit
 pub fn SQLTagStore::db(Self) -> DatabaseSync
-pub fn SQLTagStore::size(Self) -> Int
+pub fn SQLTagStore::size(Self) -> Int32
 
 #external
 pub type Session
@@ -149,8 +149,8 @@ pub fn Session::close(Self) -> Unit
 pub fn Session::patchset(Self) -> @arraybuffer.Uint8Array
 
 pub(all) struct StatementResultingChanges {
-  changes : Int
-  lastInsertRowid : Int
+  changes : Int32
+  lastInsertRowid : Int32
 }
 pub impl Show for StatementResultingChanges
 

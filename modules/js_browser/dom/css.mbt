@@ -7,7 +7,7 @@
 /// https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration
 pub(all) struct CSSStyleDeclaration {
   mut cssText : String
-  length : Int
+  length : Int32
   parentRule : CSSRule?
 }
 
@@ -113,7 +113,7 @@ pub fn CSSRule::parent_stylesheet(self : Self) -> CSSStyleSheet? {
 
 ///|
 /// Returns the rule type
-pub fn CSSRule::rule_type(self : Self) -> Int {
+pub fn CSSRule::rule_type(self : Self) -> Int32 {
   self.as_any()._get("type").cast()
 }
 
@@ -136,7 +136,7 @@ pub fn CSSStyleSheet::cssRules(self : Self) -> @core.Any {
 ///|
 /// Inserts a CSS rule
 /// https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/insertRule
-pub fn CSSStyleSheet::insertRule(self : Self, rule : String) -> Int {
+pub fn CSSStyleSheet::insertRule(self : Self, rule : String) -> Int32 {
   self.as_any()._call("insertRule", [@core.any(rule)]).cast()
 }
 
@@ -145,15 +145,15 @@ pub fn CSSStyleSheet::insertRule(self : Self, rule : String) -> Int {
 pub fn CSSStyleSheet::insertRuleAt(
   self : Self,
   rule : String,
-  index : Int,
-) -> Int {
+  index : Int32,
+) -> Int32 {
   self.as_any()._call("insertRule", [@core.any(rule), @core.any(index)]).cast()
 }
 
 ///|
 /// Deletes a CSS rule at index
 /// https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/deleteRule
-pub fn CSSStyleSheet::deleteRule(self : Self, index : Int) -> Unit {
+pub fn CSSStyleSheet::deleteRule(self : Self, index : Int32) -> Unit {
   self.as_any()._call("deleteRule", [@core.any(index)]) |> ignore
 }
 

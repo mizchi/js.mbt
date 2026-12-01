@@ -11,7 +11,7 @@ extern "js" fn ffi_lookup(
 pub fn lookup(
   hostname : String,
   callback : (@core.Any?, @core.Any) -> Unit,
-  family? : Int,
+  family? : Int32,
   all? : Bool,
   order? : String,
 ) -> Unit {

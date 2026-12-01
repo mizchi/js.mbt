@@ -46,19 +46,19 @@ pub fn isNaN(@js_core.Any) -> Bool
 pub fn parseFloat(String) -> Double?
 
 #alias(parse_int)
-pub fn parseInt(String, radix? : Int) -> Int?
+pub fn parseInt(String, radix? : Int32) -> Int32?
 
 pub fn queueMicrotask(() -> Unit) -> Unit
 
 pub fn queue_microtask(() -> Unit) -> Unit
 
-pub fn setInterval(() -> Unit, Int) -> Timer
+pub fn setInterval(() -> Unit, Int32) -> Timer
 
-pub fn setTimeout(() -> Unit, Int) -> Timer
+pub fn setTimeout(() -> Unit, Int32) -> Timer
 
-pub fn set_interval(() -> Unit, Int) -> Timer
+pub fn set_interval(() -> Unit, Int32) -> Timer
 
-pub fn set_timeout(() -> Unit, Int) -> Timer
+pub fn set_timeout(() -> Unit, Int32) -> Timer
 
 #alias(structured_clone)
 pub fn structuredClone(@js_core.Any) -> @js_core.Any

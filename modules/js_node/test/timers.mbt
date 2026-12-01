@@ -21,11 +21,11 @@ pub fn mock_timers() -> MockTimers {
 pub fn MockTimers::enable(
   self : MockTimers,
   apis? : Array[String],
-  now? : Int,
+  now? : Int32,
 ) -> Unit {
   let options = @core.new_object()
   if apis is Some(apis) {
-    options._set("apis", @core.any(apis))
+    options._set("apis", @core.any(FixedArray::from_array(apis[:])))
   }
   if now is Some(now) {
     options._set("now", now |> @core.any)
@@ -36,7 +36,7 @@ pub fn MockTimers::enable(
 ///|
 /// Advance mocked time by milliseconds
 /// mock.timers.tick(milliseconds)
-pub fn MockTimers::tick(self : MockTimers, milliseconds : Int) -> Unit {
+pub fn MockTimers::tick(self : MockTimers, milliseconds : Int32) -> Unit {
   self.as_any()._call("tick", [@core.any(milliseconds)]) |> ignore
 }
 
@@ -57,6 +57,6 @@ pub fn MockTimers::reset(self : MockTimers) -> Unit {
 ///|
 /// Set absolute time
 /// mock.timers.setTime(milliseconds)
-pub fn MockTimers::setTime(self : MockTimers, milliseconds : Int) -> Unit {
+pub fn MockTimers::setTime(self : MockTimers, milliseconds : Int32) -> Unit {
   self.as_any()._call("setTime", [@core.any(milliseconds)]) |> ignore
 }

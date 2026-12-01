@@ -48,7 +48,7 @@ pub fn GPUCanvasContext::configure(
   self : GPUCanvasContext,
   device : GPUDevice,
   format : String,
-  usage? : Int,
+  usage? : Int32,
   view_formats? : Array[String],
   color_space? : String,
   alpha_mode? : String,
@@ -62,7 +62,8 @@ pub fn GPUCanvasContext::configure(
     None => ()
   }
   match view_formats {
-    Some(f) => config._set("viewFormats", @core.any(f))
+    Some(f) =>
+      config._set("viewFormats", @core.any(FixedArray::from_array(f[:])))
     None => ()
   }
   match color_space {

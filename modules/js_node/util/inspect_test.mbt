@@ -3,7 +3,7 @@ test "util:inspect" {
   let obj = @core.from_entries([
     ("xxx", @core.any("------------------------")),
     ("a", @core.any(1)),
-    ("b", @core.any([1, 2, 3])),
+    ("b", @core.any(([1, 2, 3] : FixedArray[Int32]))),
     ("c", @core.from_entries([("d", @core.any("hello"))])),
   ])
   let s = @util.inspect(

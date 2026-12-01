@@ -67,7 +67,7 @@ pub fn ReadableStream::pipeThrough(
 }
 
 ///|
-extern "js" fn ffi_array_get(arr : @core.Any, index : Int) -> @core.Any =
+extern "js" fn ffi_array_get(arr : @core.Any, index : Int32) -> @core.Any =
   #|(arr, i) => arr[i]
 
 ///|

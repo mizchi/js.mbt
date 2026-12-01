@@ -7,18 +7,18 @@ import {
 }
 
 // Values
-pub fn clear_line(@stream.Writable, Int) -> Bool
+pub fn clear_line(@stream.Writable, Int32) -> Bool
 
 pub fn clear_screen_down(@stream.Writable) -> Bool
 
 #alias(create_interface)
-pub fn createInterface(@stream.Readable, output? : @stream.Writable, completer? : (String) -> (Array[String], String), terminal? : Bool, history_size? : Int, prompt? : String, cr_lf_delay? : Int, remove_history_duplicates? : Bool, escape_code_timeout? : Int, tab_size? : Int) -> Interface
+pub fn createInterface(@stream.Readable, output? : @stream.Writable, completer? : (String) -> (Array[String], String), terminal? : Bool, history_size? : Int32, prompt? : String, cr_lf_delay? : Int32, remove_history_duplicates? : Bool, escape_code_timeout? : Int32, tab_size? : Int32) -> Interface
 
-pub fn cursor_to(@stream.Writable, Int, Int?) -> Bool
+pub fn cursor_to(@stream.Writable, Int32, Int32?) -> Bool
 
 pub fn emit_keypress_events(@stream.Readable, Interface?) -> Unit
 
-pub fn move_cursor(@stream.Writable, Int, Int) -> Bool
+pub fn move_cursor(@stream.Writable, Int32, Int32) -> Bool
 
 // Errors
 
@@ -26,7 +26,7 @@ pub fn move_cursor(@stream.Writable, Int, Int) -> Bool
 pub type Interface
 pub fn Interface::add_to_history(Self, String) -> Unit
 pub fn Interface::close(Self) -> Unit
-pub fn Interface::get_cursor_pos(Self) -> (Int, Int)
+pub fn Interface::get_cursor_pos(Self) -> (Int32, Int32)
 pub fn Interface::on_close(Self, () -> Unit) -> Self
 pub fn Interface::on_history(Self, (Array[String]) -> Unit) -> Self
 pub fn Interface::on_line(Self, (String) -> Unit) -> Self

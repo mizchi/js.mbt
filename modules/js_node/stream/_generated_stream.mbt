@@ -43,7 +43,7 @@ pub fn Stream::eventNames(self : Self) -> Array[String] {
 
 ///|
 /// Inherited from EventEmitter
-pub fn Stream::listenerCount(self : Self, eventName : String) -> Int {
+pub fn Stream::listenerCount(self : Self, eventName : String) -> Int32 {
   self.as_event_emitter().listenerCount(eventName)
 }
 

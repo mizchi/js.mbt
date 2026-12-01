@@ -8,8 +8,8 @@
 pub fn Script::new(
   code : String,
   filename? : String,
-  lineOffset? : Int,
-  columnOffset? : Int,
+  lineOffset? : Int32,
+  columnOffset? : Int32,
   cachedData? : @buffer.Buffer,
   produceCachedData? : Bool,
 ) -> Script {

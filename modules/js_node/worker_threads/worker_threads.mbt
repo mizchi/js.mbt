@@ -97,7 +97,7 @@ pub extern "js" fn Worker::ref_(self : Worker) -> Unit =
 
 ///|
 /// Get the threadId of the worker
-pub extern "js" fn Worker::threadId(self : Worker) -> Int =
+pub extern "js" fn Worker::threadId(self : Worker) -> Int32 =
   #|(self) => self.threadId
 
 ///|
@@ -191,5 +191,5 @@ pub fn workerData() -> @core.Any? {
 ///|
 /// Get the thread ID of the current thread
 /// https://nodejs.org/api/worker_threads.html#workerthreadid
-pub extern "js" fn threadId() -> Int =
+pub extern "js" fn threadId() -> Int32 =
   #|() => require("node:worker_threads").threadId

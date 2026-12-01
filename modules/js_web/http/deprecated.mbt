@@ -7,7 +7,7 @@
 #deprecated("use `Response(..)` instead")
 pub fn Response::new(
   body? : String,
-  status? : Int,
+  status? : Int32,
   statusText? : String,
   headers? : @core.Any,
 ) -> Response {
@@ -18,7 +18,7 @@ pub fn Response::new(
 /// Deprecated alias for the `RequestInit(..)` constructor.
 #deprecated("use `RequestInit(..)` instead")
 pub fn RequestInit::new(
-  http_method? : String = "GET",
+  http_method~ : String = "GET",
   headers? : Headers,
   body? : @core.Any,
   mode? : String,
@@ -68,7 +68,7 @@ pub fn Request::new_with_init(url : String, init : RequestInit) -> Request {
 #deprecated("use `Response::from_body_init(..)` instead")
 pub fn Response::new_with_body(
   body? : @core.Any,
-  status? : Int,
+  status? : Int32,
   statusText? : String,
   headers? : @core.Any,
 ) -> Response {

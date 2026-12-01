@@ -12,7 +12,7 @@ pub extern "js" fn Math::random() -> Double =
 
 ///|
 /// JS: Math.floor(x)
-pub extern "js" fn Math::floor(x : Double) -> Int =
+pub extern "js" fn Math::floor(x : Double) -> Int32 =
   #| (x) => Math.floor(x)
 
 ///|
@@ -62,12 +62,12 @@ pub extern "js" fn Math::min(values : FixedArray[Double]) -> Double =
 
 ///|
 /// JS: Math.round(x)
-pub extern "js" fn Math::round(x : Double) -> Int =
+pub extern "js" fn Math::round(x : Double) -> Int32 =
   #| (x) => Math.round(x)
 
 ///|
 /// JS: Math.ceil(x)
-pub extern "js" fn Math::ceil(x : Double) -> Int =
+pub extern "js" fn Math::ceil(x : Double) -> Int32 =
   #| (x) => Math.ceil(x)
 
 ///|
@@ -211,12 +211,12 @@ pub extern "js" fn Math::expm1(x : Double) -> Double =
 
 ///|
 /// JS: Math.clz32(x) - Count leading zeros in 32-bit binary
-pub extern "js" fn Math::clz32(x : Int) -> Int =
+pub extern "js" fn Math::clz32(x : Int32) -> Int32 =
   #| (x) => Math.clz32(x)
 
 ///|
 /// JS: Math.imul(a, b) - 32-bit integer multiplication
-pub extern "js" fn Math::imul(a : Int, b : Int) -> Int =
+pub extern "js" fn Math::imul(a : Int32, b : Int32) -> Int32 =
   #| (a, b) => Math.imul(a, b)
 
 ///|

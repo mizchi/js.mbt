@@ -6,7 +6,7 @@ test "HTMLTextAreaElement - create and access value" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let textarea : HTMLTextAreaElement = doc.createElement("textarea")
+  let textarea : @dom.HTMLTextAreaElement = doc.createElement("textarea")
     |> @core.identity
 
   // Read initial value
@@ -24,7 +24,7 @@ test "HTMLTextAreaElement - placeholder property" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let textarea : HTMLTextAreaElement = doc.createElement("textarea")
+  let textarea : @dom.HTMLTextAreaElement = doc.createElement("textarea")
     |> @core.identity
 
   // Set placeholder
@@ -39,7 +39,7 @@ test "HTMLTextAreaElement - disabled property" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let textarea : HTMLTextAreaElement = doc.createElement("textarea")
+  let textarea : @dom.HTMLTextAreaElement = doc.createElement("textarea")
     |> @core.identity
 
   // Check initial state
@@ -57,7 +57,7 @@ test "HTMLTextAreaElement - rows and cols" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let textarea : HTMLTextAreaElement = doc.createElement("textarea")
+  let textarea : @dom.HTMLTextAreaElement = doc.createElement("textarea")
     |> @core.identity
 
   // Set rows and cols
@@ -74,7 +74,8 @@ test "HTMLInputElement - create and access value" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let input : HTMLInputElement = doc.createElement("input") |> @core.identity
+  let input : @dom.HTMLInputElement = doc.createElement("input")
+    |> @core.identity
 
   // Read initial value
   input.value |> inspect(content="")
@@ -91,7 +92,8 @@ test "HTMLInputElement - checked property" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let input : HTMLInputElement = doc.createElement("input") |> @core.identity
+  let input : @dom.HTMLInputElement = doc.createElement("input")
+    |> @core.identity
   input.setType("checkbox")
 
   // Check initial state
@@ -109,7 +111,8 @@ test "HTMLInputElement - disabled property" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let input : HTMLInputElement = doc.createElement("input") |> @core.identity
+  let input : @dom.HTMLInputElement = doc.createElement("input")
+    |> @core.identity
 
   // Set disabled
   input.disabled = true
@@ -123,7 +126,8 @@ test "HTMLInputElement - placeholder property" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let input : HTMLInputElement = doc.createElement("input") |> @core.identity
+  let input : @dom.HTMLInputElement = doc.createElement("input")
+    |> @core.identity
 
   // Set placeholder
   input.placeholder = "Enter your name"
@@ -137,7 +141,8 @@ test "HTMLCanvasElement - width and height properties" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let canvas : HTMLCanvasElement = doc.createElement("canvas") |> @core.identity
+  let canvas : @dom.HTMLCanvasElement = doc.createElement("canvas")
+    |> @core.identity
 
   // Set width and height
   canvas.width = 800
@@ -153,7 +158,8 @@ test "HTMLCanvasElement - default dimensions" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let canvas : HTMLCanvasElement = doc.createElement("canvas") |> @core.identity
+  let canvas : @dom.HTMLCanvasElement = doc.createElement("canvas")
+    |> @core.identity
 
   // Check default dimensions (300x150 per HTML spec)
   canvas.width |> inspect(content="300")
@@ -165,7 +171,8 @@ test "HTMLIFrameElement - src and sandbox properties" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let iframe : HTMLIFrameElement = doc.createElement("iframe") |> @core.identity
+  let iframe : @dom.HTMLIFrameElement = doc.createElement("iframe")
+    |> @core.identity
 
   // Set src and sandbox
   iframe.src = "https://example.com"
@@ -182,7 +189,8 @@ test "HTMLIFrameElement - width and height properties" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let iframe : HTMLIFrameElement = doc.createElement("iframe") |> @core.identity
+  let iframe : @dom.HTMLIFrameElement = doc.createElement("iframe")
+    |> @core.identity
 
   // Set width and height as strings
   iframe.width = "640"
@@ -198,7 +206,8 @@ test "HTMLIFrameElement - name property" {
   let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
-  let iframe : HTMLIFrameElement = doc.createElement("iframe") |> @core.identity
+  let iframe : @dom.HTMLIFrameElement = doc.createElement("iframe")
+    |> @core.identity
 
   // Set name
   iframe.name = "myFrame"

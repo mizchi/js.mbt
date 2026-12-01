@@ -1,6 +1,6 @@
 ///|
 extern "js" fn ffi_stream_promises_pipeline(
-  streams : @core.Any,
+  streams : FixedArray[@core.Any],
 ) -> @core.Promise[@stream.Stream] =
   #| async (streams) => {
   #|   const { pipeline } = await import('node:stream/promises');
@@ -13,7 +13,7 @@ extern "js" fn ffi_stream_promises_finished(stream : @core.Any) -> @core.Any = "
 
 ///|
 pub async fn pipeline(streams : Array[@core.Any]) -> @stream.Stream {
-  ffi_stream_promises_pipeline(@core.identity(streams)).wait()
+  ffi_stream_promises_pipeline(FixedArray::from_array(streams[:])).wait()
 }
 
 ///|

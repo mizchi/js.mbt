@@ -2,7 +2,7 @@
 /// Storage represents the Web Storage API (localStorage/sessionStorage)
 /// https://developer.mozilla.org/en-US/docs/Web/API/Storage
 pub(all) struct Storage {
-  length : Int
+  length : Int32
 }
 
 ///|
@@ -56,7 +56,7 @@ pub fn Storage::clear(self : Storage) -> Unit {
 ///|
 /// Returns the key at the specified index
 /// https://developer.mozilla.org/en-US/docs/Web/API/Storage/key
-pub fn Storage::key(self : Storage, index : Int) -> String? {
+pub fn Storage::key(self : Storage, index : Int32) -> String? {
   let result = self.as_any()._call("key", [@core.any(index)])
   if @core.is_nullish(result) {
     None

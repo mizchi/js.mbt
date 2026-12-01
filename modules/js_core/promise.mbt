@@ -4,14 +4,24 @@
 // pub type Promise[T]
 
 ///|
-/// MoonBit builtin %async.suspend
+/// Suspend the current Core async task until a callback completes it.
 pub async fn[T, E : Error] suspend(
   f : ((T) -> Unit, (E) -> Unit) -> Unit,
-) -> T raise E = "%async.suspend"
+) -> T raise E {
+  let resolver : PromiseResolvers[Result[T, E]] = Promise::withResolvers()
+  f(value => resolver.resolve(Ok(value)), error => resolver.resolve(Err(error)))
+  let promise : @js_async.Promise[Result[T, E]] = identity(resolver.promise)
+  match (try! promise.wait()) {
+    Ok(value) => value
+    Err(error) => raise error
+  }
+}
 
 ///|
-/// MoonBit builtin %async.run
-pub fn run_async(f : async () -> Unit noraise) -> Unit = "%async.run"
+/// Start a standalone Core async task.
+pub fn run_async(f : async () -> Unit noraise) -> Unit {
+  ignore(@js_async.Promise::from_async(async fn() { f() }))
+}
 
 ///| Types
 
@@ -69,7 +79,7 @@ pub fn[T] Promise::to_any(self : Promise[T]) -> Any = "%identity"
 /// JS: new Promise((resolve, reject) => { ... })
 /// Create a Promise from an async executor function with resolve/reject callbacks.
 /// ```moonbit no-check
-/// let p : Promise[Int] = Promise(async fn(resolve, _reject) {
+/// let p : Promise[Int32] = Promise(async fn(resolve, _reject) {
 ///   let result = some_async_operation()
 ///   resolve(result)
 /// })
@@ -90,7 +100,7 @@ pub fn[A] Promise::Promise(
 ///|
 /// Convert an async function to a Promise.
 /// ```moonbit no-check
-/// let p : Promise[Int] = from_async(async fn() {
+/// let p : Promise[Int32] = from_async(async fn() {
 ///   let result = some_async_operation()
 ///   result
 /// })
@@ -147,15 +157,30 @@ pub fn[A] Promise::finally_(self : Self[A], f : () -> Unit) -> Self[A] {
 }
 
 ///|
+extern "js" fn ffi_is_moonbit_error(reason : Any) -> Bool =
+  #| (reason) => typeof reason?.$tag === "number"
+
+///|
+extern "js" fn ffi_rejection_message(reason : Any) -> String =
+  #| (reason) => {
+  #|   try { return typeof reason?.message === "string" ? reason.message : String(reason); }
+  #|   catch { return "JavaScript promise rejected"; }
+  #| }
+
+///|
 /// JS: await promise
 /// Waits for the Promise to be resolved or rejected.
 pub async fn[T] Promise::wait(self : Self[T]) -> T {
   suspend((ok, err) => {
-    self
-    .to_any()
-    ._call("then", [any(from_fn1(ok))])
-    ._call("catch", [any(from_fn1(err))])
-    |> ignore
+    let reject = from_fn1(reason => {
+      let error : Error = if ffi_is_moonbit_error(reason) {
+        identity(reason)
+      } else {
+        JsError(ffi_rejection_message(reason))
+      }
+      err(error)
+    })
+    self.to_any()._call("then", [any(from_fn1(ok)), any(reject)]) |> ignore
   })
 }
 
@@ -169,7 +194,10 @@ pub async fn[T] Promise::wait(self : Self[T]) -> T {
 /// ]).wait()
 /// ```
 pub fn[A] Promise::all(promises : Array[Promise[A]]) -> Promise[Array[A]] {
-  ffi_promise_all(FixedArray::from_array(promises[:]) |> identity) |> identity
+  let promise : Promise[FixedArray[A]] = identity(
+    ffi_promise_all(FixedArray::from_array(promises[:]) |> identity),
+  )
+  promise.then(values => Promise::resolve(values.iter().to_array()))
 }
 
 ///|
@@ -229,7 +257,23 @@ pub fn[T] SettledResult::to_any(self : SettledResult[T]) -> Any = "%identity"
 pub fn[A] Promise::allSettled(
   promises : Array[Promise[A]],
 ) -> Promise[Array[SettledResult[A]]] {
-  ffi_promise_all(FixedArray::from_array(promises[:]) |> identity) |> identity
+  let settled = promises.map(promise => {
+    let to_result : Promise[SettledResult[A]] = promise.then(value => {
+      Promise::resolve({
+        status: "fulfilled",
+        value: Some(value),
+        reason: identity(null()),
+      })
+    })
+    to_result.catch_(reason => {
+      Promise::resolve({
+        status: "rejected",
+        value: None,
+        reason: identity(reason),
+      })
+    })
+  })
+  Promise::all(settled)
 }
 
 ///|
@@ -321,11 +365,11 @@ pub fn[A, B, C, R] promisify3(
 
 ///|
 /// Sleep for given milliseconds
-extern "js" fn ffi_sleep(ms : Int) -> Promise[Unit] =
+extern "js" fn ffi_sleep(ms : Int32) -> Promise[Unit] =
   #| (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 ///|
-pub async fn sleep(ms : Int) -> Unit noraise {
+pub async fn sleep(ms : Int32) -> Unit noraise {
   ffi_sleep(ms).wait() catch {
     _ => panic()
   }

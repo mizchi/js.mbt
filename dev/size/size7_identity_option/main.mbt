@@ -36,7 +36,7 @@ fn main {
   }
 
   // Test with number
-  let count : Int? = identity_option(obj["count"])
+  let count : Int32? = identity_option(obj["count"])
   match count {
     Some(c) => console_log(@core.any("count: " + c.to_string()))
     None => console_log(@core.any("count is null"))

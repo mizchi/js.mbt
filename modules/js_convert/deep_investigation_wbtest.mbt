@@ -32,7 +32,7 @@ priv enum TestColor {
   Red
   Green
   Blue
-  Rgb(Int, Int, Int)
+  Rgb(Int32, Int32, Int32)
 }
 
 ///|
@@ -95,13 +95,13 @@ test "Deep: enum unit variant - no enumerable metadata on instance" {
 
 ///|
 priv enum TestShape {
-  Circle(radius~ : Int)
-  Rectangle(width~ : Int, height~ : Int)
+  Circle(radius~ : Int32)
+  Rectangle(width~ : Int32, height~ : Int32)
 }
 
 ///|
 /// Helper to suppress unused_constructor warnings
-fn test_shape_area(s : TestShape) -> Int {
+fn test_shape_area(s : TestShape) -> Int32 {
   match s {
     Circle(radius~) => radius * radius
     Rectangle(width~, height~) => width * height
@@ -136,14 +136,14 @@ test "Deep: enum struct variant (labeled fields) - labels NOT preserved in JS" {
   assert_true(@core.is_undefined(radius_val))
 
   // Must use positional access
-  let val : Int = @core.identity(v["_0"])
+  let val : Int32 = @core.identity(v["_0"])
   assert_eq(val, 10)
 }
 
 ///|
 test "Deep: Result - only constructor.name distinguishes Ok/Err" {
-  let ok_val : Result[Int, String] = Ok(42)
-  let err_val : Result[Int, String] = Err("error")
+  let ok_val : Result[Int32, String] = Ok(42)
+  let err_val : Result[Int32, String] = Err("error")
   let ok_any : @core.Any = @core.any(ok_val)
   let err_any : @core.Any = @core.any(err_val)
 
@@ -172,10 +172,10 @@ test "Deep: Result - only constructor.name distinguishes Ok/Err" {
 
 ///|
 /// Newtype is unwrapped in JS (zero-cost abstraction)
-priv struct TestUserId(Int)
+priv struct TestUserId(Int32)
 
 ///|
-fn test_user_id_value(id : TestUserId) -> Int {
+fn test_user_id_value(id : TestUserId) -> Int32 {
   match id {
     TestUserId(v) => v
   }
@@ -219,7 +219,7 @@ test "Deep: Bytes is Uint8Array" {
 
 ///|
 test "Deep: Map has internal structure" {
-  let map : Map[String, Int] = { "a": 1, "b": 2 }
+  let map : Map[String, Int32] = { "a": 1, "b": 2 }
   let v : @core.Any = @core.any(map)
   inspect(@core.typeof_(v), content="object")
   let own_props = get_own_property_names(v)
@@ -241,8 +241,8 @@ test "Deep: Map has internal structure" {
 }
 
 ///|
-test "Deep: Array is native JS Array" {
-  let arr : Array[Int] = [1, 2, 3]
+test "Deep: FixedArray is native JS Array" {
+  let arr : FixedArray[Int32] = [1, 2, 3]
   let v : @core.Any = @core.any(arr)
   inspect(@core.typeof_(v), content="object")
   assert_true(@core.is_array(v))
@@ -252,21 +252,22 @@ test "Deep: Array is native JS Array" {
 
 ///|
 test "Deep: function is callable" {
-  let f = fn(x : Int) -> Int { x * 2 }
+  let f = fn(x : Int32) -> Int32 { x * 2 }
   let v : @core.Any = @core.any(f)
   inspect(@core.typeof_(v), content="function")
 
   // Can call directly
   let result = v._invoke([@core.any(5)])
-  let r : Int = @core.identity(result)
+  let r : Int32 = @core.identity(result)
   assert_eq(r, 10)
 }
 
 ///|
+#derive(Eq)
 priv struct TestPoint {
-  x : Int
-  y : Int
-} derive(Eq)
+  x : Int32
+  y : Int32
+}
 
 ///|
 test "Deep: struct JSON roundtrip" {
@@ -284,7 +285,7 @@ test "Deep: primitive JSON roundtrip" {
   let str_val = "hello"
   let bool_val = true
   let float_val = 3.14
-  let int_back : Int = @core.identity(
+  let int_back : Int32 = @core.identity(
     json_parse(@core.json_stringify(@core.any(int_val))),
   )
   let str_back : String = @core.identity(

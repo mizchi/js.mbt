@@ -31,7 +31,7 @@ extern "js" fn get_valid_callback() -> @core.Any =
 ///|
 test "Nullish[T]::to_option with null value" {
   let obj = create_object_with_null_field()
-  let field : @core.Nullish[Int] = obj["value"].cast()
+  let field : @core.Nullish[Int32] = obj["value"].cast()
   let opt = field.to_option()
   // null should become None
   assert_true(opt is None)
@@ -40,7 +40,7 @@ test "Nullish[T]::to_option with null value" {
 ///|
 test "Nullish[T]::to_option with undefined value" {
   let obj = create_object_with_undefined_field()
-  let field : @core.Nullish[Int] = obj["value"].cast()
+  let field : @core.Nullish[Int32] = obj["value"].cast()
   let opt = field.to_option()
   // undefined should become None
   assert_true(opt is None)
@@ -49,7 +49,7 @@ test "Nullish[T]::to_option with undefined value" {
 ///|
 test "Nullish[T]::to_option with actual value" {
   let obj = create_object_with_value()
-  let field : @core.Nullish[Int] = obj["value"].cast()
+  let field : @core.Nullish[Int32] = obj["value"].cast()
   let opt = field.to_option()
   // actual value should become Some
   assert_true(opt is Some(_))
@@ -62,7 +62,7 @@ test "Nullish[T]::to_option with actual value" {
 ///|
 test "Nullish[T]::to_option with missing field (undefined)" {
   let obj = create_object_with_missing_field()
-  let field : @core.Nullish[Int] = obj["value"].cast()
+  let field : @core.Nullish[Int32] = obj["value"].cast()
   let opt = field.to_option()
   // missing field (undefined) should become None
   assert_true(opt is None)
@@ -73,7 +73,7 @@ test "Nullish[T]::to_option with missing field (undefined)" {
 ///|
 test "@core.Nullable[T]::to_option with null value" {
   let obj = create_object_with_null_field()
-  let field : @core.Nullable[Int] = obj["value"].cast()
+  let field : @core.Nullable[Int32] = obj["value"].cast()
   let opt = field.to_option()
   // null should become None
   assert_true(opt is None)
@@ -100,7 +100,7 @@ test "Nullable[T]::to_option with undefined value" {
 ///|
 test "Nullable[T]::to_option with actual value" {
   let obj = create_object_with_value()
-  let field : @core.Nullable[Int] = obj["value"].cast()
+  let field : @core.Nullable[Int32] = obj["value"].cast()
   let opt = field.to_option()
   // actual value should become Some
   assert_true(opt is Some(_))
@@ -144,7 +144,7 @@ test "null callback with Nullable[T]" {
 
 ///|
 priv struct MyStruct {
-  foo : @core.Nullish[Int]
+  foo : @core.Nullish[Int32]
 }
 
 ///|
@@ -196,7 +196,7 @@ test "struct field Nullish[Int] with value - should be Some(123)" {
 
 ///|
 priv struct MyStructNullable {
-  bar : @core.Nullable[Int]
+  bar : @core.Nullable[Int32]
 }
 
 // ============================================================================
@@ -206,7 +206,7 @@ priv struct MyStructNullable {
 
 ///|
 priv struct Inner {
-  x : Int
+  x : Int32
   y : String
 }
 
@@ -266,7 +266,7 @@ test "nested struct - inner is undefined" {
 
 ///|
 priv struct Level3 {
-  value : Int
+  value : Int32
 }
 
 ///|
@@ -339,7 +339,7 @@ priv struct Container[T] {
 ///|
 priv struct NullishContainer[T] {
   data : @core.Nullish[T]
-  id : Int
+  id : Int32
 }
 
 ///|
@@ -356,14 +356,14 @@ extern "js" fn create_container_nested() -> @core.Any =
 
 ///|
 priv struct Point {
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
 }
 
 ///|
 test "generic struct Container[Int]" {
   let js_obj = create_container_int()
-  let c : Container[Int] = js_obj.cast()
+  let c : Container[Int32] = js_obj.cast()
   assert_eq(c.value, 100)
   assert_eq(c.label, "int-container")
 }
@@ -406,7 +406,7 @@ extern "js" fn create_nullish_container_with_null_nested() -> @core.Any =
 ///|
 test "generic struct NullishContainer[Int] with value" {
   let js_obj = create_nullish_container_with_value()
-  let c : NullishContainer[Int] = js_obj.cast()
+  let c : NullishContainer[Int32] = js_obj.cast()
   assert_eq(c.id, 1)
   match c.data.to_option() {
     Some(v) => assert_eq(v, 42)
@@ -417,7 +417,7 @@ test "generic struct NullishContainer[Int] with value" {
 ///|
 test "generic struct NullishContainer[Int] with null" {
   let js_obj = create_nullish_container_with_null()
-  let c : NullishContainer[Int] = js_obj.cast()
+  let c : NullishContainer[Int32] = js_obj.cast()
   assert_eq(c.id, 2)
   assert_true(c.data.to_option() is None)
 }
@@ -473,7 +473,7 @@ extern "js" fn create_pair_both_null() -> @core.Any =
 ///|
 test "generic struct Pair[Int, String] - both present" {
   let js_obj = create_pair_both_present()
-  let p : Pair[Int, String] = js_obj.cast()
+  let p : Pair[Int32, String] = js_obj.cast()
   match (p.first.to_option(), p.second.to_option()) {
     (Some(a), Some(b)) => {
       assert_eq(a, 123)
@@ -486,7 +486,7 @@ test "generic struct Pair[Int, String] - both present" {
 ///|
 test "generic struct Pair[Int, String] - first null" {
   let js_obj = create_pair_first_null()
-  let p : Pair[Int, String] = js_obj.cast()
+  let p : Pair[Int32, String] = js_obj.cast()
   assert_true(p.first.to_option() is None)
   match p.second.to_option() {
     Some(b) => assert_eq(b, "abc")
@@ -497,7 +497,7 @@ test "generic struct Pair[Int, String] - first null" {
 ///|
 test "generic struct Pair[Int, String] - second null" {
   let js_obj = create_pair_second_null()
-  let p : Pair[Int, String] = js_obj.cast()
+  let p : Pair[Int32, String] = js_obj.cast()
   match p.first.to_option() {
     Some(a) => assert_eq(a, 123)
     None => assert_true(false)
@@ -508,7 +508,7 @@ test "generic struct Pair[Int, String] - second null" {
 ///|
 test "generic struct Pair[Int, String] - both null" {
   let js_obj = create_pair_both_null()
-  let p : Pair[Int, String] = js_obj.cast()
+  let p : Pair[Int32, String] = js_obj.cast()
   assert_true(p.first.to_option() is None)
   assert_true(p.second.to_option() is None)
 }

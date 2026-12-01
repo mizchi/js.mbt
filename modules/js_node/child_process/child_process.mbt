@@ -26,7 +26,7 @@ pub fn ChildProcess::as_event_emitter(
 
 ///|
 /// Get pid
-pub fn ChildProcess::pid(self : ChildProcess) -> Int {
+pub fn ChildProcess::pid(self : ChildProcess) -> Int32 {
   self.as_any()["pid"].cast()
 }
 
@@ -38,7 +38,7 @@ pub fn ChildProcess::killed(self : ChildProcess) -> Bool {
 
 ///|
 /// Get exitCode
-pub fn ChildProcess::exitCode(self : ChildProcess) -> Int {
+pub fn ChildProcess::exitCode(self : ChildProcess) -> Int32 {
   self.as_any()["exitCode"].cast()
 }
 
@@ -205,7 +205,7 @@ pub fn spawn(
   cwd? : String,
   env? : @core.Any,
   shell? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   signal? : @js_async.AbortSignal,
 ) -> ChildProcess {
   let options = @core.new_object()
@@ -239,8 +239,8 @@ pub fn exec(
   cwd? : String,
   env? : @core.Any,
   shell? : String,
-  timeout? : Int,
-  max_buffer? : Int,
+  timeout? : Int32,
+  max_buffer? : Int32,
   signal? : @js_async.AbortSignal,
 ) -> ChildProcess {
   let options = @core.new_object()
@@ -275,8 +275,8 @@ pub fn execFile(
   callback : (@core.Nullish[@error.JsError], String, String) -> Unit,
   cwd? : String,
   env? : @core.Any,
-  timeout? : Int,
-  max_buffer? : Int,
+  timeout? : Int32,
+  max_buffer? : Int32,
   signal? : @js_async.AbortSignal,
 ) -> ChildProcess {
   let options = @core.new_object()
@@ -312,7 +312,7 @@ pub fn fork(
   cwd? : String,
   env? : @core.Any,
   silent? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   signal? : @js_async.AbortSignal,
 ) -> ChildProcess {
   let options = @core.new_object()
@@ -349,13 +349,13 @@ pub fn SpawnSyncResult::as_any(self : SpawnSyncResult) -> @core.Any = "%identity
 
 ///|
 /// Get pid
-pub fn SpawnSyncResult::pid(self : SpawnSyncResult) -> Int {
+pub fn SpawnSyncResult::pid(self : SpawnSyncResult) -> Int32 {
   self.as_any()["pid"].cast()
 }
 
 ///|
 /// Get status
-pub fn SpawnSyncResult::status(self : SpawnSyncResult) -> Int? {
+pub fn SpawnSyncResult::status(self : SpawnSyncResult) -> Int32? {
   let v = self.as_any()["status"]
   if @core.is_nullish(v) {
     None
@@ -407,7 +407,7 @@ pub fn spawnSync(
   cwd? : String,
   env? : @core.Any,
   shell? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   input? : String,
   stdio? : String,
 ) -> SpawnSyncResult raise @core.ThrowError {
@@ -463,8 +463,8 @@ pub fn execSync(
   cwd? : String,
   env? : @core.Any,
   shell? : String,
-  timeout? : Int,
-  maxBuffer? : Int,
+  timeout? : Int32,
+  maxBuffer? : Int32,
   input? : String,
   encoding? : String,
   stdio? : String,
@@ -506,8 +506,8 @@ pub fn execFileSync(
   args? : Array[String],
   cwd? : String,
   env? : @core.Any,
-  timeout? : Int,
-  maxBuffer? : Int,
+  timeout? : Int32,
+  maxBuffer? : Int32,
   input? : String,
   encoding? : String,
 ) -> String raise @core.ThrowError {

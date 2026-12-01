@@ -90,7 +90,11 @@ pub fn create_server(
 
 ///|
 /// Start listening on the specified port
-pub fn Server::listen(self : Server, port : Int, callback : () -> Unit) -> Unit {
+pub fn Server::listen(
+  self : Server,
+  port : Int32,
+  callback : () -> Unit,
+) -> Unit {
   let cb : @core.Any = @core.identity(callback)
   self.as_any()._call("listen", [@core.any(port), cb]) |> ignore
 }
@@ -115,7 +119,7 @@ extern "js" fn ffi_connect(
 ///|
 /// Connect to a TLS server
 pub fn connect(
-  port : Int,
+  port : Int32,
   host : String,
   callback : () -> Unit,
   servername? : String,

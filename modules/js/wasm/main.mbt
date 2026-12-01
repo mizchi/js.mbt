@@ -638,7 +638,7 @@ pub fn test_to_any() -> String {
   let results = @core.new_object()
 
   // Test Int -> Any via ToAny trait
-  let int_val : Int = 42
+  let int_val : Int32 = 42
   results["int_value"] = @core.ToAny::to_any(int_val)
 
   // Test Double -> Any
@@ -654,7 +654,7 @@ pub fn test_to_any() -> String {
   results["string_value"] = @core.ToAny::to_any(str_val)
 
   // Test with arithmetic
-  let sum : Int = 10 + 20
+  let sum : Int32 = 10 + 20
   results["sum"] = @core.ToAny::to_any(sum)
 
   // Test Array[Any] -> Any

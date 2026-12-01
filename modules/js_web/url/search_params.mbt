@@ -1,6 +1,6 @@
 ///|
 pub(all) struct URLSearchParams {
-  size : Int
+  size : Int32
 }
 
 ///|
@@ -27,7 +27,9 @@ pub fn URLSearchParams::getAll(
   self : URLSearchParams,
   name : String,
 ) -> Array[String] {
-  self.as_any()._call("getAll", [@core.any(name)]).cast()
+  Array::from_fixed_array(
+    self.as_any()._call("getAll", [@core.any(name)]).cast(),
+  )
 }
 
 ///|

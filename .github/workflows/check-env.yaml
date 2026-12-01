@@ -44,10 +44,8 @@ jobs:
         run: |
           moon version --all
 
-      - name: install module dependencies
-        run: |
-          moon update
-          moon install
+      - name: Update MoonBit registry index
+        run: moon update
 
       - name: moon build
         run: moon build --target js --release

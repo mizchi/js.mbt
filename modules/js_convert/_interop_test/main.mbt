@@ -9,7 +9,7 @@ priv enum Color {
   Red
   Green
   Blue
-  Rgb(Int, Int, Int)
+  Rgb(Int32, Int32, Int32)
 }
 
 ///|
@@ -20,15 +20,15 @@ pub fn setup_interop_test() -> Unit {
   // Result serialization
   g._set(
     "mbt_serialize_ok",
-    @core.any(fn(v : Int) -> @core.Any {
-      let result : Result[Int, String] = Ok(v)
+    @core.any(fn(v : Int32) -> @core.Any {
+      let result : Result[Int32, String] = Ok(v)
       @convert.serialize_result(result)
     }),
   )
   g._set(
     "mbt_serialize_err",
     @core.any(fn(e : String) -> @core.Any {
-      let result : Result[Int, String] = Err(e)
+      let result : Result[Int32, String] = Err(e)
       @convert.serialize_result(result)
     }),
   )
@@ -37,7 +37,7 @@ pub fn setup_interop_test() -> Unit {
   g._set(
     "mbt_deserialize_result",
     @core.any(fn(v : @core.Any) -> @core.Any {
-      let result : Result[Int, String] = @convert.deserialize_result(v)
+      let result : Result[Int32, String] = @convert.deserialize_result(v)
       // Return as object with type info
       let obj = @core.new_object()
       match result {
@@ -57,15 +57,15 @@ pub fn setup_interop_test() -> Unit {
   // Raw Result (not serialized) for isOk/isErr test
   g._set(
     "mbt_create_ok",
-    @core.any(fn(v : Int) -> @core.Any {
-      let result : Result[Int, String] = Ok(v)
+    @core.any(fn(v : Int32) -> @core.Any {
+      let result : Result[Int32, String] = Ok(v)
       @core.any(result)
     }),
   )
   g._set(
     "mbt_create_err",
     @core.any(fn(e : String) -> @core.Any {
-      let result : Result[Int, String] = Err(e)
+      let result : Result[Int32, String] = Err(e)
       @core.any(result)
     }),
   )
@@ -73,12 +73,12 @@ pub fn setup_interop_test() -> Unit {
   // Option serialization
   g._set(
     "mbt_serialize_some",
-    @core.any(fn(v : Int) -> @core.Any { @convert.serialize_option(Some(v)) }),
+    @core.any(fn(v : Int32) -> @core.Any { @convert.serialize_option(Some(v)) }),
   )
   g._set(
     "mbt_serialize_none",
     @core.any(fn() -> @core.Any {
-      let none : Int? = None
+      let none : Int32? = None
       @convert.serialize_option(none)
     }),
   )
@@ -87,7 +87,7 @@ pub fn setup_interop_test() -> Unit {
   g._set(
     "mbt_deserialize_option",
     @core.any(fn(v : @core.Any) -> @core.Any {
-      let opt : Int? = @convert.deserialize_option(v)
+      let opt : Int32? = @convert.deserialize_option(v)
       match opt {
         Some(val) => @core.any(val)
         None => @core.undefined()
@@ -110,7 +110,7 @@ pub fn setup_interop_test() -> Unit {
   )
   g._set(
     "mbt_serialize_enum_tuple",
-    @core.any(fn(r : Int, g : Int, b : Int) -> @core.Any {
+    @core.any(fn(r : Int32, g : Int32, b : Int32) -> @core.Any {
       serialize_color(Rgb(r, g, b))
     }),
   )
@@ -121,7 +121,7 @@ pub fn setup_interop_test() -> Unit {
   // Need explicit type annotation for generic functions
   g._set(
     "mbt_unwrap_ok",
-    @core.any(fn(v : @core.Any) -> Int { @convert.unwrap_ok(v) }),
+    @core.any(fn(v : @core.Any) -> Int32 { @convert.unwrap_ok(v) }),
   )
   g._set(
     "mbt_unwrap_err",
@@ -148,7 +148,7 @@ fn serialize_color(color : Color) -> @core.Any {
     Rgb(r, g, b) => {
       obj["_tag"] = @core.any(3)
       obj["_name"] = @core.any("Rgb")
-      obj["_args"] = @core.any([r, g, b])
+      obj["_args"] = @core.any(([r, g, b] : FixedArray[Int32]))
     }
   }
   obj

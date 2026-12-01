@@ -64,7 +64,7 @@ pub fn Event::defaultPrevented(self : Event) -> Bool {
 /// PointerEvent represents a pointer event
 /// https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent
 pub(all) struct PointerEvent {
-  pointerId : Int
+  pointerId : Int32
   width : Double
   height : Double
   pressure : Double
@@ -145,8 +145,8 @@ pub(all) struct MouseEvent {
   pageY : Double
   movementX : Double
   movementY : Double
-  button : Int
-  buttons : Int
+  button : Int32
+  buttons : Int32
   ctrlKey : Bool
   shiftKey : Bool
   altKey : Bool
@@ -220,14 +220,14 @@ pub fn MouseEvent::relatedTarget(self : Self) -> Element? {
 pub(all) struct KeyboardEvent {
   key : String
   code : String
-  keyCode : Int
-  which : Int
+  keyCode : Int32
+  which : Int32
   ctrlKey : Bool
   altKey : Bool
   shiftKey : Bool
   metaKey : Bool
   repeat : Bool
-  location : Int
+  location : Int32
   isComposing : Bool
 }
 
@@ -577,7 +577,7 @@ pub(all) struct WheelEvent {
   deltaX : Double
   deltaY : Double
   deltaZ : Double
-  deltaMode : Int
+  deltaMode : Int32
 }
 
 ///|
@@ -703,7 +703,7 @@ pub fn TouchEvent::defaultPrevented(self : TouchEvent) -> Bool {
 /// Touch represents a single touch point
 /// https://developer.mozilla.org/en-US/docs/Web/API/Touch
 pub(all) struct Touch {
-  identifier : Int
+  identifier : Int32
   clientX : Double
   clientY : Double
   screenX : Double

@@ -4,7 +4,7 @@
 
 ///|
 test "Uint8Array can call inherited methods directly" {
-  let arr = Uint8Array::from_array([1, 2, 3, 4, 5])
+  let arr = @arraybuffer.Uint8Array::from_array([1, 2, 3, 4, 5])
 
   // length メソッドをキャストなしで呼べる
   inspect(arr.length(), content="5")

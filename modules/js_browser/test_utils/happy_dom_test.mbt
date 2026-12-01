@@ -1,6 +1,6 @@
 ///|
 test "HappyWindow - create and get document" {
-  let window = create_happy_window()
+  let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
@@ -9,7 +9,7 @@ test "HappyWindow - create and get document" {
 
 ///|
 test "HappyWindow - innerText works (unlike jsdom)" {
-  let window = create_happy_window()
+  let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
@@ -21,7 +21,7 @@ test "HappyWindow - innerText works (unlike jsdom)" {
 
 ///|
 test "HappyWindow - createElement and appendChild" {
-  let window = create_happy_window()
+  let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
   let parent = doc.createElement("div")
@@ -33,7 +33,7 @@ test "HappyWindow - createElement and appendChild" {
 
 ///|
 test "HappyWindow - querySelector" {
-  let window = create_happy_window()
+  let window = @test_utils.create_happy_window()
   defer window.close()
   let doc = window.document()
   let container = doc.createElement("div")

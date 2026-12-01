@@ -11,7 +11,7 @@ pub fn Document::cast_from_event_target(value : @event.EventTarget) -> Document 
 
 ///|
 /// Inherited from Node
-pub fn Document::nodeType(self : Self) -> Int {
+pub fn Document::nodeType(self : Self) -> Int32 {
   self.as_node().nodeType()
 }
 
@@ -131,7 +131,7 @@ pub fn Document::moveBefore(
 
 ///|
 /// Inherited from Node
-pub fn Document::compareDocumentPosition(self : Self, other : Node) -> Int {
+pub fn Document::compareDocumentPosition(self : Self, other : Node) -> Int32 {
   self.as_node().compareDocumentPosition(other)
 }
 
@@ -190,9 +190,9 @@ pub fn Document::addEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -207,9 +207,9 @@ pub fn Document::on(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
-  once? : Bool = false,
-  passive? : Bool = false,
+  capture~ : Bool = false,
+  once~ : Bool = false,
+  passive~ : Bool = false,
   signal? : @js_async.AbortSignal,
 ) -> Unit {
   self
@@ -225,7 +225,7 @@ pub fn Document::removeEventListener(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self
   .as_node()
@@ -239,7 +239,7 @@ pub fn Document::off(
   self : Self,
   event_type : String,
   handler : (@core.Any) -> Unit,
-  capture? : Bool = false,
+  capture~ : Bool = false,
 ) -> Unit {
   self.as_node().as_event_target().off(event_type, handler, capture~)
 }

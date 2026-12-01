@@ -8,7 +8,10 @@ extern "js" fn get_console() -> @core.Any =
 
 ///|
 /// JS: new Promise((resolve) => setTimeout(() => resolve(value), ms))
-extern "js" fn delay_string(ms : Int, value : String) -> @core.Promise[String] =
+extern "js" fn delay_string(
+  ms : Int32,
+  value : String,
+) -> @core.Promise[String] =
   #| (ms, value) => new Promise(r => setTimeout(() => r(value), ms))
 
 ///|

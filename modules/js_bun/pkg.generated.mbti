@@ -28,26 +28,26 @@ pub fn Bun::cwd(Self) -> String
 pub fn Bun::env(Self) -> @js_core.Any
 pub fn Bun::env_get(Self, String) -> String?
 pub fn Bun::escapeHTML(Self, String) -> String
-pub fn Bun::exit(Self, code? : Int) -> Unit
+pub fn Bun::exit(Self, code? : Int32) -> Unit
 pub async fn Bun::file_arrayBuffer(Self, String) -> @arraybuffer.ArrayBuffer
 pub async fn Bun::file_text(Self, String) -> String
 pub fn Bun::hash_(Self, @js_core.Any, algorithm? : String) -> @js_core.Any
 pub fn Bun::main_(Self) -> String
-pub fn Bun::nanoseconds(Self) -> Int
+pub fn Bun::nanoseconds(Self) -> Int32
 pub async fn Bun::password_hash(Self, String) -> String
 pub async fn Bun::password_verify(Self, String, String) -> Bool
 pub fn Bun::peek(Self, @js_core.Any) -> @js_core.Any
 pub fn Bun::revision(Self) -> String
-pub fn Bun::serve(Self, port? : Int, hostname? : String, @js_core.Any) -> Server
-pub async fn Bun::sleep(Self, Int) -> Unit
+pub fn Bun::serve(Self, port? : Int32, hostname? : String, @js_core.Any) -> Server
+pub async fn Bun::sleep(Self, Int32) -> Unit
 pub fn Bun::spawn(Self, SpawnOptions) -> Subprocess
 pub fn Bun::spawnSync(Self, SpawnOptions) -> @js_core.Any
-pub fn Bun::stringWidth(Self, String) -> Int
+pub fn Bun::stringWidth(Self, String) -> Int32
 pub fn[E : Show + Error] Bun::test_(Self, String, (TestContext) -> Unit raise E) -> Unit
 pub fn Bun::test_async(Self, String, async (TestContext) -> Unit) -> Unit
 pub fn Bun::version(Self) -> String
 pub fn Bun::which(Self, String) -> String?
-pub async fn Bun::write(Self, String, @js_core.Any) -> Int
+pub async fn Bun::write(Self, String, @js_core.Any) -> Int32
 
 #external
 pub type CryptoHasher
@@ -85,7 +85,7 @@ pub fn Glob::scan(Self, cwd? : String) -> @js_core.Any
 pub type Server
 pub fn Server::as_any(Self) -> @js_core.Any
 pub fn Server::hostname(Self) -> String
-pub fn Server::port(Self) -> Int
+pub fn Server::port(Self) -> Int32
 pub fn Server::stop(Self) -> Unit
 
 pub struct SpawnOptions {
@@ -103,10 +103,10 @@ pub fn SpawnOptions::new(Array[String]) -> Self
 #external
 pub type Subprocess
 pub fn Subprocess::as_any(Self) -> @js_core.Any
-pub fn Subprocess::exitCode(Self) -> Int?
-pub async fn Subprocess::exited(Self) -> Int
-pub fn Subprocess::kill(Self, signal? : Int) -> Unit
-pub fn Subprocess::pid(Self) -> Int
+pub fn Subprocess::exitCode(Self) -> Int32?
+pub async fn Subprocess::exited(Self) -> Int32
+pub fn Subprocess::kill(Self, signal? : Int32) -> Unit
+pub fn Subprocess::pid(Self) -> Int32
 pub fn Subprocess::stderr(Self) -> @js_core.Any
 pub fn Subprocess::stdin(Self) -> @js_core.Any
 pub fn Subprocess::stdout(Self) -> @js_core.Any

@@ -7,8 +7,8 @@
 #deprecated("use `ShadowRootInit(..)` instead")
 pub fn ShadowRootInit::new(
   mode : String,
-  delegatesFocus? : Bool = false,
-  slotAssignment? : String = "named",
+  delegatesFocus~ : Bool = false,
+  slotAssignment~ : String = "named",
 ) -> ShadowRootInit {
   ShadowRootInit(mode, delegatesFocus~, slotAssignment~)
 }

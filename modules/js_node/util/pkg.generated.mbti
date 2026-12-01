@@ -6,7 +6,7 @@ import {
 }
 
 // Values
-pub fn inspect(@js_core.Any, depth? : Int, colors? : Bool, compact? : Bool, sorted? : Bool, breakLength? : Int, maxArrayLength? : Int, maxStringLength? : Int) -> String
+pub fn inspect(@js_core.Any, depth? : Int32, colors? : Bool, compact? : Bool, sorted? : Bool, breakLength? : Int32, maxArrayLength? : Int32, maxStringLength? : Int32) -> String
 
 #alias(parse_args)
 pub fn parseArgs(args~ : Array[String], options~ : Array[ParseArgsOption], allow_positionals? : Bool) -> ParseArgsResult

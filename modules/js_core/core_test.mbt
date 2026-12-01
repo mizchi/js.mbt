@@ -55,9 +55,9 @@ test "invoke" {
 ///|
 test "any and cast - Int" {
   // Int -> Any -> Int (zero-cost conversion)
-  let n : Int = 42
+  let n : Int32 = 42
   let js_val : @core.Any = @core.any(n)
-  let back : Int = js_val.cast()
+  let back : Int32 = js_val.cast()
   assert_eq(back, 42)
 }
 
@@ -94,7 +94,7 @@ test "parseInt with any" {
   let global = @core.global_this()
   let parse_int = global["parseInt"]
   let result = parse_int._invoke([@core.any("123")])
-  let n : Int = result.cast()
+  let n : Int32 = result.cast()
   assert_eq(n, 123)
 }
 
@@ -153,7 +153,7 @@ test "try_sync - success" {
   let result = @core.try_sync(succeeding_op) catch {
     JsError(_) => @core.any(-1)
   }
-  let n : Int = result.cast()
+  let n : Int32 = result.cast()
   assert_eq(n, 42)
 }
 
@@ -205,7 +205,7 @@ test "export_sync - success" {
   })
   let ok : Bool = result["ok"].cast()
   assert_eq(ok, true)
-  let value : Int = result["value"].cast()
+  let value : Int32 = result["value"].cast()
   assert_eq(value, 123)
 }
 
@@ -278,7 +278,7 @@ test "new - create Date" {
   let global = @core.global_this()
   let date = @core.new(global["Date"], [@core.any(0)]) // Unix epoch
   assert_true(@core.instanceof_(date, global["Date"]))
-  let time : Int = date._call("getTime", []).cast()
+  let time : Int32 = date._call("getTime", []).cast()
   assert_eq(time, 0)
 }
 
@@ -338,8 +338,8 @@ test "from_entries" {
 }
 
 ///|
-test "from_array" {
-  let arr = [1, 2, 3, 4, 5]
+test "FixedArray interops with JavaScript arrays" {
+  let arr : FixedArray[Int32] = [1, 2, 3, 4, 5]
   let val = @core.any(arr)
   assert_true(@core.is_array(val))
   assert_eq(@core.identity(val._get("0")), 1)
@@ -358,7 +358,7 @@ test "from_fn0 converts 0-arg function to Js" {
 
 ///|
 test "from_fn1 converts 1-arg function to Js" {
-  let double = fn(x : Int) -> Int { x * 2 }
+  let double = fn(x : Int32) -> Int32 { x * 2 }
   let js_double : @core.Any = @core.from_fn1(double)
   assert_eq(@core.typeof_(js_double), "function")
   let result = js_double._invoke([@core.any(5)])
@@ -367,7 +367,7 @@ test "from_fn1 converts 1-arg function to Js" {
 
 ///|
 test "from_fn3 converts 3-arg function to Js" {
-  let add3 = fn(a : Int, b : Int, c : Int) -> Int { a + b + c }
+  let add3 = fn(a : Int32, b : Int32, c : Int32) -> Int32 { a + b + c }
   let js_add3 : @core.Any = @core.from_fn3(add3)
   assert_eq(@core.typeof_(js_add3), "function")
   let result = js_add3._invoke([@core.any(1), @core.any(2), @core.any(3)])
@@ -382,7 +382,7 @@ extern "js" fn create_null() -> @core.Any =
   #|() => null
 
 ///|
-extern "js" fn create_value(v : Int) -> @core.Any =
+extern "js" fn create_value(v : Int32) -> @core.Any =
   #|(v) => v
 
 ///|
@@ -390,12 +390,12 @@ extern "js" fn create_undefined() -> @core.Any =
   #|() => undefined
 
 ///|
-extern "js" fn create_object_with_value_field(v : Int) -> @core.Any =
+extern "js" fn create_object_with_value_field(v : Int32) -> @core.Any =
   #|(v) => ({ value: v })
 
 ///|
 test "@core.Nullable[Int]::to_option() - null value returns None" {
-  let nullable : @core.Nullable[Int] = create_null() |> @core.identity
+  let nullable : @core.Nullable[Int32] = create_null() |> @core.identity
   match nullable.to_option() {
     Some(_) => fail("Expected None for null value")
     None => ()
@@ -404,7 +404,7 @@ test "@core.Nullable[Int]::to_option() - null value returns None" {
 
 ///|
 test "@core.Nullable[Int]::to_option() - actual value returns Some" {
-  let nullable : @core.Nullable[Int] = create_value(42) |> @core.identity
+  let nullable : @core.Nullable[Int32] = create_value(42) |> @core.identity
   match nullable.to_option() {
     Some(v) => assert_eq(v, 42)
     None => fail("Expected Some(42) for actual value")
@@ -413,7 +413,7 @@ test "@core.Nullable[Int]::to_option() - actual value returns Some" {
 
 ///|
 test "@core.Nullable[Int]::to_option() - undefined behavior" {
-  let nullable : @core.Nullable[Int] = create_undefined() |> @core.identity
+  let nullable : @core.Nullable[Int32] = create_undefined() |> @core.identity
   // Note: The actual behavior of undefined with Nullable may vary
   // This test documents the current behavior
   match nullable.to_option() {
@@ -424,19 +424,19 @@ test "@core.Nullable[Int]::to_option() - undefined behavior" {
 
 ///|
 test "@core.Nullable[Int]::is_null() - null returns true" {
-  let nullable : @core.Nullable[Int] = create_null() |> @core.identity
+  let nullable : @core.Nullable[Int32] = create_null() |> @core.identity
   assert_true(nullable.is_null())
 }
 
 ///|
 test "@core.Nullable[Int]::is_null() - value returns false" {
-  let nullable : @core.Nullable[Int] = create_value(42) |> @core.identity
+  let nullable : @core.Nullable[Int32] = create_value(42) |> @core.identity
   assert_false(nullable.is_null())
 }
 
 ///|
 test "@core.Nullable[Int]::is_null() - undefined behavior" {
-  let nullable : @core.Nullable[Int] = create_undefined() |> @core.identity
+  let nullable : @core.Nullable[Int32] = create_undefined() |> @core.identity
   // The behavior of is_null() with undefined may vary
   // This test documents that we don't make assumptions about it
   let _ = nullable.is_null()
@@ -522,7 +522,7 @@ test "@core.Nullable[Double] - actual value" {
 ///|
 /// Test struct with Nullable field
 pub(all) struct TestRecord {
-  value : @core.Nullable[Int]
+  value : @core.Nullable[Int32]
 }
 
 ///|
@@ -551,7 +551,7 @@ test "struct with Nullable field - actual value" {
 /// Test multiple Nullable fields
 pub(all) struct MultiNullableRecord {
   str_field : @core.Nullable[String]
-  int_field : @core.Nullable[Int]
+  int_field : @core.Nullable[Int32]
   bool_field : @core.Nullable[Bool]
 }
 
@@ -611,7 +611,7 @@ test "multiple Nullable fields - mixed null and non-null" {
 
 ///|
 test "@core.Nullish[Int]::to_option() - null value returns None" {
-  let nullish : @core.Nullish[Int] = create_null() |> @core.identity
+  let nullish : @core.Nullish[Int32] = create_null() |> @core.identity
   match nullish.to_option() {
     Some(_) => fail("Expected None for null value")
     None => ()
@@ -620,7 +620,7 @@ test "@core.Nullish[Int]::to_option() - null value returns None" {
 
 ///|
 test "@core.Nullish[Int]::to_option() - undefined returns None" {
-  let nullish : @core.Nullish[Int] = create_undefined() |> @core.identity
+  let nullish : @core.Nullish[Int32] = create_undefined() |> @core.identity
   match nullish.to_option() {
     Some(_) => fail("Expected None for undefined")
     None => ()
@@ -629,7 +629,7 @@ test "@core.Nullish[Int]::to_option() - undefined returns None" {
 
 ///|
 test "@core.Nullish[Int]::to_option() - actual value returns Some" {
-  let nullish : @core.Nullish[Int] = create_value(42) |> @core.identity
+  let nullish : @core.Nullish[Int32] = create_value(42) |> @core.identity
   match nullish.to_option() {
     Some(v) => assert_eq(v, 42)
     None => fail("Expected Some(42) for actual value")
@@ -753,7 +753,7 @@ test "tag - TemplateStringsArray length" {
   fn check_length(
     strings : @core.TemplateStringsArray,
     _values : Array[@core.Any],
-  ) -> Int {
+  ) -> Int32 {
     strings.length()
   }
   // "a${@0}b${@1}c" has 3 string parts: ["a", "b", "c"]

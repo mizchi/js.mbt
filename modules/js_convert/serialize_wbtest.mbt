@@ -11,57 +11,58 @@ extern "js" fn serialize_json_parse(s : String) -> @core.Any =
 
 ///|
 test "serialize_result: Ok roundtrip" {
-  let original : Result[Int, String] = Ok(42)
+  let original : Result[Int32, String] = Ok(42)
   let serialized = serialize_result(original)
   let json = @core.json_stringify(serialized)
   inspect(json, content="{\"_tag\":\"Ok\",\"_0\":42}")
   let parsed = serialize_json_parse(json)
-  let restored : Result[Int, String] = deserialize_result(parsed)
+  let restored : Result[Int32, String] = deserialize_result(parsed)
   assert_eq(restored, Ok(42))
 }
 
 ///|
 test "serialize_result: Err roundtrip" {
-  let original : Result[Int, String] = Err("error message")
+  let original : Result[Int32, String] = Err("error message")
   let serialized = serialize_result(original)
   let json = @core.json_stringify(serialized)
   inspect(json, content="{\"_tag\":\"Err\",\"_0\":\"error message\"}")
   let parsed = serialize_json_parse(json)
-  let restored : Result[Int, String] = deserialize_result(parsed)
+  let restored : Result[Int32, String] = deserialize_result(parsed)
   assert_eq(restored, Err("error message"))
 }
 
 ///|
 test "serialize_option: Some roundtrip" {
-  let original : Int? = Some(42)
+  let original : Int32? = Some(42)
   let serialized = serialize_option(original)
   let json = @core.json_stringify(serialized)
   inspect(json, content="{\"_some\":true,\"_0\":42}")
   let parsed = serialize_json_parse(json)
-  let restored : Int? = deserialize_option(parsed)
+  let restored : Int32? = deserialize_option(parsed)
   assert_eq(restored, Some(42))
 }
 
 ///|
 test "serialize_option: None roundtrip" {
-  let original : Int? = None
+  let original : Int32? = None
   let serialized = serialize_option(original)
   let json = @core.json_stringify(serialized)
   inspect(json, content="{\"_some\":false}")
   let parsed = serialize_json_parse(json)
-  let restored : Int? = deserialize_option(parsed)
+  let restored : Int32? = deserialize_option(parsed)
   assert_eq(restored, None)
 }
 
 ///|
 /// Serialize an enum with tag preserved
 /// Output: { "_tag": number, "_name": string, "_args": [...] }
+#derive(Eq)
 priv enum SerializeTestColor {
   Red
   Green
   Blue
-  Rgb(Int, Int, Int)
-} derive(Eq)
+  Rgb(Int32, Int32, Int32)
+}
 
 ///|
 fn serialize_color(color : SerializeTestColor) -> @core.Any {
@@ -82,7 +83,7 @@ fn serialize_color(color : SerializeTestColor) -> @core.Any {
     Rgb(r, g, b) => {
       obj["_tag"] = @core.any(3)
       obj["_name"] = @core.any("Rgb")
-      obj["_args"] = @core.any([r, g, b])
+      obj["_args"] = @core.any(([r, g, b] : FixedArray[Int32]))
     }
   }
   obj
@@ -90,13 +91,13 @@ fn serialize_color(color : SerializeTestColor) -> @core.Any {
 
 ///|
 fn deserialize_color(v : @core.Any) -> SerializeTestColor {
-  let tag : Int = @core.identity(v["_tag"])
+  let tag : Int32 = @core.identity(v["_tag"])
   match tag {
     0 => Red
     1 => Green
     2 => Blue
     3 => {
-      let args : Array[Int] = @core.identity(v["_args"])
+      let args : FixedArray[Int32] = @core.identity(v["_args"])
       Rgb(args[0], args[1], args[2])
     }
     _ => Red // fallback
@@ -127,24 +128,27 @@ test "serialize_enum: tuple variant roundtrip" {
 
 ///|
 /// Complex nested structure serialization
+#derive(Eq)
 priv struct ApiResponse {
   success : Bool
   data : Result[UserData, String]
   metadata : Metadata?
-} derive(Eq)
+}
 
 ///|
+#derive(Eq)
 priv struct UserData {
-  id : Int
+  id : Int32
   name : String
   tags : Array[String]
-} derive(Eq)
+}
 
 ///|
+#derive(Eq)
 priv struct Metadata {
   version : String
-  timestamp : Int
-} derive(Eq)
+  timestamp : Int32
+}
 
 ///|
 fn serialize_api_response(resp : ApiResponse) -> @core.Any {
@@ -158,7 +162,7 @@ fn serialize_api_response(resp : ApiResponse) -> @core.Any {
       let user_obj = @core.new_object()
       user_obj["id"] = @core.any(user.id)
       user_obj["name"] = @core.any(user.name)
-      user_obj["tags"] = @core.any(user.tags)
+      user_obj["tags"] = @core.any(FixedArray::from_array(user.tags[:]))
       data_obj["_0"] = user_obj
     }
     Err(e) => {
@@ -194,7 +198,7 @@ fn deserialize_api_response(v : @core.Any) -> ApiResponse {
     Ok(UserData::{
       id: @core.identity(user_v["id"]),
       name: @core.identity(user_v["name"]),
-      tags: @core.identity(user_v["tags"]),
+      tags: Array::from_fixed_array(@core.identity(user_v["tags"])),
     })
   } else {
     Err(@core.identity(data_v["_0"]))
@@ -277,8 +281,8 @@ pub fn[T] unwrap_typed(v : @core.Any) -> T {
 
 ///|
 priv struct SerializeTestPoint {
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
 }
 
 ///|

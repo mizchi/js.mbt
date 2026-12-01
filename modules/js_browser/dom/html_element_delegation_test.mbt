@@ -4,7 +4,7 @@ test "HTMLElement - tagName, append" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
   let span = doc.createElement("span")
 
   // tagName via HTMLElement
@@ -21,7 +21,7 @@ test "HTMLElement - className, id" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // setClassName, className via HTMLElement
   html_elem.setClassName("test-class")
@@ -38,7 +38,7 @@ test "HTMLElement - getAttribute, setAttribute, hasAttribute, removeAttribute" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // setAttribute, getAttribute via HTMLElement
   html_elem.setAttribute("data-test", "value")
@@ -64,7 +64,7 @@ test "HTMLElement - getElementsByTagName, getElementsByClassName, querySelector,
   span2.setClassName("highlight")
   div.appendChild(span1.as_node()) |> ignore
   div.appendChild(span2.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // getElementsByTagName via HTMLElement
   let spans = html_elem.getElementsByTagName("span")
@@ -93,7 +93,7 @@ test "HTMLElement - before, after, prepend, replaceChildren" {
   let span = doc.createElement("span")
   let p = doc.createElement("p")
   body.appendChild(div.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // before via HTMLElement
   html_elem.before([span.as_node()])
@@ -122,7 +122,7 @@ test "HTMLElement - insertAdjacentElement, insertAdjacentHTML, insertAdjacentTex
   let body = doc.body().unwrap()
   let div = doc.createElement("div")
   body.appendChild(div.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // insertAdjacentHTML via HTMLElement
   html_elem.insertAdjacentHTML("afterbegin", "<span>test</span>")
@@ -150,7 +150,7 @@ test "HTMLElement - closest, matches, toggleAttribute" {
   let span = doc.createElement("span")
   div.appendChild(span.as_node()) |> ignore
   body.appendChild(div.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(span)
+  let html_elem = @dom.HTMLElement::cast_from_element(span)
 
   // closest via HTMLElement
   let found = html_elem.closest(".container")
@@ -171,7 +171,7 @@ test "HTMLElement - getAttributeNames, hasAttributes" {
   defer window.close()
   let doc = window.document()
   let div = doc.createElement("div")
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // hasAttributes via HTMLElement - no attributes
   assert_eq(html_elem.hasAttributes(), false)
@@ -195,7 +195,7 @@ test "HTMLElement - setOuterHTML" {
   let div = doc.createElement("div")
   div.setId("to-replace-html")
   body.appendChild(div.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // setOuterHTML via HTMLElement
   html_elem.setOuterHTML("<span id=\"replaced-html\">Content</span>")
@@ -213,7 +213,7 @@ test "HTMLElement - children, childElementCount, firstElementChild, lastElementC
   let p = doc.createElement("p")
   div.appendChild(span.as_node()) |> ignore
   div.appendChild(p.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // children via HTMLElement
   let children = html_elem.children()
@@ -241,8 +241,8 @@ test "HTMLElement - parentElement, nextElementSibling, previousElementSibling" {
   let child2 = doc.createElement("p")
   parent.appendChild(child1.as_node()) |> ignore
   parent.appendChild(child2.as_node()) |> ignore
-  let html_elem1 = HTMLElement::cast_from_element(child1)
-  let html_elem2 = HTMLElement::cast_from_element(child2)
+  let html_elem1 = @dom.HTMLElement::cast_from_element(child1)
+  let html_elem2 = @dom.HTMLElement::cast_from_element(child2)
 
   // parentElement via HTMLElement
   let parent_elem = html_elem1.parentElement()
@@ -266,7 +266,7 @@ test "HTMLElement - Node delegation (nodeType, nodeName, appendChild, childNodes
   let div = doc.createElement("div")
   let span = doc.createElement("span")
   body.appendChild(div.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // nodeType via HTMLElement
   html_elem.nodeType() |> inspect(content="1")
@@ -311,7 +311,7 @@ test "HTMLElement - Node delegation (removeChild, insertBefore, replaceChild, cl
   let span3 = doc.createElement("span")
   div.appendChild(span1.as_node()) |> ignore
   div.appendChild(span2.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // insertBefore via HTMLElement
   html_elem.insertBefore(span3.as_node(), Some(span2.as_node())) |> ignore
@@ -341,7 +341,7 @@ test "HTMLElement - Node delegation (textContent, compareDocumentPosition, getRo
   let body = doc.body().unwrap()
   let div = doc.createElement("div")
   body.appendChild(div.as_node()) |> ignore
-  let html_elem = HTMLElement::cast_from_element(div)
+  let html_elem = @dom.HTMLElement::cast_from_element(div)
 
   // setTextContent, textContent via HTMLElement
   html_elem.setTextContent("Hello")
@@ -365,7 +365,7 @@ test "HTMLElement - Node delegation (isEqualNode, isSameNode, nodeValue, ownerDo
   let doc = window.document()
   let div1 = doc.createElement("div")
   let div2 = doc.createElement("div")
-  let html_elem = HTMLElement::cast_from_element(div1)
+  let html_elem = @dom.HTMLElement::cast_from_element(div1)
 
   // isSameNode via HTMLElement
   assert_eq(html_elem.isSameNode(Some(div1.as_node())), true)
@@ -391,8 +391,8 @@ test "HTMLElement - Node delegation (previousSibling, nextSibling)" {
   let child2 = doc.createElement("p")
   parent.appendChild(child1.as_node()) |> ignore
   parent.appendChild(child2.as_node()) |> ignore
-  let html_elem1 = HTMLElement::cast_from_element(child1)
-  let html_elem2 = HTMLElement::cast_from_element(child2)
+  let html_elem1 = @dom.HTMLElement::cast_from_element(child1)
+  let html_elem2 = @dom.HTMLElement::cast_from_element(child2)
 
   // previousSibling via HTMLElement
   assert_eq(html_elem1.previousSibling() is None, true)

@@ -3,7 +3,7 @@
 ///|
 test "try_sync: successful operation" {
   let result = @core.try_sync(() => @core.any(42))
-  let value : Int = @core.identity(result)
+  let value : Int32 = @core.identity(result)
   inspect(value, content="42")
 }
 
