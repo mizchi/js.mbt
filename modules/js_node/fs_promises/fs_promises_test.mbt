@@ -139,7 +139,27 @@ async test "Node FS Promises: readdir reads directory contents" {
   @fs_promises.writeFile("\{test_dir}/file1.txt", "test")
   @fs_promises.writeFile("\{test_dir}/file2.txt", "test")
   let files = @fs_promises.readdir(test_dir)
+  @fs_promises.rm(test_dir, recursive=true, force=true)
   assert_eq(files.length(), 2)
+  assert_true(files.contains("file1.txt"))
+  assert_true(files.contains("file2.txt"))
+}
+
+///|
+async test "Node FS Promises: glob excludes file patterns" {
+  let test_dir = "test_async_glob_exclude"
+  @fs_promises.mkdir(test_dir)
+  @fs_promises.writeFile("\{test_dir}/keep.txt", "test")
+  @fs_promises.writeFile("\{test_dir}/skip.txt", "test")
+  let files = @fs_promises.glob("*.txt", cwd=test_dir, exclude=["skip.txt"])
+  assert_true(files.next() is Some("keep.txt"))
+  assert_true(files.next() is None)
+  let entries = @fs_promises.glob_with_filetype("*.txt", cwd=test_dir, exclude=[
+    "skip.txt",
+  ])
+  guard entries.next() is Some(entry) else { fail("expected keep.txt") }
+  assert_eq(entry.name(), "keep.txt")
+  assert_true(entries.next() is None)
   @fs_promises.rm(test_dir, recursive=true, force=true)
 }
 

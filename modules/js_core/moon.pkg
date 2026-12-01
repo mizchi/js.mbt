@@ -24,3 +24,8 @@ options(
     "to_any_wbtest.mbt": [ "js" ],
   },
 )
+
+#cfg(target="js")
+import {
+  "moonbitlang/core/async/js_async",
+}

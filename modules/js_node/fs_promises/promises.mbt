@@ -37,7 +37,7 @@ extern "js" fn ffi_copyFile(src : String, dest : String) -> @core.Promise[Unit] 
 
 ///|
 #module("node:fs/promises")
-extern "js" fn ffi_readdir(path : String) -> @core.Promise[Array[String]] = "readdir"
+extern "js" fn ffi_readdir(path : String) -> @core.Promise[FixedArray[String]] = "readdir"
 
 ///|
 #module("node:fs/promises")
@@ -106,7 +106,7 @@ pub fn glob(
   let fs = fs_promises_module()
   // exclude can be either an array of patterns or a function
   let exclude_opt : @core.Any? = match (exclude, exclude_fn) {
-    (Some(arr), _) => Some(@core.identity(arr |> @core.any))
+    (Some(arr), _) => Some(@core.any(FixedArray::from_array(arr[:])))
     (None, Some(f)) => Some(@core.identity(f |> @core.from_fn1))
     (None, None) => None
   }
@@ -158,7 +158,7 @@ pub fn glob_with_filetype(
   let fs = fs_promises_module()
   // exclude can be either an array of patterns or a function
   let exclude_opt : @core.Any? = match (exclude, exclude_fn) {
-    (Some(arr), _) => Some(@core.identity(arr |> @core.any))
+    (Some(arr), _) => Some(@core.any(FixedArray::from_array(arr[:])))
     (None, Some(f)) => Some(@core.identity(f |> @core.from_fn1))
     (None, None) => None
   }
@@ -412,7 +412,7 @@ pub async fn copyFile(src : String, dest : String) -> Unit {
 ///|
 /// Read directory contents
 pub async fn readdir(path : String) -> Array[String] {
-  ffi_readdir(path).wait()
+  ffi_readdir(path).wait().iter().to_array()
 }
 
 ///|

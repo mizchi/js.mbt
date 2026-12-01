@@ -62,7 +62,8 @@ pub fn Deno::exit(self : Deno, code? : Int32) -> Unit {
 ///
 /// Note: The returned array is a snapshot and should be treated as immutable.
 pub fn Deno::args(self : Deno) -> Array[String] {
-  self.as_any()["args"].cast()
+  let args : FixedArray[String] = self.as_any()["args"].cast()
+  args.iter().to_array()
 }
 
 ///|

@@ -4,14 +4,24 @@
 // pub type Promise[T]
 
 ///|
-/// MoonBit builtin %async.suspend
+/// Suspend the current Core async task until a callback completes it.
 pub async fn[T, E : Error] suspend(
   f : ((T) -> Unit, (E) -> Unit) -> Unit,
-) -> T raise E = "%async.suspend"
+) -> T raise E {
+  let resolver : PromiseResolvers[Result[T, E]] = Promise::withResolvers()
+  f(value => resolver.resolve(Ok(value)), error => resolver.resolve(Err(error)))
+  let promise : @js_async.Promise[Result[T, E]] = identity(resolver.promise)
+  match (try! promise.wait()) {
+    Ok(value) => value
+    Err(error) => raise error
+  }
+}
 
 ///|
-/// MoonBit builtin %async.run
-pub fn run_async(f : async () -> Unit noraise) -> Unit = "%async.run"
+/// Start a standalone Core async task.
+pub fn run_async(f : async () -> Unit noraise) -> Unit {
+  ignore(@js_async.Promise::from_async(async fn() { f() }))
+}
 
 ///| Types
 
@@ -151,10 +161,7 @@ pub fn[A] Promise::finally_(self : Self[A], f : () -> Unit) -> Self[A] {
 /// Waits for the Promise to be resolved or rejected.
 pub async fn[T] Promise::wait(self : Self[T]) -> T {
   suspend((ok, err) => {
-    self
-    .to_any()
-    ._call("then", [any(from_fn1(ok))])
-    ._call("catch", [any(from_fn1(err))])
+    self.to_any()._call("then", [any(from_fn1(ok)), any(from_fn1(err))])
     |> ignore
   })
 }
@@ -169,7 +176,10 @@ pub async fn[T] Promise::wait(self : Self[T]) -> T {
 /// ]).wait()
 /// ```
 pub fn[A] Promise::all(promises : Array[Promise[A]]) -> Promise[Array[A]] {
-  ffi_promise_all(FixedArray::from_array(promises[:]) |> identity) |> identity
+  let promise : Promise[FixedArray[A]] = identity(
+    ffi_promise_all(FixedArray::from_array(promises[:]) |> identity),
+  )
+  promise.then(values => Promise::resolve(values.iter().to_array()))
 }
 
 ///|
@@ -229,7 +239,23 @@ pub fn[T] SettledResult::to_any(self : SettledResult[T]) -> Any = "%identity"
 pub fn[A] Promise::allSettled(
   promises : Array[Promise[A]],
 ) -> Promise[Array[SettledResult[A]]] {
-  ffi_promise_all(FixedArray::from_array(promises[:]) |> identity) |> identity
+  let settled = promises.map(promise => {
+    let to_result : Promise[SettledResult[A]] = promise.then(value => {
+      Promise::resolve({
+        status: "fulfilled",
+        value: Some(value),
+        reason: identity(null()),
+      })
+    })
+    to_result.catch_(reason => {
+      Promise::resolve({
+        status: "rejected",
+        value: None,
+        reason: identity(reason),
+      })
+    })
+  })
+  Promise::all(settled)
 }
 
 ///|

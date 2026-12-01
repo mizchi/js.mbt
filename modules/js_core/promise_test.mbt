@@ -134,13 +134,18 @@ async test "Promise: @core.Promise::allSettled handles both fulfilled and reject
     @core.sleep(16)
     42
   })
-  let p2 = @core.from_async(async fn() {
+  let p2 : @core.Promise[Int32] = @core.from_async(async fn() {
     @core.sleep(16)
-    100
+    fail("rejected")
   })
   let settled = @core.Promise::allSettled([p1, p2])
   let results = settled.wait()
-  inspect(results.length(), content="2")
+  assert_eq(results.length(), 2)
+  assert_eq(results[0].status, "fulfilled")
+  assert_true(results[0].value is Some(42))
+  assert_eq(results[1].status, "rejected")
+  assert_true(results[1].value is None)
+  assert_false(results[1].reason.is_null())
 }
 
 ///| Advanced operations and error handling
